@@ -55,3 +55,11 @@ normal `npx skills add` discovery and from `npx skills add ... --all`. A named
 `metadata.internal`; no environment variable is needed. `INSTALL_INTERNAL_SKILLS=1`
 opts internal skills into normal discovery and bulk installation. This does not
 change local agent discovery.
+
+## LilPipeTv production system (`lp-*`)
+
+Ten skills for the LilPipeTv Shorts channel (Spanish, Minecraft). They drive the
+tools and memory under `lilpipetv/` (entry point `lilpipetv/CLAUDE.md`):
+`lp-research`, `lp-ideas`, `lp-edit`, `lp-critique`, `lp-learn`, `lp-benchmark`,
+`lp-experiment`, `lp-analytics`, `lp-evolve`, `lp-audit`. They are repo-local and
+are not part of the published `skills/` catalog.

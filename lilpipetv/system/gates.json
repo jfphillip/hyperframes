@@ -1,0 +1,64 @@
+{
+  "_doc": "Puertas objetivas de tools/review.py. 'fail' bloquea la entrega; 'warn' exige justificar en la revisión. Cambiar un umbral exige una entrada en learning/improvement-log con la evidencia.",
+  "max_duration_s": {
+    "value": 60,
+    "level": "fail",
+    "why": "Regla del usuario: Shorts de máximo 1 minuto"
+  },
+  "resolution": {
+    "value": [1080, 1920],
+    "level": "fail",
+    "why": "Formato vertical 9:16 del canal"
+  },
+  "lufs_integrated": {
+    "value": -14,
+    "tolerance": 1.5,
+    "level": "fail",
+    "why": "Mezcla final normalizada a -14 LUFS (pipeline de postproceso del proyecto)"
+  },
+  "true_peak_dbtp_max": {
+    "value": -1.0,
+    "level": "fail",
+    "why": "Evita clipping al recodificar la plataforma"
+  },
+  "mean_luma_min": {
+    "value": 70,
+    "level": "fail",
+    "why": "Luminancia media mínima. Ojo: no separa 'oscuro' de 'brillante' por sí sola (estilo 91-97 vs mama 91-95); por eso existen edge_center_ratio_min y shadow_floor_min"
+  },
+  "first_frame_luma_min": {
+    "value": 55,
+    "level": "warn",
+    "why": "El primer fotograma tiene que leerse en el feed"
+  },
+  "black_at_start_max_s": {
+    "value": 0.1,
+    "level": "fail",
+    "why": "Nada de negro al arrancar"
+  },
+  "silence_at_start_max_s": {
+    "value": 0.5,
+    "level": "warn",
+    "why": "El sonido arranca con la imagen; silencio inicial solo si es intencional"
+  },
+  "freeze_max_s": {
+    "value": 2.5,
+    "level": "warn",
+    "why": "Imagen congelada larga = tiempo muerto, salvo freeze frame intencional"
+  },
+  "longest_shot_max_s": {
+    "value": 7,
+    "level": "warn",
+    "why": "No es frecuencia de corte obligatoria: un plano largo vale si tiene movimiento o información nueva; justificar"
+  },
+  "edge_center_ratio_min": {
+    "value": 0.7,
+    "level": "warn",
+    "why": "Viñeta = 'se ve oscuro'. Esquina más oscura / centro. Calibración provisional (2026-11-29, 3 fotogramas por video): estilo 0.56 (el usuario lo vio oscuro), mama 0.98, plantilla 0.81, plantilla con viñeta 0.25. Pasa a 'fail' cuando haya 5 videos calificados por el usuario."
+  },
+  "shadow_floor_min": {
+    "value": 40,
+    "level": "warn",
+    "why": "Suelo de sombras (YLOW). Separa poco (estilo 23-44, mama 39-57): solo orientativo."
+  }
+}

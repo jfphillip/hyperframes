@@ -1,3 +1,18 @@
+---
+id: mapa-audiencia-2026-11-17
+title: "Mapa de audiencia de LilPipeTv"
+type: registro
+confidence: media
+source: "yt-dlp: títulos, vistas y comentarios públicos, 17-11-2026"
+context: "Elección de ideas y formatos"
+evidence: "Mediana 3.950 (60 Shorts); outliers del nicho con vistas y veces la mediana"
+limitations: "Vistas redondeadas; títulos posiblemente traducidos; no se vieron los videos completos"
+results: "Base de knowledge/competitor-analysis y viral-patterns"
+updated: 2026-11-17
+tags: [investigacion, audiencia, outliers]
+summary: "Diagnóstico del canal, outliers del nicho, deseos, dolores y frases del público"
+---
+
 # LilPipeTv: mapa de audiencia (Shorts)
 
 Actualizado el 17 de noviembre de 2026. Datos públicos de YouTube bajados con yt-dlp (títulos, vistas y comentarios; YouTube puede mostrar los títulos traducidos). Las vistas están redondeadas por YouTube.

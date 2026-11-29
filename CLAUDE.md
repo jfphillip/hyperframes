@@ -104,3 +104,7 @@ skills/                 → AI agent skill definitions
 
 - Docs: https://hyperframes.heygen.com/introduction
 - Catalog (50+ blocks): https://hyperframes.heygen.com/catalog/blocks/data-chart
+
+## LilPipeTv (this fork)
+
+`lilpipetv/` holds a Spanish Minecraft Shorts production system built on HyperFrames: its own memory, tools and `lp-*` skills in `.claude/skills/`. Read `lilpipetv/CLAUDE.md` before any LilPipeTv work. It does not change the product packages or the published `skills/` catalog.

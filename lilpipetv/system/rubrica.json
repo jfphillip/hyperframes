@@ -1,0 +1,61 @@
+{
+  "_doc": "Rúbrica de tools/critique.py. Cada crítico tiene 5 criterios de 0 a 20 (total 0-100). Cada puntuación necesita evidencia observable (tiempo, archivo, métrica, cita o entrada de memoria), nunca una predicción. Anclas: 0 = ausente o roto, 10 = correcto pero genérico, 20 = claramente logrado y verificable.",
+  "thresholds": {
+    "critic_min": 70,
+    "mean_min": 80,
+    "tecnico_min": 85,
+    "max_rounds": 3
+  },
+  "critics": {
+    "creativo": {
+      "label": "Crítico creativo",
+      "criteria": {
+        "premisa": "La idea se entiende en una frase y en el primer plano, sin contexto previo.",
+        "originalidad": "Aporta un ángulo propio frente a los outliers del nicho (no es copia de guion ni de identidad visual).",
+        "giro": "Hay al menos un giro o sorpresa que cambia lo que el espectador esperaba.",
+        "personalidad": "Suena y se ve a LilPipeTv: voz de Pipe, sus personajes, su humor.",
+        "remate": "El final paga la promesa del inicio (remate o loop), sin despedida ni relleno."
+      }
+    },
+    "retencion": {
+      "label": "Crítico de retención",
+      "criteria": {
+        "primer_fotograma": "El fotograma 0 muestra la situación o el conflicto (no logo, no negro, no intro).",
+        "gancho_3s": "En 0-3 s se abre una pregunta, tensión o promesa concreta.",
+        "escalada": "Cada bloque añade información o tensión nueva; ninguno repite el anterior.",
+        "sin_tiempo_muerto": "No hay tramos sin información nueva ni imagen congelada sin intención (ver freeze y plano más largo).",
+        "cierre": "El último segundo invita a volver a ver o a comentar (loop, pregunta, remate)."
+      }
+    },
+    "audiovisual": {
+      "label": "Crítico audiovisual",
+      "criteria": {
+        "look": "Se ve como Minecraft real y brillante (texturas reales, luminancia dentro de la puerta).",
+        "legibilidad": "Texto legible en móvil, dentro de las zonas seguras, sin tapar la acción.",
+        "voz": "La voz de Pipe se entiende, suena natural y está en español correcto.",
+        "mezcla": "Música por debajo de la voz, SFX sincronizados con la acción, volumen final en la puerta.",
+        "movimiento": "Cámara y animaciones con intención (motivadas por la historia, sin bamboleo decorativo)."
+      }
+    },
+    "estrategia": {
+      "label": "Crítico de estrategia",
+      "criteria": {
+        "evidencia": "El tema o formato tiene evidencia (outlier del nicho o del canal, con fuente y fecha).",
+        "identificacion": "Toca un deseo o dolor documentado del público (mapa de audiencia o comentarios).",
+        "empaque": "Título y primer fotograma forman una promesa clara y no engañosa.",
+        "conversacion": "Da un motivo concreto para comentar o compartir.",
+        "serie": "Encaja en un formato que el canal puede repetir o convertir en serie."
+      }
+    },
+    "tecnico": {
+      "label": "Crítico técnico",
+      "criteria": {
+        "puertas": "tools/review.py pasa todas las puertas 'fail' y las 'warn' están justificadas.",
+        "validacion_hf": "npx hyperframes lint sin errores y check o snapshots revisados.",
+        "determinismo": "Sin Date.now, sin Math.random sin semilla, sin red en render.",
+        "artefactos": "Sin parpadeos, cubos fantasma, texturas que faltan o cortes de audio (revisado en la hoja de contactos y fotogramas).",
+        "fuentes": "Texturas fuera de git, audio con licencia o propio, archivos del proyecto completos."
+      }
+    }
+  }
+}

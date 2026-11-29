@@ -10,3 +10,5 @@ sn/
 work-*/
 .*hf-transaction*/
 **/assets/mc/
+# review.py images (regenerable); review.json/review.md and critique files stay as evidence
+**/review/*.png

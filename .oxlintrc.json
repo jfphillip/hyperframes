@@ -18,6 +18,8 @@
     "chrome/",
     "lilpipetv/*/lib/three.module.js",
     "lilpipetv/*/lib/gsap.min.js",
+    "lilpipetv/library/engine/three.module.js",
+    "lilpipetv/library/engine/gsap.min.js",
     "packages/cli/src/media-use/lib/svg-sanitize.mjs"
   ],
   "overrides": [
