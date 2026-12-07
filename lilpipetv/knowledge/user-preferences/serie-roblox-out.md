@@ -7,10 +7,10 @@ source: "Mensaje del usuario del 2026-12-07"
 context: "Contenido desde diciembre 2026"
 evidence: "Pide una serie 'Día 1 intentando hacer 1.000 dólares con Roblox', en Shorts y videos largos, grabada en el carro con storytelling y clips de lo que hace; construye el juego con Claude Code sin saber programar; lanzamiento 1 o 3 de enero de 2027; vende game passes y objetos"
 limitations: "Todavía no hay métricas de este contenido"
-results: "Plan de serie y guiones del Día 1 entregados el 2026-12-07"
+results: "Biblia de la serie solo TikTok, banco de ganchos calificados y Día 1 entregados el 2026-12-07"
 updated: 2026-12-07
-tags: [roblox, out, serie, shorts, largos, carro]
-summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': Shorts + largos, carro + clips"
+tags: [roblox, out, serie, tiktok, cortos, carro, ganchos]
+summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': solo TikTok, solo cortos, la meta es vistas y atención"
 ---
 
 # Nueva línea: serie de su juego de Roblox OUT! como producto
@@ -20,7 +20,7 @@ summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': Shorts 
 - Lo construye con Claude Code e IA; no sabe programar (es parte del reto).
 - Monetización: game passes y objetos. Nada de prometer Robux gratis; tono apto para niños.
 - Formato pedido: él grabando en el carro (storytelling) con clips de lo que va haciendo.
-- La regla de "Shorts de máximo 60 s" sigue para los Shorts; esta serie además lleva videos largos.
+- ~~Esta serie además lleva videos largos~~: reemplazado el mismo día, ver abajo.
 
 ## Decisiones del 2026-12-07
 
@@ -29,3 +29,9 @@ summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': Shorts 
 - Forma de trabajo pedida: para cada video, Claude entrega **el hook, el guion completo para leer y la lista de clips**; Pipe graba y manda los videos; Claude edita.
 - Pide copiar formatos virales (estructura) para la serie y hacer el juego viral también.
 - Biblia de la serie y guiones por día: `serie-out/`.
+
+## Decisiones del 2026-12-07 (segunda parte)
+
+- **Solo TikTok, solo videos cortos** en este proyecto. No se hacen videos largos.
+- **Lo que importa son las vistas, la atención y la viralidad.** Monetizar en TikTok no importa. Los $1.000 siguen siendo la meta del juego y la tensión de la historia.
+- Pide estudiar el storytelling y calificar los ganchos con toda la información que ha pasado. El banco calificado está en `serie-out/README.md`.

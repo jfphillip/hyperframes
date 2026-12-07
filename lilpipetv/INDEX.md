@@ -46,12 +46,13 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### platform-strategies
 
-| Tipo | Conf. | Actualizado | Entrada                                                                           | Resumen                                                                                                               |
-| ---- | ----- | ----------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md)     | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte                        |
-| H    | alta  | 2026-12-07  | [roblox-devex](knowledge/platform-strategies/roblox-devex.md)                     | 1.000 USD ≈ 263 mil Robux ganados ≈ 376 mil Robux gastados por jugadores; primer cobro posible a 30 mil (114 USD)     |
-| O    | media | 2026-12-07  | [roblox-viralidad-juego](knowledge/platform-strategies/roblox-viralidad-juego.md) | Roblox empuja lo que retiene a 28 días; los éxitos crecieron con eventos en vivo de fin de semana anunciados en redes |
-| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md)     | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                                            |
+| Tipo | Conf. | Actualizado | Entrada                                                                           | Resumen                                                                                                                 |
+| ---- | ----- | ----------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md)     | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte                          |
+| H    | alta  | 2026-12-07  | [roblox-devex](knowledge/platform-strategies/roblox-devex.md)                     | 1.000 USD ≈ 263 mil Robux ganados ≈ 376 mil Robux gastados por jugadores; primer cobro posible a 30 mil (114 USD)       |
+| O    | media | 2026-12-07  | [roblox-viralidad-juego](knowledge/platform-strategies/roblox-viralidad-juego.md) | Roblox empuja lo que retiene a 28 días; los éxitos crecieron con eventos en vivo de fin de semana anunciados en redes   |
+| O    | media | 2026-12-07  | [tiktok-alcance](knowledge/platform-strategies/tiktok-alcance.md)                 | Para Ti ordena por probabilidad de interacción; zona segura de terceros 108/320/60/120 px; duración ideal sin confirmar |
+| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md)     | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                                              |
 
 ### psychology
 
@@ -79,13 +80,13 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### user-preferences
 
-| Tipo | Conf. | Actualizado | Entrada                                                            | Resumen                                                                                      |
-| ---- | ----- | ----------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)       | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                              |
-| P    | alta  | 2026-11-29  | [look-brillante](knowledge/user-preferences/look-brillante.md)     | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro            |
-| P    | alta  | 2026-12-07  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': Shorts + largos, carro + clips |
-| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)       | Referencias = estilo visual; temas = skill + investigación                                   |
-| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                 | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                            |
+| Tipo | Conf. | Actualizado | Entrada                                                            | Resumen                                                                                                              |
+| ---- | ----- | ----------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)       | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                      |
+| P    | alta  | 2026-11-29  | [look-brillante](knowledge/user-preferences/look-brillante.md)     | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                    |
+| P    | alta  | 2026-12-07  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': solo TikTok, solo cortos, la meta es vistas y atención |
+| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)       | Referencias = estilo visual; temas = skill + investigación                                                           |
+| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                 | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                                                    |
 
 ### viral-patterns
 
