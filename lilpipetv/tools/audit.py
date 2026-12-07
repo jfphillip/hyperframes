@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import kb  # noqa: E402
 
 SKILLS = ["research", "ideas", "edit", "critique", "learn", "benchmark", "experiment", "analytics", "evolve", "audit"]
-NOT_PROJECTS = {"knowledge", "learning", "library", "system", "tools", "scripts"}
+NOT_PROJECTS = {"knowledge", "learning", "library", "system", "tools", "scripts", "serie-out"}
 
 
 def md5(p):

@@ -46,11 +46,12 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### platform-strategies
 
-| Tipo | Conf. | Actualizado | Entrada                                                                       | Resumen                                                                                                           |
-| ---- | ----- | ----------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md) | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte                    |
-| H    | alta  | 2026-12-07  | [roblox-devex](knowledge/platform-strategies/roblox-devex.md)                 | 1.000 USD ≈ 263 mil Robux ganados ≈ 376 mil Robux gastados por jugadores; primer cobro posible a 30 mil (114 USD) |
-| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md) | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                                        |
+| Tipo | Conf. | Actualizado | Entrada                                                                           | Resumen                                                                                                               |
+| ---- | ----- | ----------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md)     | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte                        |
+| H    | alta  | 2026-12-07  | [roblox-devex](knowledge/platform-strategies/roblox-devex.md)                     | 1.000 USD ≈ 263 mil Robux ganados ≈ 376 mil Robux gastados por jugadores; primer cobro posible a 30 mil (114 USD)     |
+| O    | media | 2026-12-07  | [roblox-viralidad-juego](knowledge/platform-strategies/roblox-viralidad-juego.md) | Roblox empuja lo que retiene a 28 días; los éxitos crecieron con eventos en vivo de fin de semana anunciados en redes |
+| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md)     | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                                            |
 
 ### psychology
 
@@ -88,9 +89,10 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### viral-patterns
 
-| Tipo | Conf. | Actualizado | Entrada                                                                                        | Resumen                                                                 |
-| ---- | ----- | ----------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| O    | media | 2026-11-29  | [rendimiento-por-grupo-lilpipetv](knowledge/viral-patterns/rendimiento-por-grupo-lilpipetv.md) | Serie tutorial 1,7x y nostalgia 2,2x la mediana; nuestros animados 0,4x |
+| Tipo | Conf. | Actualizado | Entrada                                                                                        | Resumen                                                                                                                             |
+| ---- | ----- | ----------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| O    | media | 2026-12-07  | [formatos-serie-dev-roblox](knowledge/viral-patterns/formatos-serie-dev-roblox.md)             | Honestidad (es muy cutre), IA con límite de tiempo, 1 min vs 1 hora, IA contra IA, dinero en el título, días, fracaso como historia |
+| O    | media | 2026-11-29  | [rendimiento-por-grupo-lilpipetv](knowledge/viral-patterns/rendimiento-por-grupo-lilpipetv.md) | Serie tutorial 1,7x y nostalgia 2,2x la mediana; nuestros animados 0,4x                                                             |
 
 ## learning/
 
