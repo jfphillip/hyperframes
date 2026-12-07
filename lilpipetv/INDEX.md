@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-11-29. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-07. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.
@@ -9,10 +9,11 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### competitor-analysis
 
-| Tipo | Conf. | Actualizado | Entrada                                                                           | Resumen                                                                              |
-| ---- | ----- | ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| O    | media | 2026-11-29  | [origencosas-estilo](knowledge/competitor-analysis/origencosas-estilo.md)         | Tercera persona con planos cortos, DOF, títulos grandes, UI del juego como narración |
-| O    | media | 2026-11-29  | [outliers-nicho-2026-11](knowledge/competitor-analysis/outliers-nicho-2026-11.md) | Patrones: resumen identificable, POV absurdo, miedo clásico, cápsula del tiempo      |
+| Tipo | Conf. | Actualizado | Entrada                                                                                 | Resumen                                                                              |
+| ---- | ----- | ----------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| O    | media | 2026-11-29  | [origencosas-estilo](knowledge/competitor-analysis/origencosas-estilo.md)               | Tercera persona con planos cortos, DOF, títulos grandes, UI del juego como narración |
+| O    | media | 2026-11-29  | [outliers-nicho-2026-11](knowledge/competitor-analysis/outliers-nicho-2026-11.md)       | Patrones: resumen identificable, POV absurdo, miedo clásico, cápsula del tiempo      |
+| O    | media | 2026-12-07  | [series-dev-roblox-2026-12](knowledge/competitor-analysis/series-dev-roblox-2026-12.md) | IA sin programar + meta de dinero con resultado real es el ángulo con más evidencia  |
 
 ### creative-ideas
 
@@ -45,10 +46,11 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### platform-strategies
 
-| Tipo | Conf. | Actualizado | Entrada                                                                       | Resumen                                                                                        |
-| ---- | ----- | ----------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md) | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte |
-| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md) | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                     |
+| Tipo | Conf. | Actualizado | Entrada                                                                       | Resumen                                                                                                           |
+| ---- | ----- | ----------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| H    | media | 2026-11-29  | [metricas-disponibles](knowledge/platform-strategies/metricas-disponibles.md) | Públicas: vistas redondeadas. Privadas (retención, deslizados) solo si el usuario las comparte                    |
+| H    | alta  | 2026-12-07  | [roblox-devex](knowledge/platform-strategies/roblox-devex.md)                 | 1.000 USD ≈ 263 mil Robux ganados ≈ 376 mil Robux gastados por jugadores; primer cobro posible a 30 mil (114 USD) |
+| O    | media | 2026-11-29  | [zonas-seguras-shorts](knowledge/platform-strategies/zonas-seguras-shorts.md) | Nada de texto arriba de 168 px ni debajo de 1330 px; subtítulos ~1040-1210                                        |
 
 ### psychology
 
@@ -76,12 +78,13 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### user-preferences
 
-| Tipo | Conf. | Actualizado | Entrada                                                        | Resumen                                                                           |
-| ---- | ----- | ----------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)   | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                   |
-| P    | alta  | 2026-11-29  | [look-brillante](knowledge/user-preferences/look-brillante.md) | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro |
-| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)   | Referencias = estilo visual; temas = skill + investigación                        |
-| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)             | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                 |
+| Tipo | Conf. | Actualizado | Entrada                                                            | Resumen                                                                                      |
+| ---- | ----- | ----------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)       | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                              |
+| P    | alta  | 2026-11-29  | [look-brillante](knowledge/user-preferences/look-brillante.md)     | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro            |
+| P    | alta  | 2026-12-07  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': Shorts + largos, carro + clips |
+| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)       | Referencias = estilo visual; temas = skill + investigación                                   |
+| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                 | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                            |
 
 ### viral-patterns
 
