@@ -27,17 +27,18 @@ def W(i):
 # B-roll over the car: (id, src, start, end, media_start, object-position)
 BROLL = [
     ("b_codigo", "codigo.mp4", W(18) - 0.1, W(25) - 0.05, 0.0, "center"),  # "nunca he escrito una línea de código"
-    ("b_prompt", "pantalla_celular.mp4", W(40) - 0.1, W(71) - 0.05, 14.0, "center 60%"),  # Claude + "le voy a explicar"
-    ("b_studio", "studio_vacio.mp4", W(140) - 0.1, W(148) - 0.05, 0.5, "center"),  # "descargar Roblox Studio"
-    ("b_pedido", "pantalla_celular.mp4", W(148) - 0.05, W(164) - 0.05, 50.0, "center 6%"),  # the request
-    ("b_plataforma", "plataforma.mp4", W(164) - 0.05, W(180) - 0.05, 0.0, "center"),  # "y funcionó… ahí está"
-    ("b_reaccion", "reaccion.mp4", W(180) - 0.05, W(187) - 0.05, 0.6, "center 30%"),  # "o bueno, lo hizo Claude… o yo"
+    ("b_prompt", "pantalla_celular.mp4", W(30) - 0.1, W(55) - 0.05, 14.0, "center 60%"),  # Claude + "le voy a explicar"
+    ("b_studio", "studio_vacio.mp4", W(121) - 0.1, W(129) - 0.05, 0.5, "center"),  # "descargar Roblox Studio"
+    ("b_pedido", "pantalla_celular.mp4", W(129) - 0.05, W(145) - 0.05, 50.0, "center 6%"),  # the request
+    # face: the mouth opens at 1.4 s of reaccion.mp4, so it lands exactly on "funcionó"
+    ("b_reaccion", "reaccion.mp4", W(145) - 0.05, W(147) - 0.05, round(1.4 - (W(146) - W(145) + 0.05), 2), "center 30%"),  # "y funcionó"
+    ("b_plataforma", "plataforma.mp4", W(147) - 0.05, W(161) - 0.05, 0.0, "center"),  # "Y ahí está… en mi vida"
 ]
-CARD = (W(71) - 0.05, W(108) - 0.05)  # OUT! explained
-DATES = (W(108) - 0.05, W(130) - 0.05)
-MONEY = (W(130) - 0.05, W(140) - 0.1)
+CARD = (W(55) - 0.05, W(89) - 0.05)  # OUT! explained
+DATES = (W(89) - 0.05, W(111) - 0.05)
+MONEY = (W(111) - 0.05, W(121) - 0.1)
 TITLE = (0.0, W(14) - 0.05)
-END = (W(199) - 0.05, DUR)
+END = (W(173) - 0.05, DUR)
 # punch-ins on the car at the jump cuts, alternating
 ZOOM = [(c[1], 1.12 if k % 2 else 1.0) for k, c in enumerate(CUTS) if c[0] == "car"]
 
@@ -215,7 +216,7 @@ TEMPLATE = """<!doctype html>
         <div class="e" id="e1">MAÑANA, DÍA 2: EL EMPUJÓN</div>
       </div>
       <div id="counter" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="4">
-        <div class="pill">DÍA 1 · <span class="money" id="cnt0">$0</span><span class="neg" id="cnt1" style="display:none">-$20</span> / $1.000 · SALE EN 25 DÍAS</div>
+        <div class="pill">DÍA 1 · <span class="money" id="cnt0">$0</span><span class="neg" id="cnt1" style="display:none">-$20</span> / $1.000 · SALE EN 24 DÍAS</div>
       </div>
       <div id="caps" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="5" data-track-kind="captions">
 {{CAPS}}
@@ -241,30 +242,30 @@ TEMPLATE = """<!doctype html>
       tl.from("#card .sky", { opacity: 0, duration: 0.25 }, A);
       tl.from("#isle", { y: 500, opacity: 0, duration: 0.6, ease: "power3.out" }, A + 0.1);
       tl.to("#isle", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, A + 0.7);
-      tl.from("#logo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, @75);
-      tl.from(".pl", { y: -260, opacity: 0, duration: 0.35, stagger: 0.07, ease: "bounce.out" }, @76);
-      outer.slice(0, 6).forEach((n, i) => tl.to("#hx" + n, { y: 900, rotation: (i % 2 ? 25 : -25), opacity: 0, duration: 0.9, ease: "power2.in" }, @85 + i * 0.18));
+      tl.from("#logo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, @59);
+      tl.from(".pl", { y: -260, opacity: 0, duration: 0.35, stagger: 0.07, ease: "bounce.out" }, @60);
+      outer.slice(0, 6).forEach((n, i) => tl.to("#hx" + n, { y: 900, rotation: (i % 2 ? 25 : -25), opacity: 0, duration: 0.9, ease: "power2.in" }, @69 + i * 0.18));
       // the push: arrow charges, then players fly off one by one
-      tl.set("#arrow", { x: 420, y: 775, rotation: 0 }, @88 - 0.05);
-      tl.fromTo("#arrow", { opacity: 1, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power1.in", immediateRender: false }, @88);
-      tl.to("#arrow", { opacity: 0, duration: 0.1 }, @88 + 0.55);
-      [[1, @88 + 0.55], [3, @91], [5, @94], [0, @96], [6, @97], [7, @98], [2, @99]].forEach(([k, t], i) =>
+      tl.set("#arrow", { x: 420, y: 775, rotation: 0 }, @72 - 0.05);
+      tl.fromTo("#arrow", { opacity: 1, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power1.in", immediateRender: false }, @72);
+      tl.to("#arrow", { opacity: 0, duration: 0.1 }, @72 + 0.55);
+      [[1, @72 + 0.55], [3, @75], [5, @76], [0, @77], [6, @78], [7, @79], [2, @80]].forEach(([k, t], i) =>
         tl.to("#pl" + k, { x: (i % 2 ? 1 : -1) * 700, y: 500, rotation: (i % 2 ? 1 : -1) * 220, duration: 0.7, ease: "power2.in" }, t));
-      tl.to("#pl4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, @101);
-      tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, @107);
-      tl.to("#sub", { opacity: 1, duration: 0.3 }, @101);
+      tl.to("#pl4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, @82);
+      tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, @88);
+      tl.to("#sub", { opacity: 1, duration: 0.3 }, @82);
       // dates
-      tl.fromTo("#t_launch", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, @112);
-      tl.fromTo("#t_goal", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @121);
-      tl.to("#t_goal", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, @128);
+      tl.fromTo("#t_launch", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, @93);
+      tl.fromTo("#t_goal", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @102);
+      tl.to("#t_goal", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, @109);
       tl.to("#dates .tag", { opacity: 0, duration: 0.15 }, {{DATES_A}} + {{DATES_D}} - 0.2);
       // money: $0, struck, -$20
-      tl.fromTo("#m_neg", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @132);
-      tl.fromTo("#m_note", { opacity: 0 }, { opacity: 1, duration: 0.25 }, @135);
+      tl.fromTo("#m_neg", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @113);
+      tl.fromTo("#m_note", { opacity: 0 }, { opacity: 1, duration: 0.25 }, @116);
       tl.to("#money > div", { opacity: 0, duration: 0.15 }, {{MONEY_A}} + {{MONEY_D}} - 0.2);
-      tl.set("#cnt0", { display: "none" }, @132);
-      tl.set("#cnt1", { display: "inline" }, @132);
-      tl.fromTo("#counter .pill", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, @132);
+      tl.set("#cnt0", { display: "none" }, @113);
+      tl.set("#cnt1", { display: "inline" }, @113);
+      tl.fromTo("#counter .pill", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, @113);
       // end card
       tl.fromTo("#e1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, {{END_A}});
       // captions
