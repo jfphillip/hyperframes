@@ -10,41 +10,42 @@ captions on top. Times are seconds on the aroll timeline (piece boundaries from 
 
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-DUR = 80.27
 WORDS = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
+CUTS = json.loads((HERE / "cuts.json").read_text(encoding="utf-8"))  # [source, start, end, src_in, src_out] per piece
+DUR = round(CUTS[-1][2], 3)
+
+
+def W(i):
+    """Start of word i on the aroll timeline: every event below is tied to a spoken word."""
+    return WORDS[i]["start"]
+
 
 # B-roll over the car: (id, src, start, end, media_start, object-position)
 BROLL = [
-    ("b_codigo", "codigo.mp4", 7.03, 9.03, 0.0, "center"),
-    ("b_prompt", "pantalla_celular.mp4", 15.30, 26.07, 14.0, "center 60%"),
-    ("b_studio", "studio_vacio.mp4", 54.10, 57.10, 0.5, "center"),
-    ("b_pedido", "pantalla_celular.mp4", 57.10, 62.37, 50.0, "center 6%"),
-    ("b_plataforma", "plataforma.mp4", 62.37, 68.37, 0.0, "center"),
-    ("b_reaccion", "reaccion.mp4", 68.37, 71.00, 0.6, "center 30%"),
+    ("b_codigo", "codigo.mp4", W(18) - 0.1, W(25) - 0.05, 0.0, "center"),  # "nunca he escrito una línea de código"
+    ("b_prompt", "pantalla_celular.mp4", W(40) - 0.1, W(71) - 0.05, 14.0, "center 60%"),  # Claude + "le voy a explicar"
+    ("b_studio", "studio_vacio.mp4", W(140) - 0.1, W(148) - 0.05, 0.5, "center"),  # "descargar Roblox Studio"
+    ("b_pedido", "pantalla_celular.mp4", W(148) - 0.05, W(164) - 0.05, 50.0, "center 6%"),  # the request
+    ("b_plataforma", "plataforma.mp4", W(164) - 0.05, W(180) - 0.05, 0.0, "center"),  # "y funcionó… ahí está"
+    ("b_reaccion", "reaccion.mp4", W(180) - 0.05, W(187) - 0.05, 0.6, "center 30%"),  # "o bueno, lo hizo Claude… o yo"
 ]
-# punch-ins on the car at the jump cuts: (time, scale)
-ZOOM = [(0, 1.0), (5.27, 1.12), (9.03, 1.0), (12.03, 1.12), (40.33, 1.0), (43.10, 1.1), (48.60, 1.0),
-        (71.00, 1.12), (73.50, 1.0), (76.00, 1.12), (78.27, 1.0)]
-CARD = (26.07, 40.33)  # OUT! explained
-DATES = (40.33, 48.60)
-MONEY = (48.60, 54.10)
-TITLE = (0.0, 5.27)
-END = (75.50, DUR)
+CARD = (W(71) - 0.05, W(108) - 0.05)  # OUT! explained
+DATES = (W(108) - 0.05, W(130) - 0.05)
+MONEY = (W(130) - 0.05, W(140) - 0.1)
+TITLE = (0.0, W(14) - 0.05)
+END = (W(199) - 0.05, DUR)
+# punch-ins on the car at the jump cuts, alternating
+ZOOM = [(c[1], 1.12 if k % 2 else 1.0) for k, c in enumerate(CUTS) if c[0] == "car"]
 
 
-# caption phrases start at these word indices (natural breaks in what Pipe says)
-STARTS = {14, 18, 25, 30, 32, 36, 40, 42, 46, 50, 52, 55, 58, 62, 66, 71, 75, 76, 78, 82, 85, 88, 92, 96, 99, 102, 104,
-          108, 111, 116, 118, 121, 126, 130, 134, 137, 140, 145, 149, 153, 156, 159, 162, 165, 169, 171, 174, 177,
-          181, 186, 188, 191, 193, 196, 199, 201, 203, 206, 210, 212, 215}
-
-
-def groups(words, max_words=4, gap=0.35):
+def groups(words, max_words=4, gap=0.3):
     out, cur = [], []
     for i, w in enumerate(words):
-        if cur and (i in STARTS or len(cur) >= max_words or w["start"] - cur[-1]["end"] > gap):
+        if cur and (cur[-1]["text"][-1] in ".,!?" or len(cur) >= max_words or w["start"] - cur[-1]["end"] > gap):
             out.append(cur)
             cur = []
         cur.append({**w, "i": i})
@@ -60,7 +61,7 @@ def main():
         a = max(g[0]["start"] - 0.05, TITLE[1] + 0.05) if k == 0 else g[0]["start"] - 0.05
         nxt = gs[k + 1][0]["start"] - 0.05 if k + 1 < len(gs) else DUR - 0.05
         b = min(max(g[-1]["end"] + 0.25, a + 0.5), nxt)
-        spans = "".join(f'<span class="w" id="w{w["i"]}">{html.escape(w["text"].upper())}</span> ' for w in g)
+        spans = "".join(f'<span class="w" id="w{w["i"]}">{html.escape(w["text"].upper().rstrip(".,"))}</span> ' for w in g)
         cap_html.append(f'<div class="cg" id="cg{k}">{spans.strip()}</div>')
         cap_js.append(f'cap("#cg{k}",{a:.2f},{b:.2f},[{",".join(f"[{w["i"]},{w["start"]:.2f}]" for w in g)}]);')
 
@@ -113,6 +114,7 @@ def main():
         "{{END_D}}": f"{END[1] - END[0]:.2f}",
     }.items():
         page = page.replace(key, val)
+    page = re.sub(r"@(\d+)", lambda m: f"{W(int(m.group(1))):.2f}", page)
     (HERE / "index.html").write_text(page, encoding="utf-8")
     print(f"index.html: {len(gs)} caption groups, {len(BROLL)} b-roll clips, {DUR} s")
 
@@ -201,7 +203,7 @@ TEMPLATE = """<!doctype html>
         <div class="tag" id="t_goal"><small>META ANTES DEL 31 DE MARZO</small>$1.000</div>
       </div>
       <div class="clip full" id="money" data-start="{{MONEY_A}}" data-duration="{{MONEY_D}}" data-track-index="3">
-        <div id="m_zero">$0</div><div id="m_strike"></div><div id="m_neg">-$20</div>
+        <div id="m_neg">-$20</div>
         <div id="m_note">SUSCRIPCIÓN DE CLAUDE</div>
       </div>
       <div class="clip" id="title" data-start="0.1" data-duration="{{TITLE_D}}" data-track-index="6">
@@ -226,7 +228,7 @@ TEMPLATE = """<!doctype html>
       // title, word by word with the voice
       tl.from("#t1", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.12);
       tl.from("#t2", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.5);
-      tl.from("#t3", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, 3.72);
+      tl.from("#t3", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, @10);
       tl.to("#title > div", { opacity: 0, duration: 0.15 }, {{TITLE_D}} - 0.2);
       // b-roll: quick push-in so the phone footage never sits still
       document.querySelectorAll(".br").forEach((el) => {
@@ -239,33 +241,30 @@ TEMPLATE = """<!doctype html>
       tl.from("#card .sky", { opacity: 0, duration: 0.25 }, A);
       tl.from("#isle", { y: 500, opacity: 0, duration: 0.6, ease: "power3.out" }, A + 0.1);
       tl.to("#isle", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 9 }, A + 0.7);
-      tl.from("#logo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, 28.6);
-      tl.from(".pl", { y: -260, opacity: 0, duration: 0.35, stagger: 0.07, ease: "bounce.out" }, 29.2);
-      outer.slice(0, 6).forEach((n, i) => tl.to("#hx" + n, { y: 900, rotation: (i % 2 ? 25 : -25), opacity: 0, duration: 0.9, ease: "power2.in" }, 32.2 + i * 0.18));
+      tl.from("#logo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, @75);
+      tl.from(".pl", { y: -260, opacity: 0, duration: 0.35, stagger: 0.07, ease: "bounce.out" }, @76);
+      outer.slice(0, 6).forEach((n, i) => tl.to("#hx" + n, { y: 900, rotation: (i % 2 ? 25 : -25), opacity: 0, duration: 0.9, ease: "power2.in" }, @85 + i * 0.18));
       // the push: arrow charges, then players fly off one by one
-      tl.set("#arrow", { x: 420, y: 905, rotation: 0 }, 33.6);
-      tl.fromTo("#arrow", { opacity: 1, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power1.in", immediateRender: false }, 33.64);
-      tl.to("#arrow", { opacity: 0, duration: 0.1 }, 34.2);
-      [[1, 34.2], [3, 35.0], [5, 35.7], [0, 36.5], [6, 36.9], [7, 37.3], [2, 37.7]].forEach(([k, t], i) =>
+      tl.set("#arrow", { x: 420, y: 775, rotation: 0 }, @88 - 0.05);
+      tl.fromTo("#arrow", { opacity: 1, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power1.in", immediateRender: false }, @88);
+      tl.to("#arrow", { opacity: 0, duration: 0.1 }, @88 + 0.55);
+      [[1, @88 + 0.55], [3, @91], [5, @94], [0, @96], [6, @97], [7, @98], [2, @99]].forEach(([k, t], i) =>
         tl.to("#pl" + k, { x: (i % 2 ? 1 : -1) * 700, y: 500, rotation: (i % 2 ? 1 : -1) * 220, duration: 0.7, ease: "power2.in" }, t));
-      tl.to("#pl4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, 38.4);
-      tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, 39.6);
-      tl.to("#sub", { opacity: 1, duration: 0.3 }, 38.4);
+      tl.to("#pl4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, @101);
+      tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, @107);
+      tl.to("#sub", { opacity: 1, duration: 0.3 }, @101);
       // dates
-      tl.fromTo("#t_launch", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 41.3);
-      tl.fromTo("#t_goal", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 45.2);
-      tl.to("#t_goal", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, 47.3);
+      tl.fromTo("#t_launch", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, @112);
+      tl.fromTo("#t_goal", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @121);
+      tl.to("#t_goal", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, @128);
       tl.to("#dates .tag", { opacity: 0, duration: 0.15 }, {{DATES_A}} + {{DATES_D}} - 0.2);
       // money: $0, struck, -$20
-      tl.fromTo("#m_zero", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 49.0);
-      tl.fromTo("#m_strike", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out", immediateRender: true }, 50.75);
-      tl.to(["#m_zero", "#m_strike"], { opacity: 0, duration: 0.15 }, 51.05);
-      tl.fromTo("#m_neg", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 51.15);
-      tl.fromTo("#m_note", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 52.6);
+      tl.fromTo("#m_neg", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @132);
+      tl.fromTo("#m_note", { opacity: 0 }, { opacity: 1, duration: 0.25 }, @135);
       tl.to("#money > div", { opacity: 0, duration: 0.15 }, {{MONEY_A}} + {{MONEY_D}} - 0.2);
-      tl.set("#cnt0", { display: "none" }, 51.17);
-      tl.set("#cnt1", { display: "inline" }, 51.17);
-      tl.fromTo("#counter .pill", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, 51.17);
+      tl.set("#cnt0", { display: "none" }, @132);
+      tl.set("#cnt1", { display: "inline" }, @132);
+      tl.fromTo("#counter .pill", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, @132);
       // end card
       tl.fromTo("#e1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, {{END_A}});
       // captions

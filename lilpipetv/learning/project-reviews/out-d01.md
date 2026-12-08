@@ -6,8 +6,8 @@ confidence: media
 source: "Edición del 2026-12-08 con los clips que mandó Pipe (carro, pantalla del celular, Studio, plataforma, reacción, audio de WhatsApp)"
 context: "Serie OUT! en TikTok, primer episodio; primer video de la serie con Pipe a cámara"
 evidence: "Pendiente: el video aún no está publicado"
-limitations: "Sin métricas todavía; dura 80 s, más que la puerta de 60 s del sistema (decisión de historia, a confirmar con Pipe)"
-results: "Render v1 entregado para revisión"
+limitations: "Sin métricas todavía; dura 67,8 s, más que la puerta de 60 s del sistema (decisión de historia, a confirmar con Pipe)"
+results: "v1 (80 s) rechazada: pausas largas, voz desfasada de los labios, frase de $0 sobrante. v2 (67,8 s) sin silencios, audio y video de igual duración"
 updated: 2026-12-08
 tags: [proyecto, tiktok, out, serie, carro]
 summary: "Día 1 de OUT!: quién es, qué juego hace, con qué IA, la meta y la primera plataforma"
@@ -32,3 +32,10 @@ Día 1 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
 - Whisper alarga las palabras en tomas con pausas largas: transcribir la versión sin pausas da tiempos fiables.
 - `ffmpeg` con 26 trims en un solo filtro se quedó sin memoria; cortar pieza por pieza y unir con concat sí funciona.
 - Lo genuino de la toma (pagó la suscripción de $20, "lo hizo Claude… o yo") funciona mejor que el guion leído: se dejó.
+
+## Feedback de Pipe sobre la v1 (2026-12-08)
+
+- "Las pausas están muy largas, mi voz tiene que estar siempre sonando": cada silencio entre palabras se recorta a menos de 0,2 s (umbral -48 dB, 0,12 s de margen después de cada palabra para no comerse las "s" finales).
+- "Subtítulos y voz desfasados de los labios": causa real, cada pieza de video se redondeaba a cuadros y el audio no; con 25 piezas la voz quedó ~0,4 s corrida. Arreglo: cada pieza dura un número entero de cuadros y el audio se corta a esa misma duración (`atrim` + `apad`). Comprobado: video y audio del render miden 67,80 s.
+- "Hoy llevo cero dólares" sobraba: queda solo "hoy llevo menos 20 dólares".
+- Los eventos de `build.py` ahora se anclan a palabras (`W(i)`), no a segundos fijos: si cambia el corte, todo se mueve solo.

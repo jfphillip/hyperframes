@@ -1,1092 +1,1057 @@
 [
   {
-    "text": "día",
-    "start": 0.12,
-    "end": 0.22
+    "text": "Día",
+    "start": 0.07,
+    "end": 0.21
   },
   {
     "text": "uno",
-    "start": 0.35,
-    "end": 0.48
+    "start": 0.21,
+    "end": 0.42
   },
   {
     "text": "creando",
-    "start": 0.48,
-    "end": 0.97
+    "start": 0.42,
+    "end": 0.91
   },
   {
     "text": "un",
-    "start": 1.05,
-    "end": 1.19
+    "start": 0.91,
+    "end": 1.05
   },
   {
     "text": "juego",
-    "start": 1.19,
-    "end": 1.58
+    "start": 1.05,
+    "end": 1.4
   },
   {
     "text": "en",
-    "start": 1.58,
-    "end": 1.74
+    "start": 1.4,
+    "end": 1.54
   },
   {
     "text": "Roblox",
-    "start": 1.74,
-    "end": 2.23
+    "start": 1.54,
+    "end": 1.98
   },
   {
     "text": "con",
-    "start": 2.24,
-    "end": 2.4
+    "start": 2.07,
+    "end": 2.16
   },
   {
     "text": "inteligencia",
-    "start": 2.4,
-    "end": 3.07
+    "start": 2.16,
+    "end": 2.8
   },
   {
     "text": "artificial",
-    "start": 3.16,
-    "end": 3.62
+    "start": 2.89,
+    "end": 3.35
   },
   {
     "text": "hasta",
-    "start": 3.72,
-    "end": 4
+    "start": 3.45,
+    "end": 3.68
   },
   {
     "text": "ganar",
-    "start": 4,
-    "end": 4.26
+    "start": 3.68,
+    "end": 3.99
   },
   {
     "text": "mil",
-    "start": 4.26,
-    "end": 4.62
+    "start": 4,
+    "end": 4.4
   },
   {
-    "text": "dólares",
-    "start": 4.97,
+    "text": "dólares.",
+    "start": 4.4,
+    "end": 5
+  },
+  {
+    "text": "Yo",
+    "start": 5.08,
+    "end": 5.21
+  },
+  {
+    "text": "no",
+    "start": 5.21,
     "end": 5.42
   },
   {
-    "text": "yo",
-    "start": 5.42,
-    "end": 5.59
-  },
-  {
-    "text": "no",
-    "start": 5.67,
-    "end": 5.84
-  },
-  {
     "text": "sé",
-    "start": 5.84,
-    "end": 6.04
+    "start": 5.42,
+    "end": 5.63
   },
   {
-    "text": "programar",
-    "start": 6.04,
-    "end": 7.04
+    "text": "programar,",
+    "start": 5.63,
+    "end": 6.69
   },
   {
     "text": "nunca",
-    "start": 7.04,
-    "end": 7.38
+    "start": 6.69,
+    "end": 6.86
   },
   {
     "text": "he",
-    "start": 7.38,
-    "end": 7.51
+    "start": 6.97,
+    "end": 7.08
   },
   {
     "text": "escrito",
-    "start": 7.51,
-    "end": 7.99
+    "start": 7.08,
+    "end": 7.47
   },
   {
     "text": "una",
-    "start": 8.06,
-    "end": 8.12
+    "start": 7.47,
+    "end": 7.63
   },
   {
     "text": "línea",
-    "start": 8.12,
+    "start": 7.64,
+    "end": 7.92
+  },
+  {
+    "text": "de",
+    "start": 7.92,
+    "end": 8.03
+  },
+  {
+    "text": "código.",
+    "start": 8.03,
     "end": 8.4
   },
   {
-    "text": "de",
-    "start": 8.4,
-    "end": 8.43
-  },
-  {
-    "text": "código",
-    "start": 8.54,
-    "end": 8.93
-  },
-  {
-    "text": "pero",
-    "start": 9.03,
-    "end": 9.48
+    "text": "Pero",
+    "start": 8.49,
+    "end": 8.68
   },
   {
     "text": "quiero",
-    "start": 9.48,
-    "end": 9.63
+    "start": 8.68,
+    "end": 9.1
   },
   {
     "text": "tener",
-    "start": 10.09,
-    "end": 10.24
+    "start": 9.1,
+    "end": 9.45
   },
   {
     "text": "algo",
-    "start": 10.24,
-    "end": 10.64
+    "start": 9.45,
+    "end": 9.73
   },
   {
-    "text": "mío",
-    "start": 10.64,
-    "end": 10.94
+    "text": "mío,",
+    "start": 9.73,
+    "end": 10.11
   },
   {
     "text": "un",
-    "start": 10.94,
-    "end": 11.13
+    "start": 10.11,
+    "end": 10.26
   },
   {
-    "text": "juego",
-    "start": 11.14,
-    "end": 11.64
+    "text": "juego,",
+    "start": 10.47,
+    "end": 10.9
   },
   {
     "text": "que",
-    "start": 11.64,
-    "end": 11.84
+    "start": 10.9,
+    "end": 11.03
   },
   {
     "text": "la",
-    "start": 11.95,
-    "end": 12.14
+    "start": 11.06,
+    "end": 11.16
   },
   {
     "text": "gente",
-    "start": 12.14,
-    "end": 12.64
+    "start": 11.16,
+    "end": 11.43
   },
   {
-    "text": "juegue",
-    "start": 12.64,
-    "end": 13.24
+    "text": "juegue,",
+    "start": 11.43,
+    "end": 11.88
   },
   {
-    "text": "disfrute",
-    "start": 13.24,
-    "end": 14.05
+    "text": "disfrute,",
+    "start": 11.88,
+    "end": 12.72
   },
   {
     "text": "se",
-    "start": 14.15,
-    "end": 14.28
+    "start": 12.72,
+    "end": 12.84
   },
   {
     "text": "haga",
-    "start": 14.28,
-    "end": 14.69
+    "start": 12.9,
+    "end": 13.14
   },
   {
-    "text": "viral",
-    "start": 14.69,
-    "end": 15.22
+    "text": "viral.",
+    "start": 13.42,
+    "end": 13.6
   },
   {
-    "text": "este",
-    "start": 15.22,
+    "text": "Este",
+    "start": 13.68,
+    "end": 13.86
+  },
+  {
+    "text": "juego",
+    "start": 13.86,
+    "end": 14.19
+  },
+  {
+    "text": "lo",
+    "start": 14.19,
+    "end": 14.3
+  },
+  {
+    "text": "va",
+    "start": 14.38,
+    "end": 14.45
+  },
+  {
+    "text": "a",
+    "start": 14.45,
+    "end": 14.51
+  },
+  {
+    "text": "hacer",
+    "start": 14.51,
+    "end": 14.84
+  },
+  {
+    "text": "Claude,",
+    "start": 14.84,
+    "end": 15.31
+  },
+  {
+    "text": "una",
+    "start": 15.31,
     "end": 15.47
   },
   {
-    "text": "juego",
-    "start": 15.96,
-    "end": 16
-  },
-  {
-    "text": "lo",
-    "start": 16,
-    "end": 16.15
-  },
-  {
-    "text": "va",
-    "start": 16.15,
-    "end": 16.3
-  },
-  {
-    "text": "a",
-    "start": 16.3,
+    "text": "inteligencia",
+    "start": 15.54,
     "end": 16.37
   },
   {
-    "text": "hacer",
-    "start": 16.37,
-    "end": 16.75
-  },
-  {
-    "text": "Claude",
-    "start": 16.75,
-    "end": 17.13
-  },
-  {
-    "text": "una",
-    "start": 17.13,
-    "end": 17.36
-  },
-  {
-    "text": "inteligencia",
-    "start": 17.36,
-    "end": 18.34
-  },
-  {
     "text": "artificial",
-    "start": 18.34,
-    "end": 19.21
+    "start": 16.37,
+    "end": 17.08
   },
   {
     "text": "que",
-    "start": 19.21,
-    "end": 19.43
+    "start": 17.08,
+    "end": 17.29
   },
   {
-    "text": "programa",
-    "start": 19.54,
-    "end": 20.02
+    "text": "programa.",
+    "start": 17.29,
+    "end": 17.9
   },
   {
-    "text": "le",
-    "start": 20.03,
-    "end": 20.62
+    "text": "Le",
+    "start": 17.98,
+    "end": 18.04
   },
   {
     "text": "voy",
-    "start": 20.62,
-    "end": 20.68
+    "start": 18.04,
+    "end": 18.25
   },
   {
     "text": "a",
-    "start": 20.68,
-    "end": 20.82
+    "start": 18.25,
+    "end": 18.32
   },
   {
     "text": "explicar",
-    "start": 21.17,
-    "end": 21.44
+    "start": 18.32,
+    "end": 18.88
   },
   {
     "text": "en",
-    "start": 21.44,
-    "end": 21.59
+    "start": 18.88,
+    "end": 19.02
   },
   {
     "text": "español",
-    "start": 21.59,
-    "end": 22.12
+    "start": 19.03,
+    "end": 19.53
   },
   {
     "text": "lo",
-    "start": 22.12,
-    "end": 22.26
+    "start": 19.53,
+    "end": 19.66
   },
   {
     "text": "que",
-    "start": 22.29,
-    "end": 22.51
+    "start": 19.66,
+    "end": 19.77
   },
   {
     "text": "quiero",
-    "start": 22.51,
-    "end": 22.92
+    "start": 19.97,
+    "end": 20.31
   },
   {
     "text": "hacer",
-    "start": 23.16,
-    "end": 23.35
+    "start": 20.31,
+    "end": 20.69
   },
   {
     "text": "y",
-    "start": 23.35,
-    "end": 23.36
+    "start": 20.69,
+    "end": 20.7
   },
   {
     "text": "ella",
-    "start": 23.42,
-    "end": 23.72
+    "start": 20.79,
+    "end": 21
   },
   {
     "text": "va",
-    "start": 23.73,
-    "end": 23.88
+    "start": 21.07,
+    "end": 21.16
   },
   {
     "text": "a",
-    "start": 23.88,
-    "end": 23.89
+    "start": 21.16,
+    "end": 21.22
   },
   {
     "text": "escribir",
-    "start": 23.98,
-    "end": 24.56
+    "start": 21.22,
+    "end": 21.75
   },
   {
     "text": "el",
-    "start": 24.56,
-    "end": 24.64
+    "start": 21.76,
+    "end": 21.89
   },
   {
     "text": "código",
-    "start": 24.74,
-    "end": 25.13
+    "start": 21.89,
+    "end": 22.3
   },
   {
     "text": "por",
-    "start": 25.23,
-    "end": 25.5
+    "start": 22.3,
+    "end": 22.5
   },
   {
-    "text": "mí",
-    "start": 25.5,
-    "end": 25.66
+    "text": "mí.",
+    "start": 22.5,
+    "end": 22.7
   },
   {
-    "text": "el",
-    "start": 25.66,
-    "end": 25.83
+    "text": "El",
+    "start": 22.78,
+    "end": 22.88
   },
   {
     "text": "juego",
-    "start": 26.57,
-    "end": 27.2
+    "start": 22.88,
+    "end": 23.33
   },
   {
     "text": "se",
-    "start": 27.27,
-    "end": 27.61
+    "start": 23.33,
+    "end": 23.51
   },
   {
     "text": "llama",
-    "start": 27.61,
-    "end": 28.6
+    "start": 23.51,
+    "end": 23.96
   },
   {
-    "text": "OUT!",
-    "start": 28.6,
-    "end": 29.22
+    "text": "OUT!,",
+    "start": 23.96,
+    "end": 24.41
   },
   {
     "text": "ocho",
-    "start": 29.22,
-    "end": 29.54
+    "start": 24.41,
+    "end": 24.69
   },
   {
     "text": "jugadores",
-    "start": 29.54,
-    "end": 30.26
+    "start": 24.77,
+    "end": 25.33
   },
   {
     "text": "en",
-    "start": 30.26,
-    "end": 30.42
+    "start": 25.34,
+    "end": 25.48
   },
   {
     "text": "una",
-    "start": 30.42,
-    "end": 30.66
+    "start": 25.48,
+    "end": 25.69
   },
   {
     "text": "isla",
-    "start": 30.66,
-    "end": 30.93
+    "start": 25.69,
+    "end": 25.97
   },
   {
     "text": "flotante",
-    "start": 30.99,
-    "end": 31.66
+    "start": 25.97,
+    "end": 26.6
   },
   {
     "text": "que",
-    "start": 31.67,
-    "end": 32.18
+    "start": 26.6,
+    "end": 26.85
   },
   {
     "text": "se",
-    "start": 32.18,
-    "end": 32.32
+    "start": 26.85,
+    "end": 27.02
   },
   {
     "text": "va",
-    "start": 32.32,
-    "end": 32.46
+    "start": 27.02,
+    "end": 27.14
   },
   {
     "text": "cayendo",
-    "start": 32.46,
-    "end": 32.98
+    "start": 27.2,
+    "end": 27.78
   },
   {
     "text": "a",
-    "start": 32.98,
-    "end": 33.11
+    "start": 27.78,
+    "end": 27.86
   },
   {
-    "text": "pedazos,",
-    "start": 33.21,
-    "end": 33.64
+    "text": "pedazos.",
+    "start": 27.86,
+    "end": 28.5
   },
   {
-    "text": "empujas",
-    "start": 33.64,
-    "end": 34.15
+    "text": "Empujas",
+    "start": 28.58,
+    "end": 28.97
   },
   {
     "text": "a",
-    "start": 34.15,
-    "end": 34.24
+    "start": 28.97,
+    "end": 29.04
   },
   {
     "text": "los",
-    "start": 34.24,
-    "end": 34.47
+    "start": 29.04,
+    "end": 29.2
   },
   {
     "text": "demás",
-    "start": 34.47,
-    "end": 34.86
+    "start": 29.28,
+    "end": 29.59
   },
   {
     "text": "con",
-    "start": 34.86,
-    "end": 35.09
+    "start": 29.59,
+    "end": 29.8
   },
   {
     "text": "una",
-    "start": 35.09,
-    "end": 35.28
+    "start": 29.8,
+    "end": 30.01
   },
   {
     "text": "habilidad",
-    "start": 35.31,
-    "end": 36.08
+    "start": 30.01,
+    "end": 30.62
   },
   {
     "text": "para",
-    "start": 36.1,
-    "end": 36.5
+    "start": 30.62,
+    "end": 30.9
   },
   {
     "text": "sacarlos",
-    "start": 36.5,
-    "end": 36.96
+    "start": 30.9,
+    "end": 31.44
   },
   {
     "text": "del",
-    "start": 36.96,
-    "end": 37.13
+    "start": 31.49,
+    "end": 31.59
   },
   {
     "text": "ring",
-    "start": 37.13,
-    "end": 37.38
+    "start": 31.67,
+    "end": 32
   },
   {
     "text": "y",
-    "start": 37.38,
-    "end": 37.9
+    "start": 32,
+    "end": 32.05
   },
   {
     "text": "el",
-    "start": 37.95,
-    "end": 38.06
+    "start": 32.15,
+    "end": 32.16
   },
   {
     "text": "último",
-    "start": 38.4,
-    "end": 38.54
+    "start": 32.16,
+    "end": 32.49
   },
   {
     "text": "que",
-    "start": 38.54,
-    "end": 38.78
+    "start": 32.5,
+    "end": 32.67
   },
   {
     "text": "quede",
-    "start": 38.78,
-    "end": 39.18
+    "start": 32.67,
+    "end": 32.94
   },
   {
     "text": "en",
-    "start": 39.18,
-    "end": 39.34
+    "start": 32.94,
+    "end": 33.1
   },
   {
     "text": "la",
-    "start": 39.34,
-    "end": 39.49
+    "start": 33.1,
+    "end": 33.24
   },
   {
     "text": "isla",
-    "start": 39.5,
-    "end": 39.81
+    "start": 33.51,
+    "end": 33.75
   },
   {
-    "text": "gana",
-    "start": 39.83,
-    "end": 40.16
+    "text": "gana.",
+    "start": 33.75,
+    "end": 34.2
   },
   {
-    "text": "este",
-    "start": 40.19,
-    "end": 40.49
+    "text": "Este",
+    "start": 34.29,
+    "end": 34.52
   },
   {
     "text": "juego",
-    "start": 40.49,
-    "end": 40.88
+    "start": 34.52,
+    "end": 34.9
   },
   {
     "text": "sale",
-    "start": 40.88,
-    "end": 41.13
+    "start": 34.98,
+    "end": 35.24
   },
   {
     "text": "el",
-    "start": 41.21,
-    "end": 41.35
+    "start": 35.24,
+    "end": 35.37
   },
   {
     "text": "sábado",
-    "start": 41.35,
-    "end": 41.81
+    "start": 35.4,
+    "end": 35.88
   },
   {
     "text": "2",
-    "start": 41.81,
-    "end": 42.05
+    "start": 35.88,
+    "end": 36.03
   },
   {
     "text": "de",
-    "start": 42.05,
-    "end": 42.21
+    "start": 36.14,
+    "end": 36.27
   },
   {
     "text": "enero",
-    "start": 42.21,
-    "end": 42.66
+    "start": 36.28,
+    "end": 36.7
   },
   {
     "text": "y",
-    "start": 42.66,
-    "end": 43.07
+    "start": 36.7,
+    "end": 36.78
   },
   {
     "text": "mi",
-    "start": 43.07,
-    "end": 43.81
+    "start": 36.78,
+    "end": 36.95
   },
   {
     "text": "objetivo",
-    "start": 43.81,
-    "end": 44.14
+    "start": 36.95,
+    "end": 37.55
   },
   {
     "text": "es",
-    "start": 44.14,
-    "end": 44.31
+    "start": 37.65,
+    "end": 37.74
   },
   {
     "text": "que",
-    "start": 44.31,
-    "end": 44.56
+    "start": 37.85,
+    "end": 38.05
   },
   {
     "text": "antes",
-    "start": 44.56,
-    "end": 44.98
+    "start": 38.06,
+    "end": 38.49
   },
   {
     "text": "del",
-    "start": 44.98,
-    "end": 45.21
+    "start": 38.49,
+    "end": 38.74
   },
   {
     "text": "31",
-    "start": 45.23,
-    "end": 45.56
+    "start": 38.74,
+    "end": 39.25
   },
   {
     "text": "de",
-    "start": 45.8,
-    "end": 45.91
+    "start": 39.25,
+    "end": 39.42
   },
   {
     "text": "marzo",
-    "start": 45.91,
-    "end": 46.32
+    "start": 39.42,
+    "end": 39.89
   },
   {
     "text": "logre",
-    "start": 46.32,
-    "end": 46.78
+    "start": 39.99,
+    "end": 40.34
   },
   {
     "text": "ganar",
-    "start": 46.78,
-    "end": 47.26
+    "start": 40.34,
+    "end": 40.82
   },
   {
     "text": "mil",
-    "start": 47.26,
-    "end": 47.58
+    "start": 40.82,
+    "end": 41.08
   },
   {
-    "text": "dólares",
-    "start": 47.59,
-    "end": 48.38
-  },
-  {
-    "text": "hoy",
-    "start": 48.38,
-    "end": 48.47
-  },
-  {
-    "text": "llevo",
-    "start": 48.86,
-    "end": 49.02
-  },
-  {
-    "text": "cero",
-    "start": 49.02,
-    "end": 49.54
-  },
-  {
-    "text": "dólares",
-    "start": 49.89,
-    "end": 50.04
-  },
-  {
-    "text": "y",
-    "start": 50.04,
-    "end": 50.11
+    "text": "dólares.",
+    "start": 41.15,
+    "end": 41.8
   },
   {
     "text": "hoy",
-    "start": 50.25,
-    "end": 50.46
+    "start": 41.88,
+    "end": 41.93
   },
   {
     "text": "llevo",
-    "start": 50.46,
-    "end": 50.81
+    "start": 41.93,
+    "end": 42.12
   },
   {
     "text": "menos",
-    "start": 50.81,
-    "end": 51.17
+    "start": 42.12,
+    "end": 42.45
   },
   {
     "text": "20",
-    "start": 51.17,
-    "end": 51.6
+    "start": 42.45,
+    "end": 42.84
   },
   {
     "text": "dólares",
-    "start": 51.6,
-    "end": 52.08
+    "start": 42.84,
+    "end": 43.28
   },
   {
     "text": "contando",
-    "start": 52.14,
-    "end": 52.61
+    "start": 43.3,
+    "end": 43.67
   },
   {
     "text": "la",
-    "start": 52.69,
-    "end": 52.86
+    "start": 43.87,
+    "end": 43.95
   },
   {
     "text": "suscripción",
-    "start": 52.86,
-    "end": 53.35
+    "start": 43.95,
+    "end": 44.6
   },
   {
     "text": "de",
-    "start": 53.35,
-    "end": 53.46
+    "start": 44.68,
+    "end": 44.8
   },
   {
-    "text": "Claude",
-    "start": 53.46,
-    "end": 53.85
+    "text": "Claude.",
+    "start": 44.8,
+    "end": 45.2
   },
   {
-    "text": "lo",
-    "start": 53.87,
-    "end": 54.01
+    "text": "Lo",
+    "start": 45.28,
+    "end": 45.34
   },
   {
     "text": "primero",
-    "start": 54.21,
-    "end": 54.56
+    "start": 45.34,
+    "end": 45.84
   },
   {
     "text": "que",
-    "start": 54.56,
-    "end": 54.79
+    "start": 45.84,
+    "end": 46.05
   },
   {
     "text": "hice",
-    "start": 54.79,
-    "end": 55.1
+    "start": 46.05,
+    "end": 46.34
   },
   {
     "text": "fue",
-    "start": 55.1,
-    "end": 55.29
+    "start": 46.34,
+    "end": 46.53
   },
   {
     "text": "descargar",
-    "start": 55.33,
-    "end": 55.96
+    "start": 46.55,
+    "end": 47.07
   },
   {
     "text": "Roblox",
-    "start": 56.2,
-    "end": 56.47
+    "start": 47.17,
+    "end": 47.6
   },
   {
     "text": "Studio",
-    "start": 56.47,
-    "end": 57.06
+    "start": 47.6,
+    "end": 48.1
   },
   {
     "text": "y",
-    "start": 57.11,
-    "end": 57.18
+    "start": 48.1,
+    "end": 48.19
   },
   {
     "text": "le",
-    "start": 57.18,
-    "end": 57.34
+    "start": 48.19,
+    "end": 48.26
   },
   {
     "text": "pedí",
-    "start": 57.34,
-    "end": 57.66
+    "start": 48.37,
+    "end": 48.73
   },
   {
     "text": "a",
-    "start": 57.66,
-    "end": 57.67
+    "start": 48.73,
+    "end": 48.74
   },
   {
     "text": "la",
-    "start": 57.78,
-    "end": 57.93
+    "start": 48.85,
+    "end": 49
   },
   {
     "text": "IA",
-    "start": 57.93,
-    "end": 58.17
+    "start": 49,
+    "end": 49.18
   },
   {
     "text": "lo",
-    "start": 58.27,
-    "end": 58.42
+    "start": 49.18,
+    "end": 49.36
   },
   {
     "text": "más",
-    "start": 58.42,
-    "end": 58.57
+    "start": 49.36,
+    "end": 49.63
   },
   {
-    "text": "básico",
-    "start": 58.75,
-    "end": 59.14
+    "text": "básico.",
+    "start": 49.63,
+    "end": 50.2
   },
   {
-    "text": "créame",
-    "start": 59.14,
-    "end": 59.59
+    "text": "Créame",
+    "start": 50.28,
+    "end": 50.7
   },
   {
     "text": "una",
-    "start": 59.67,
-    "end": 59.91
+    "start": 50.7,
+    "end": 50.9
   },
   {
     "text": "plataforma",
-    "start": 59.91,
-    "end": 60.72
+    "start": 50.98,
+    "end": 51.81
   },
   {
     "text": "flotando",
-    "start": 60.85,
-    "end": 61.49
+    "start": 51.81,
+    "end": 52.47
   },
   {
     "text": "en",
-    "start": 61.49,
-    "end": 61.66
+    "start": 52.53,
+    "end": 52.66
   },
   {
     "text": "el",
-    "start": 61.66,
-    "end": 61.82
+    "start": 52.66,
+    "end": 52.83
   },
   {
     "text": "aire",
-    "start": 61.87,
-    "end": 62.24
+    "start": 52.83,
+    "end": 53.14
   },
   {
     "text": "y",
-    "start": 62.34,
-    "end": 62.74
+    "start": 53.18,
+    "end": 53.25
   },
   {
-    "text": "funcionó",
-    "start": 62.74,
-    "end": 63.68
+    "text": "funcionó.",
+    "start": 53.25,
+    "end": 54
   },
   {
-    "text": "y",
-    "start": 63.73,
-    "end": 63.83
+    "text": "Y ahí",
+    "start": 54.07,
+    "end": 54.31
   },
   {
-    "text": "ahí",
-    "start": 64.07,
-    "end": 64.23
-  },
-  {
-    "text": "está",
-    "start": 64.23,
-    "end": 64.73
+    "text": "está,",
+    "start": 54.31,
+    "end": 54.7
   },
   {
     "text": "no",
-    "start": 64.73,
-    "end": 65.41
+    "start": 54.78,
+    "end": 54.92
   },
   {
     "text": "es",
-    "start": 65.45,
-    "end": 65.51
+    "start": 54.92,
+    "end": 55.07
   },
   {
     "text": "mucho",
-    "start": 65.96,
-    "end": 66
+    "start": 55.07,
+    "end": 55.46
   },
   {
     "text": "pero",
-    "start": 66,
-    "end": 66.31
+    "start": 55.46,
+    "end": 55.77
   },
   {
     "text": "es",
-    "start": 66.31,
-    "end": 66.46
+    "start": 55.77,
+    "end": 55.87
   },
   {
     "text": "lo",
-    "start": 66.46,
-    "end": 66.59
+    "start": 55.94,
+    "end": 55.96
   },
   {
     "text": "primero",
-    "start": 66.67,
-    "end": 67.15
+    "start": 56.07,
+    "end": 56.62
   },
   {
     "text": "que",
-    "start": 67.15,
-    "end": 67.37
+    "start": 56.62,
+    "end": 56.8
   },
   {
     "text": "hago",
-    "start": 67.39,
-    "end": 67.69
+    "start": 56.89,
+    "end": 57.09
   },
   {
     "text": "en",
-    "start": 67.69,
-    "end": 67.83
+    "start": 57.17,
+    "end": 57.31
   },
   {
     "text": "mi",
-    "start": 67.84,
-    "end": 67.99
+    "start": 57.31,
+    "end": 57.35
   },
   {
     "text": "vida",
-    "start": 67.99,
-    "end": 68.34
+    "start": 57.45,
+    "end": 57.77
   },
   {
     "text": "o",
-    "start": 68.34,
-    "end": 68.44
+    "start": 57.77,
+    "end": 57.85
   },
   {
     "text": "bueno",
-    "start": 68.44,
-    "end": 68.98
+    "start": 57.85,
+    "end": 58.24
   },
   {
     "text": "lo",
-    "start": 69.06,
-    "end": 69.19
+    "start": 58.24,
+    "end": 58.39
   },
   {
     "text": "hizo",
-    "start": 69.19,
-    "end": 69.62
+    "start": 58.39,
+    "end": 58.7
   },
   {
     "text": "Claude",
-    "start": 69.62,
-    "end": 70.18
+    "start": 58.7,
+    "end": 59.09
   },
   {
     "text": "o",
-    "start": 70.18,
-    "end": 70.43
+    "start": 59.09,
+    "end": 59.17
   },
   {
-    "text": "yo",
-    "start": 70.43,
-    "end": 70.63
+    "text": "yo.",
+    "start": 59.17,
+    "end": 59.5
   },
   {
-    "text": "y",
-    "start": 70.63,
-    "end": 71.32
-  },
-  {
-    "text": "mañana",
-    "start": 71.32,
-    "end": 71.43
+    "text": "Y mañana",
+    "start": 59.57,
+    "end": 59.98
   },
   {
     "text": "toca",
-    "start": 71.43,
-    "end": 71.73
+    "start": 59.98,
+    "end": 60.2
   },
   {
     "text": "lo",
-    "start": 71.73,
-    "end": 71.88
+    "start": 60.28,
+    "end": 60.39
   },
   {
     "text": "más",
-    "start": 71.88,
-    "end": 72.1
+    "start": 60.39,
+    "end": 60.59
   },
   {
     "text": "importante",
-    "start": 72.1,
-    "end": 72.86
+    "start": 60.59,
+    "end": 61.28
   },
   {
     "text": "crear",
-    "start": 72.86,
-    "end": 73.08
+    "start": 61.28,
+    "end": 61.62
   },
   {
     "text": "la",
-    "start": 73.32,
-    "end": 73.39
+    "start": 61.62,
+    "end": 61.76
   },
   {
     "text": "habilidad",
-    "start": 73.39,
-    "end": 74.04
+    "start": 61.76,
+    "end": 62.3
   },
   {
     "text": "principal",
-    "start": 74.14,
-    "end": 74.6
+    "start": 62.39,
+    "end": 62.99
   },
   {
     "text": "que",
-    "start": 74.7,
-    "end": 74.79
+    "start": 62.99,
+    "end": 63.19
   },
   {
     "text": "es",
-    "start": 74.9,
-    "end": 74.98
+    "start": 63.19,
+    "end": 63.33
   },
   {
-    "text": "empujar",
-    "start": 74.98,
-    "end": 75.5
+    "text": "empujar.",
+    "start": 63.33,
+    "end": 63.94
   },
   {
-    "text": "les",
-    "start": 75.5,
-    "end": 75.98
+    "text": "Les",
+    "start": 64.08,
+    "end": 64.24
   },
   {
     "text": "voy",
-    "start": 76.4,
-    "end": 76.43
+    "start": 64.24,
+    "end": 64.48
   },
   {
     "text": "a",
-    "start": 76.43,
-    "end": 76.55
+    "start": 64.48,
+    "end": 64.56
   },
   {
     "text": "mostrar",
-    "start": 76.55,
-    "end": 77.43
+    "start": 64.56,
+    "end": 65.12
   },
   {
     "text": "cada",
-    "start": 77.43,
-    "end": 77.93
+    "start": 65.12,
+    "end": 65.46
   },
   {
     "text": "día",
-    "start": 77.93,
-    "end": 78.19
+    "start": 65.46,
+    "end": 65.7
   },
   {
     "text": "hasta",
-    "start": 78.3,
-    "end": 78.93
+    "start": 65.7,
+    "end": 66.11
   },
   {
     "text": "llegar",
-    "start": 78.93,
-    "end": 79.68
+    "start": 66.11,
+    "end": 66.6
   },
   {
     "text": "a",
-    "start": 79.68,
-    "end": 79.8
+    "start": 66.6,
+    "end": 66.66
   },
   {
     "text": "los",
-    "start": 79.8,
-    "end": 80.16
+    "start": 66.69,
+    "end": 66.92
   },
   {
     "text": "mil",
-    "start": 80.17,
-    "end": 80.54
+    "start": 66.92,
+    "end": 67.09
   },
   {
-    "text": "dólares",
-    "start": 80.54,
-    "end": 81.07
+    "text": "dólares.",
+    "start": 67.17,
+    "end": 67.8
   }
 ]
