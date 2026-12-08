@@ -39,3 +39,9 @@ Día 1 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
 - "Subtítulos y voz desfasados de los labios": causa real, cada pieza de video se redondeaba a cuadros y el audio no; con 25 piezas la voz quedó ~0,4 s corrida. Arreglo: cada pieza dura un número entero de cuadros y el audio se corta a esa misma duración (`atrim` + `apad`). Comprobado: video y audio del render miden 67,80 s.
 - "Hoy llevo cero dólares" sobraba: queda solo "hoy llevo menos 20 dólares".
 - Los eventos de `build.py` ahora se anclan a palabras (`W(i)`), no a segundos fijos: si cambia el corte, todo se mueve solo.
+
+## v3 (2026-12-08): más volumen en la voz
+
+- Pipe pidió subirle un poco a su voz. Sobre el render v2 se rehízo solo el audio (video copiado, sin volver a renderizar): compresor suave, `loudnorm` a -11,6 y limitador después de remuestrear a 48 kHz. Resultado: -11,8 LUFS (antes -14,4), pico -2,4 dBFS.
+- Queda fuera de la puerta `lufs_integrated` (-14 ±1,5) por pedido del usuario. Si los próximos días piden lo mismo, es candidato a cambiar la puerta para esta serie (con `/lp-evolve`).
+- Poner el limitador antes de remuestrear dejó picos en 0 dBFS: va después de `aresample`.
