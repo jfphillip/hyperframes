@@ -1,64 +1,57 @@
-# Día 1 (TikTok, ~30 s)
+# Día 1 (TikTok, ~55 s)
 
-Grabar al final del día, después de la primera sesión con Claude Code: el guion cuenta lo que pasó de verdad. Donde dice [SI FUNCIONÓ] / [SI FALLÓ], leer solo la línea que pasó.
+Grabar al final del día, después de la primera sesión con Claude Code, para contar lo que pasó de verdad. Donde dice [SI FUNCIONÓ] / [SI FALLÓ], leer solo la línea que pasó.
 
-Contador: `DÍA 1 · $0 / $1.000 · sale en 26 días` (si grabas el 7 de diciembre; si es otro día, lo ajusto en la edición).
+Contador: `DÍA 1 · $0 / $1.000 · sale en 25 días` (si grabas el 8 de diciembre; si es otro día, lo ajusto en la edición).
 
-## Gancho (ganador del banco, 9/10)
-
-- **Segundo 0**: Roblox Studio vacío y el pedido escribiéndose en Claude Code. Todavía no se ve ningún resultado.
-- **Texto en pantalla**: `¿LA IA LO PUEDE HACER?`
-- **Primera frase**: "No sé programar. ¿Una IA me puede hacer un juego de Roblox?"
-- **Pago**: el segundo ~26, cuando le das Play y se ve si la plataforma se cae.
-
-Alternativa (8/10): "Le pedí a una IA un juego de Roblox… y esto me dio", con el juego tapado hasta el final.
+Texto en pantalla debajo del contador: `¿LA IA LO PUEDE HACER?`
 
 ## Guion para leer
 
-Unas 80 palabras, unos 30 segundos leído con calma.
+Léelo como si se lo contaras a un amigo, sin prisa. Unas 160 palabras, unos 55 segundos.
 
-> No sé programar. ¿Una IA me puede hacer un juego de Roblox?
+> Día uno creando un juego en Roblox con inteligencia artificial… hasta ganar mil dólares.
 >
-> Día uno. Lo lanzo el 2 de enero, y quiero ganar mil dólares con él.
+> Yo no sé programar. Nunca he escrito una línea de código. Pero quiero tener algo mío: un juego que la gente juegue y que yo pueda vender.
 >
-> Le escribí en español: "hazme una plataforma flotante que se caiga a pedazos".
+> Lo voy a hacer con Claude Code, una inteligencia artificial que programa. Yo le explico en español lo que quiero, y ella escribe el código.
 >
-> Pero espera… me devolvió un montón de código, y yo no sé ni dónde se pega eso.
+> El juego se llama OUT!: ocho jugadores en una isla flotante que se va cayendo a pedazos. Empujas a los demás para sacarlos, y el último que queda en pie gana.
 >
-> Así que también se lo pregunté. Lo pegué. Le di Play…
+> Sale el sábado 2 de enero. Y antes del 31 de marzo quiero haber ganado mil dólares con él. Hoy llevo cero.
 >
-> [SI FUNCIONÓ] …y se cayó. Conmigo encima.
-> [SI FALLÓ] …y no pasó nada. Nada de nada.
+> Hoy abrí Roblox Studio por primera vez, y le pedí a la IA lo más básico: una plataforma flotando en el aire.
 >
-> Mañana: que los jugadores se puedan empujar. Y sigo sin saber programar.
+> [SI FUNCIONÓ] Y ahí está. No es mucho… pero es lo primero que hago en mi vida.
+> [SI FALLÓ] Y me salieron errores que todavía no entiendo. Así empieza esto.
+>
+> Mañana le toca a lo más importante del juego: poder empujar a los otros jugadores. Les voy a mostrar cada día, hasta llegar a los mil dólares.
 
-La última frase ("sigo sin saber programar") conecta con la primera ("no sé programar") para que el video se repita.
+## Qué se ve mientras hablas
 
-## Qué se ve en cada momento
-
-| Tiempo   | Se ve                                                                    | Se oye                            |
-| -------- | ------------------------------------------------------------------------ | --------------------------------- |
-| 0-2 s    | `D01_prompt`: el pedido escribiéndose. Texto `¿LA IA LO PUEDE HACER?`    | Primera frase                     |
-| 2-5 s    | `D01_carro` + contador arriba                                            | "Día uno…"                        |
-| 5-10 s   | `D01_prompt` de cerca, la frase resaltada                                | El pedido textual                 |
-| 10-16 s  | `D01_codigo`: el código bajando sin parar; corte a tu cara confundida    | "Pero espera…"                    |
-| 16-24 s  | `D01_codigo` pegando, el cursor yendo a Play                             | "Así que también se lo pregunté…" |
-| ~24-28 s | **Pago**: `D01_play` a pantalla completa + `D01_reaccion` en una esquina | Lo que pasó                       |
-| 28-31 s  | `D01_carro`                                                              | Mañana + loop                     |
+| Frase                             | Se ve                                                               |
+| --------------------------------- | ------------------------------------------------------------------- |
+| "Día uno creando un juego…"       | Tú en el carro, contador arriba                                     |
+| "Yo no sé programar…"             | Tú en el carro                                                      |
+| "Lo voy a hacer con Claude Code…" | `D01_prompt`: tú escribiendo en Claude Code y el código apareciendo |
+| "El juego se llama OUT!…"         | Tarjeta animada del juego que hago yo (isla, 8 jugadores, empujón)  |
+| "Sale el sábado 2 de enero…"      | Tú en el carro + gráfico `$0 / $1.000`                              |
+| "Hoy abrí Roblox Studio…"         | `D01_studio_vacio`, luego `D01_prompt` con tu pedido resaltado      |
+| [SI FUNCIONÓ] / [SI FALLÓ]        | `D01_play` a pantalla completa y `D01_reaccion` en una esquina      |
+| "Mañana le toca…"                 | Tú en el carro                                                      |
 
 ## Clips que necesito
 
 | Archivo                | Qué grabar                                                                              | Duración    |
 | ---------------------- | --------------------------------------------------------------------------------------- | ----------- |
-| `D01_carro.mp4`        | Tú en el carro leyendo el guion completo, **vertical**, 2 tomas seguidas                | 1-2 min     |
+| `D01_carro.mp4`        | Tú en el carro leyendo el guion completo, **vertical**, 2 tomas seguidas                | 2-3 min     |
 | `D01_studio_vacio.mp4` | Roblox Studio recién abierto, la plantilla vacía, **antes de hacer nada**               | 10 s        |
 | `D01_prompt.mp4`       | Pantalla: escribes el pedido en Claude Code y esperas la respuesta completa, sin cortar | lo que dure |
-| `D01_codigo.mp4`       | Pantalla: preguntas dónde va el código, lo pegas en Studio                              | lo que dure |
-| `D01_play.mp4`         | Pantalla: le das Play y pruebas, con los errores incluidos. Varias pruebas si hay       | 1-3 min     |
+| `D01_play.mp4`         | Pantalla: le das Play y pruebas lo que hizo la IA, con los errores incluidos            | 1-3 min     |
 | `D01_reaccion.mp4`     | Tu cara (segundo celular en el escritorio) cuando le das Play la primera vez            | lo que dure |
 
 ## Empaque
 
-- **Texto del post**: `Día 1: ¿una IA me puede hacer un juego de Roblox si no sé programar? 🎮 Meta: $1.000`
+- **Texto del post**: `Día 1 creando un juego en Roblox con IA hasta ganar $1.000. No sé programar 🎮`
 - **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #out`
 - **Comentario fijado**: `¿Llego a los $1.000 antes del 31 de marzo? Sí o no 👇 (comenta TESTER si quieres jugar antes que nadie)`

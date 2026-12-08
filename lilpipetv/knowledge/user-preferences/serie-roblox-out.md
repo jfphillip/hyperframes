@@ -8,9 +8,9 @@ context: "Contenido desde diciembre 2026"
 evidence: "Pide una serie 'Día 1 intentando hacer 1.000 dólares con Roblox', en Shorts y videos largos, grabada en el carro con storytelling y clips de lo que hace; construye el juego con Claude Code sin saber programar; lanzamiento 1 o 3 de enero de 2027; vende game passes y objetos"
 limitations: "Todavía no hay métricas de este contenido"
 results: "Biblia de la serie solo TikTok, banco de ganchos calificados y Día 1 entregados el 2026-12-07"
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [roblox, out, serie, tiktok, cortos, carro, ganchos]
-summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': solo TikTok, solo cortos, la meta es vistas y atención"
+summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención"
 ---
 
 # Nueva línea: serie de su juego de Roblox OUT! como producto
@@ -35,3 +35,9 @@ summary: "Serie 'Día N intentando ganar $1.000 con mi juego de Roblox': solo Ti
 - **Solo TikTok, solo videos cortos** en este proyecto. No se hacen videos largos.
 - **Lo que importa son las vistas, la atención y la viralidad.** Monetizar en TikTok no importa. Los $1.000 siguen siendo la meta del juego y la tensión de la historia.
 - Pide estudiar el storytelling y calificar los ganchos con toda la información que ha pasado. El banco calificado está en `serie-out/README.md`.
+
+## Corrección del 2026-12-08 (guiones)
+
+- El primer guion del Día 1 "no tenía sentido": no explicaba qué IA usa ni conectaba la historia. Pide **storytelling genuino**, no velocidad, y **nada de "pero espera…"** ni frases de suspenso sin sentido.
+- Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**.
+- Cada guion deja claro quién es, qué juego hace, con qué IA (Claude Code), para qué ($1.000, sale el 2 de enero) y en qué día va. Esto manda sobre la regla de micro-preguntas de la skill de ganchos.

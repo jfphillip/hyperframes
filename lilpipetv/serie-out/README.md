@@ -1,86 +1,99 @@
 # Serie OUT! (solo TikTok, solo videos cortos)
 
-"Día N intentando ganar $1.000 con mi juego de Roblox (sin saber programar)".
+Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**.
 
-**Objetivo de la serie: vistas, atención y viralidad.** Monetizar en TikTok no importa. Los $1.000 son la meta del juego y la tensión de la historia, no la meta del canal.
+**Objetivo de la serie: vistas, atención y viralidad.** Monetizar en TikTok no importa. Los $1.000 son la meta del juego y lo que le da tensión a la historia.
 
 ## Datos fijos
 
 |                      |                                                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Plataforma           | **Solo TikTok, solo cortos.** Vertical 1080x1920. En este proyecto no se hacen videos largos                                               |
-| Duración             | **20-35 s** por episodio (máximo 45 s; la regla del sistema es máximo 60 s)                                                                |
-| Juego                | **OUT!**, party game de empujones: 8 jugadores, arena que se cae a pedazos, el último en pie gana                                          |
-| Cómo se construye    | Claude Code + IA. Pipe no sabe programar: es el reto                                                                                       |
+| Duración             | 40-60 s. La historia manda: si se entiende en 40, se deja en 40                                                                            |
+| Juego                | **OUT!**: 8 jugadores en una isla flotante que se cae a pedazos; empujas a los demás y el último en pie gana                               |
+| Cómo se construye    | Con **Claude Code**, una IA que programa: Pipe le explica en español lo que quiere y ella escribe el código. Pipe no sabe programar        |
+| Por qué              | Pipe quiere tener algo suyo: un juego que la gente juegue y que él pueda vender                                                            |
 | Lanzamiento          | **Sábado 2 de enero de 2027, 6:00 pm (Colombia)**                                                                                          |
 | Meta del juego       | **$1.000 USD antes del 31 de marzo de 2027** (≈ 376.000 Robux gastados por jugadores; ver `knowledge/platform-strategies/roblox-devex.md`) |
-| Contador en pantalla | `DÍA N · $X / $1.000` arriba, siempre igual. Antes del lanzamiento añade `· sale en N días`; después, `· N jugadores`                      |
+| Contador en pantalla | `DÍA N · $X / $1.000` arriba. Antes del lanzamiento añade `· sale en N días`; después, `· N jugadores`                                     |
 | Reglas del reto      | 1) Todo el código lo escribe la IA. 2) Se muestra cada dólar. 3) La fecha no se mueve. 4) Si sale mal, se cuenta                           |
 
-## La historia de la serie
+## Cómo se cuenta la historia
 
-Una serie diaria funciona cuando cada episodio cierra una pregunta pequeña y deja abierta la grande. Tres preguntas grandes, una por acto:
+Lo pidió Pipe el 8-12-2026, después de leer el primer guion: **historia de verdad, que se entienda y que conecte**. Nada de frases de relleno para retener ("pero espera…"), nada de ir rápido por ir rápido.
 
-| Acto            | Días                        | Pregunta grande                                             | Qué la mantiene viva                                         |
-| --------------- | --------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
-| 1. Construcción | Día 1 al 26 (7 dic - 1 ene) | ¿Alguien que no sabe programar puede hacer un juego con IA? | Cada día una pieza nueva que puede fallar, y la cuenta atrás |
-| 2. Lanzamiento  | Sábado 2 de enero           | ¿Alguien lo va a jugar?                                     | Los seguidores probadores, el evento en vivo                 |
-| 3. La meta      | 3 ene - 31 mar              | ¿Llega a $1.000?                                            | El número real cada semana, los retos con seguidores         |
+### Las 4 cosas que cada video tiene que dejar claras
 
-Los personajes que se repiten:
+Quien llega por primera vez no sabe nada. Cada episodio lo dice en una o dos frases, con palabras distintas cada día:
 
-- **Pipe**: el que no sabe y lo intenta igual. Se ríe de sus errores. El público lo acompaña porque puede fallar.
-- **La IA**: el compañero raro que a veces lo salva y a veces lo arruina. Sus errores son los mejores momentos.
-- **Los seguidores**: los probadores ("comenta TESTER") y los rivales. Entran a la historia y la empujan.
-- **El reloj**: el contador. Sube la presión sin decir nada.
+1. **Quién**: Pipe, que no sabe programar.
+2. **Qué**: está creando un juego de Roblox, OUT!, con una IA (Claude Code).
+3. **Para qué**: ganar $1.000 antes del 31 de marzo. Sale el 2 de enero.
+4. **Dónde va**: día N, cuántos dólares lleva, cuántos días faltan.
 
-### Esqueleto de cada episodio (20-35 s)
+### Esqueleto de cada episodio (40-60 s)
 
-Regla de historia: entre escena y escena va **"pero"** o **"por eso"**, nunca "y luego". Así cada parte causa la siguiente.
+Cada parte lleva a la siguiente, como se le cuenta algo a un amigo en el carro.
 
-| Tiempo     | Parte                   | Qué pasa                                                                                         |
-| ---------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| 0-2 s      | **Gancho**              | Una pregunta que se ve: la pantalla, el error o el reto. Texto en pantalla de 6 palabras o menos |
-| 2-5 s      | Contexto                | Una sola línea con el contador: "Día 4. No sé programar. Cero dólares."                          |
-| 5-15 s     | El intento              | Lo que le pidió a la IA hoy, con su frase textual                                                |
-| 15-22 s    | **Pero…**               | El problema. Abre una pregunta nueva antes de que la primera se canse: "pero espera…"            |
-| 22-30 s    | **Por eso…** y pago     | Lo que hizo. El pago es **visual**: le da Play y se ve si funciona                               |
-| último 2 s | Gancho de mañana + loop | La frase de mañana conecta con la primera del video para que se repita                           |
+| Parte                        | Qué se dice                                                                                   | Qué se ve                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------- |
+| **1. El título**             | "Día N creando un juego en Roblox con IA hasta ganar mil dólares."                            | Pipe en el carro + contador   |
+| **2. Dónde vamos**           | Quién es, qué juego hace y con qué IA, en 2-3 frases (el Día 1 más largo; después, una frase) | Carro, con clips del juego    |
+| **3. Lo de hoy**             | Lo que quería lograr hoy y por qué importa para el juego                                      | Pantalla: Studio, Claude Code |
+| **4. Lo que pasó de verdad** | Cómo le fue, con lo que sintió. Si falló, se cuenta igual                                     | Pantalla: le da Play; su cara |
+| **5. Lo que sigue**          | Lo de mañana y una frase honesta de cómo va el reto                                           | Carro                         |
 
 Lo que no se hace:
 
-- Abrir con el resultado ("esto es lo que logré"): responde la pregunta en el segundo 0 y ya no hay por qué quedarse.
-- Contar el pago con palabras: si funcionó, se ve.
-- Inventar fracasos o éxitos. Si el día fue aburrido, el episodio es corto y el gancho es la pregunta de mañana.
+- Frases de suspenso que no vienen de lo que pasó ("pero espera…", "no vas a creer…").
+- Dar por sabido lo que el espectador nuevo no sabe: qué es OUT!, qué IA es, por qué los $1.000.
+- Inventar fracasos o éxitos. Si el día fue tranquilo, se cuenta como fue.
+
+### La serie en 3 actos
+
+| Acto            | Días                      | Lo que el público quiere saber                              |
+| --------------- | ------------------------- | ----------------------------------------------------------- |
+| 1. Construcción | Día 1 al 26 (dic - 1 ene) | ¿Alguien que no sabe programar puede hacer un juego con IA? |
+| 2. Lanzamiento  | Sábado 2 de enero         | ¿Alguien lo va a jugar?                                     |
+| 3. La meta      | 3 ene - 31 mar            | ¿Llega a $1.000?                                            |
+
+Los que aparecen siempre:
+
+- **Pipe**: el que no sabe y lo intenta igual. Cuenta lo que le sale y lo que no.
+- **La IA (Claude Code)**: a veces lo salva y a veces se equivoca. Se cuenta tal cual.
+- **Los seguidores**: los probadores ("comenta TESTER") y después los rivales en el juego.
+- **El contador**: día, dólares y días que faltan.
 
 ## Banco de ganchos calificados
+
+Desde el 8-12-2026 cada video abre con el título fijo ("Día N creando un juego en Roblox con IA…"). Estos ganchos son **el tema del día**: van en el texto en pantalla debajo del contador y en el texto del post, y deciden qué se graba ese día.
 
 Hechos con el marco de "ganchos de pregunta": un buen gancho crea una pregunta que el espectador no se estaba haciendo, y la respuesta llega al final y se ve. Tipos: 1 desenlace (¿qué pasa?), 2 transformación (¿cómo queda?), 3 reto (¿lo logra?), 4 medida o tiempo (¿cuánto?). Nota de 1 a 10 por fuerza de la pregunta y qué tan visual es el pago.
 
 Salen de: la descripción de OUT!, el prompt de contenido que pasaste (retos, POV, "si me sacas te regalo", "1 contra 7", "solo con dash"), los formatos que ya funcionaron en el nicho (`knowledge/viral-patterns/formatos-serie-dev-roblox.md`) y la conversación de la serie.
 
-| #   | Gancho (lo que dice Pipe)                                       | Tipo | Segundo 0                                    | Texto en pantalla        | Nota  | Cuándo                                                  |
-| --- | --------------------------------------------------------------- | ---- | -------------------------------------------- | ------------------------ | ----- | ------------------------------------------------------- |
-| 1   | "No sé programar. ¿Una IA me puede hacer un juego de Roblox?"   | 3    | Studio vacío y el prompt escribiéndose       | ¿LA IA LO PUEDE HACER?   | **9** | **Día 1 (ganador)**                                     |
-| 2   | "El empujón hecho en 1 minuto, en 10 minutos y en 1 hora"       | 4    | Cronómetro en 1:00 y el empujón cutre        | 1 MIN VS 1 HORA          | 9     | Cuando ya exista el empujón (~Día 4-6)                  |
-| 3   | "Si me sacas de la arena, te regalo…"                           | 1    | Pipe en el borde, 7 jugadores rodeándolo     | SI ME SACAS, TE REGALO…  | 9     | Primera prueba con seguidores y después del lanzamiento |
-| 4   | "1 contra 7. ¿Cuánto aguanto?"                                  | 4    | Pipe solo en el centro, cronómetro corriendo | 1 CONTRA 7               | 9     | Con jugadores reales                                    |
-| 5   | "Le pedí a una IA un juego de Roblox… y esto me dio"            | 2    | Pipe leyendo la respuesta, el juego tapado   | LE PEDÍ UN JUEGO A LA IA | 8     | Alternativa del Día 1                                   |
-| 6   | "Claude contra ChatGPT: ¿quién hace mejor el mapa?"             | 3    | Dos pantallas lado a lado, mismo pedido      | CLAUDE VS CHATGPT        | 8     | Día de mapas (~Día 10-14)                               |
-| 7   | "¿Mis seguidores pueden romper mi juego?"                       | 3    | El servidor llenándose de nombres            | ¿LO PUEDEN ROMPER?       | 8     | Día de probadores (comenta TESTER)                      |
-| 8   | "¿Cuánto gané hoy con mi juego de Roblox?"                      | 4    | El panel de ventas tapado                    | ¿CUÁNTO GANÉ HOY?        | 8     | Solo después del lanzamiento                            |
-| 9   | "La IA rompió mi juego… y faltan N días"                        | 2    | El juego roto, en rojo                       | FALTAN N DÍAS            | 8     | **Solo si pasa de verdad**                              |
-| 10  | "Tengo 26 días para hacer un juego de Roblox. No sé programar." | 4    | Studio vacío y el contador 26                | 26 DÍAS · 0 CÓDIGO       | 7     | Video fijado del perfil                                 |
-| 11  | "Le di 1 hora a la IA para hacer el mapa"                       | 4    | Cronómetro en 60:00                          | 1 HORA PARA EL MAPA      | 7     | Día de mapas                                            |
-| 12  | "¿Se puede ganar solo con el dash?"                             | 3    | Pipe sin empujón, solo dash                  | SOLO CON DASH            | 7     | Con jugadores reales                                    |
-| 13  | "Le escribí 'hazlo más divertido'… y esto pasó"                 | 2    | El prompt de 3 palabras                      | "HAZLO MÁS DIVERTIDO"    | 7     | Cuando agregue la ronda loca                            |
-| 14  | "8 jugadores. Solo uno queda en pie."                           | 1    | La arena llena empezando a caerse            | SOLO 1 QUEDA             | 7     | Clips de juego para vender OUT!                         |
-| 15  | "POV: tu mejor amigo te traiciona en OUT!"                      | 1    | Dos jugadores juntos en el borde             | POV: TU AMIGO            | 7     | Clips de juego para vender OUT!                         |
-| 16  | "¿Qué tan malo puede ser un juego hecho en 3 días?"             | 2    | Pipe tapando la pantalla con la mano         | 3 DÍAS. ¿QUÉ TAN MALO?   | 6     | Día 3 si el juego está feo                              |
-| 17  | "Para ganar mil dólares necesito 376 mil Robux"                 | 4    | El número gigante                            | 376.000 ROBUX            | 5     | Solo como frase del medio                               |
-| 18  | "Esto es lo que logré hacer hoy en Roblox… y no sé programar"   | 2    | El resultado del día                         | DÍA 1                    | 4     | No como gancho: sirve de cierre                         |
+| #   | Gancho (lo que dice Pipe)                                       | Tipo | Segundo 0                                    | Texto en pantalla        | Nota | Cuándo                                                  |
+| --- | --------------------------------------------------------------- | ---- | -------------------------------------------- | ------------------------ | ---- | ------------------------------------------------------- |
+| 1   | "No sé programar. ¿Una IA me puede hacer un juego de Roblox?"   | 3    | Studio vacío y el prompt escribiéndose       | ¿LA IA LO PUEDE HACER?   | 9    | Tema del Día 1 (texto en pantalla)                      |
+| 2   | "El empujón hecho en 1 minuto, en 10 minutos y en 1 hora"       | 4    | Cronómetro en 1:00 y el empujón cutre        | 1 MIN VS 1 HORA          | 9    | Cuando ya exista el empujón (~Día 4-6)                  |
+| 3   | "Si me sacas de la arena, te regalo…"                           | 1    | Pipe en el borde, 7 jugadores rodeándolo     | SI ME SACAS, TE REGALO…  | 9    | Primera prueba con seguidores y después del lanzamiento |
+| 4   | "1 contra 7. ¿Cuánto aguanto?"                                  | 4    | Pipe solo en el centro, cronómetro corriendo | 1 CONTRA 7               | 9    | Con jugadores reales                                    |
+| 5   | "Le pedí a una IA un juego de Roblox… y esto me dio"            | 2    | Pipe leyendo la respuesta, el juego tapado   | LE PEDÍ UN JUEGO A LA IA | 8    | Alternativa del Día 1                                   |
+| 6   | "Claude contra ChatGPT: ¿quién hace mejor el mapa?"             | 3    | Dos pantallas lado a lado, mismo pedido      | CLAUDE VS CHATGPT        | 8    | Día de mapas (~Día 10-14)                               |
+| 7   | "¿Mis seguidores pueden romper mi juego?"                       | 3    | El servidor llenándose de nombres            | ¿LO PUEDEN ROMPER?       | 8    | Día de probadores (comenta TESTER)                      |
+| 8   | "¿Cuánto gané hoy con mi juego de Roblox?"                      | 4    | El panel de ventas tapado                    | ¿CUÁNTO GANÉ HOY?        | 8    | Solo después del lanzamiento                            |
+| 9   | "La IA rompió mi juego… y faltan N días"                        | 2    | El juego roto, en rojo                       | FALTAN N DÍAS            | 8    | **Solo si pasa de verdad**                              |
+| 10  | "Tengo 26 días para hacer un juego de Roblox. No sé programar." | 4    | Studio vacío y el contador 26                | 26 DÍAS · 0 CÓDIGO       | 7    | Video fijado del perfil                                 |
+| 11  | "Le di 1 hora a la IA para hacer el mapa"                       | 4    | Cronómetro en 60:00                          | 1 HORA PARA EL MAPA      | 7    | Día de mapas                                            |
+| 12  | "¿Se puede ganar solo con el dash?"                             | 3    | Pipe sin empujón, solo dash                  | SOLO CON DASH            | 7    | Con jugadores reales                                    |
+| 13  | "Le escribí 'hazlo más divertido'… y esto pasó"                 | 2    | El prompt de 3 palabras                      | "HAZLO MÁS DIVERTIDO"    | 7    | Cuando agregue la ronda loca                            |
+| 14  | "8 jugadores. Solo uno queda en pie."                           | 1    | La arena llena empezando a caerse            | SOLO 1 QUEDA             | 7    | Clips de juego para vender OUT!                         |
+| 15  | "POV: tu mejor amigo te traiciona en OUT!"                      | 1    | Dos jugadores juntos en el borde             | POV: TU AMIGO            | 7    | Clips de juego para vender OUT!                         |
+| 16  | "¿Qué tan malo puede ser un juego hecho en 3 días?"             | 2    | Pipe tapando la pantalla con la mano         | 3 DÍAS. ¿QUÉ TAN MALO?   | 6    | Día 3 si el juego está feo                              |
+| 17  | "Para ganar mil dólares necesito 376 mil Robux"                 | 4    | El número gigante                            | 376.000 ROBUX            | 5    | Solo como frase del medio                               |
+| 18  | "Esto es lo que logré hacer hoy en Roblox… y no sé programar"   | 2    | El resultado del día                         | DÍA 1                    | 4    | No como gancho: sirve de cierre                         |
 
-Por qué ganó el #1: la pregunta ("¿la IA puede?") nace de la imagen, cualquiera la entiende en un segundo y la respuesta solo llega cuando le da Play al final. El #18, que era el gancho anterior del Día 1, baja a 4 porque muestra el resultado primero.
+El #1 es el tema del Día 1: la pregunta ("¿la IA puede?") se entiende en un segundo y se responde cuando le da Play. El #18 baja a 4 porque muestra el resultado antes de contar la historia.
 
 Los #3, #4, #12, #14 y #15 hacen dos trabajos: suben vistas y le muestran el juego a quien lo puede jugar. Necesitan jugadores reales, así que llegan desde la primera prueba con seguidores.
 
@@ -90,7 +103,7 @@ Se ajusta a lo que pase de verdad cada día. Un episodio por día, a la misma ho
 
 | Fecha      | Día   | Episodio clave                                                        | Gancho                    |
 | ---------- | ----- | --------------------------------------------------------------------- | ------------------------- |
-| 7 dic      | 1     | ¿La IA me puede hacer un juego?                                       | #1                        |
+| 8 dic      | 1     | ¿La IA me puede hacer un juego?                                       | #1                        |
 | ~9-12 dic  | 3-6   | El empujón: 1 min vs 10 min vs 1 hora                                 | #2                        |
 | ~14-17 dic | 8-11  | Primera prueba con seguidores (los que comentaron TESTER)             | #7, #3                    |
 | ~18-21 dic | 12-15 | Mapas: Claude contra ChatGPT, o 1 hora para el mapa                   | #6, #11                   |
@@ -129,10 +142,10 @@ Lo que dice TikTok (hecho): el feed Para Ti ordena videos por la probabilidad de
 
 Lo que hacemos con eso (hipótesis hasta tener números propios):
 
-- **Comentarios como parte de la historia**: cada episodio pide algo concreto ("comenta TESTER", "¿funciona o no?", "¿qué le agrego mañana?"). Los mejores comentarios se responden **con un video**: es el episodio del día siguiente o uno extra.
+- **Comentarios como parte de la historia**: cada episodio pide algo concreto ("comenta TESTER", "¿qué le agrego mañana?"). Los mejores comentarios se responden **con un video**: es el episodio del día siguiente o uno extra.
 - **Comentario fijado** con una apuesta: "¿Llego a los $1.000? Sí o no".
 - **Serie fácil de seguir**: `DÍA N` en el primer fotograma y en el texto del post. Si TikTok te muestra la opción de listas de reproducción, una lista "OUT!" con todos los días.
-- **Cortos**: 20-35 s. Lo corto se termina y se repite más; se mide en la analítica de TikTok antes de convertirlo en regla.
+- **Duración**: 40-60 s, lo que pida la historia. Se mide con la analítica de TikTok (porcentaje que lo ve completo) antes de cambiarla.
 - **Cada video es nuevo**: el contador cambia cada día, nunca se resube el mismo video.
 - **3-5 hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #out`.
 - Tono para todo público. Nunca prometer Robux gratis.
