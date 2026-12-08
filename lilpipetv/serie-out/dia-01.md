@@ -52,6 +52,6 @@ Léelo como si se lo contaras a un amigo, sin prisa. Unas 160 palabras, unos 55 
 
 ## Empaque
 
-- **Texto del post**: `Día 1 creando un juego en Roblox con IA hasta ganar $1.000. No sé programar 🎮`
-- **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #out`
+- **Texto del post**: `Día 1 creando un juego en Roblox con IA hasta ganar $1.000. No sé programar, así que lo hace Claude. Sale el 2 de enero 🎮`
+- **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #claudeai` (`#claudeai` en lugar de `#out`: "out" es una palabra demasiado común para encontrar público; hipótesis, a revisar con las métricas)
 - **Comentario fijado**: `¿Llego a los $1.000 antes del 31 de marzo? Sí o no 👇 (comenta TESTER si quieres jugar antes que nadie)`
