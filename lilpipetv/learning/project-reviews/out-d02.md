@@ -7,7 +7,7 @@ source: "Edición del 2026-12-09 con la toma del carro y 4 grabaciones de pantal
 context: "Serie OUT! en TikTok, segundo episodio; primer guion que pasó la rúbrica de guion con 100/100"
 evidence: "Pendiente: el video aún no está publicado"
 limitations: "Sin métricas todavía; solo se grabaron los intentos 1 y 5, los intentos 2-4 van sobre el código de Studio; 43,1 s, un poco sobre los 30-40 s de la rúbrica"
-results: "v1 (43,1 s): pregunta ¿CUÁNTOS INTENTOS? desde el fotograma 0, pago visual INTENTO 5 ✓ con el empujón, loop con Codex que vuelve enojado"
+results: "v1 (43,1 s) con el inicio y la isla quietos; v2 con acercamiento de cámara, sin congelados. Pregunta ¿CUÁNTOS INTENTOS? desde el fotograma 0, pago INTENTO 5 ✓ con el empujón, loop con Codex que vuelve enojado"
 updated: 2026-12-09
 tags: [proyecto, tiktok, out, serie, carro, pantalla]
 summary: "Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA"
@@ -45,3 +45,4 @@ Día 2 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
 
 - `review.py` sobre la v1: -11,8 LUFS (fuera de la puerta por pedido de Pipe, igual que el Día 1), congelados de 0,7 a 4,7 s (fotograma 0 quieto bajo el título) y de 9,7 a 11,3 s (isla quieta), plano más largo 9,2 s, 2,4 s de silencio en la cola.
 - El clip del juego no sirve para dar movimiento al inicio: a los 4 s ya hay un "¡PUM!" que adelanta el pago. Arreglo en la v2: acercamiento lento de cámara (escala 1 → 1,14 en el fotograma 0, 1 → 1,1 en la isla).
+- v2: `check` pasa, congelados ninguno, -11,8 LUFS, pico -2,4 dBTP, video 43,1 s. Quedan dos avisos: LUFS (pedido de Pipe) y plano más largo 9,2 s (23,2 → 32,4). Ese aviso es del detector: el prompt y el código de Codex son la misma pantalla oscura y el corte de 29,0 s no se detecta. Entregada.

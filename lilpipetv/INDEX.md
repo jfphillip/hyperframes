@@ -122,6 +122,7 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 | R    | media | 2026-11-29  | [review-mama](learning/project-reviews/mama.md) (entregado)                         | POV tu mamá te llama mientras minas (creeper, pausa, guardando, CRT)                 |
 | R    | media | 2026-11-29  | [review-mundos](learning/project-reviews/mundos.md) (entregado)                     | 5/10 mundos de videojuegos en los que no sobrevivirías                               |
 | R    | media | 2026-12-08  | [review-out-d01](learning/project-reviews/out-d01.md) (en-revision)                 | Día 1 de OUT!: quién es, qué juego hace, con qué IA, la meta y la primera plataforma |
+| R    | media | 2026-12-09  | [review-out-d02](learning/project-reviews/out-d02.md) (en-revision)                 | Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA              |
 | R    | media | 2026-11-29  | [review-pov-amigo](learning/project-reviews/pov-amigo.md) (entregado)               | Versión del POV del amigo con mundo de arte propio (lib/world.js)                    |
 | R    | media | 2026-11-29  | [review-salvar-kaizen](learning/project-reviews/salvar-kaizen.md) (entregado)       | Salvar a Kaizen (personajes propios)                                                 |
 | R    | media | 2026-11-29  | [review-secret-door](learning/project-reviews/secret-door.md) (entregado)           | POV tu amigo encuentra tu puerta secreta                                             |
