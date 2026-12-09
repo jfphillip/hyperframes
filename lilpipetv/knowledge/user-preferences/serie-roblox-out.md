@@ -8,7 +8,7 @@ context: "Contenido desde diciembre 2026"
 evidence: "Pide una serie 'Día 1 intentando hacer 1.000 dólares con Roblox', en Shorts y videos largos, grabada en el carro con storytelling y clips de lo que hace; construye el juego con Claude Code sin saber programar; lanzamiento 1 o 3 de enero de 2027; vende game passes y objetos"
 limitations: "Todavía no hay métricas de este contenido"
 results: "Biblia de la serie solo TikTok, banco de ganchos calificados y Día 1 entregados el 2026-12-07"
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [roblox, out, serie, tiktok, cortos, carro, ganchos]
 summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención"
 ---
@@ -41,3 +41,9 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
 - El primer guion del Día 1 "no tenía sentido": no explicaba qué IA usa ni conectaba la historia. Pide **storytelling genuino**, no velocidad, y **nada de "pero espera…"** ni frases de suspenso sin sentido.
 - Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**.
 - Cada guion deja claro quién es, qué juego hace, con qué IA (Claude Code), para qué ($1.000, sale el 2 de enero) y en qué día va. Esto manda sobre la regla de micro-preguntas de la skill de ganchos.
+
+## Decisión del 2026-12-09 (calidad de guiones)
+
+- "Creemos la serie perfecta": **ningún guion se aprueba sin la mejor puntuación posible**, usando todas las skills instaladas. Si hay que cambiar el gancho o el tema del día, se cambia.
+- La puerta es `serie-out/rubrica-guion.md` (10 criterios, 100/100 en papel); lo que depende de la grabación se revisa otra vez en la edición.
+- Pidió aprender de los errores: quedan anotados en esa misma rúbrica.

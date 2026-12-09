@@ -1,89 +1,115 @@
-# Día 2 (TikTok, ~45 s): el empujón
+# Día 2 (TikTok, ~35 s): ¿cuántos intentos para el empujón?
 
 Ayer el video cerró con "mañana toca lo más importante: crear la habilidad principal, que es empujar". Hoy se cumple esa promesa.
 
-Grabar al final del día, después de la sesión con Claude Code, para contar lo que pasó de verdad. Donde hay opciones entre corchetes, leer solo la que pasó y poner los números reales (intentos, lo que hizo el muñeco).
+**Versión 3 (9-12-2026), aprobada con 100/100 en `serie-out/rubrica-guion.md`.** La pregunta del día cambió de "¿la IA hace el empujón?" (todos suponen que sí) a "¿cuántos intentos le toma?", una pregunta que nadie se hacía, que solo se responde al final y que cada espectador puede apostar en los comentarios.
+
+Grabar al final del día, después de la sesión con Claude Code. **Cuenta los intentos de verdad**: cada vez que le das Play para probar el empujón es un intento. Los números entre corchetes se llenan con lo que pasó.
 
 Contador: `DÍA 2 · -$20 / $1.000 · SALE EN 23 DÍAS` (si se publica el 10 de diciembre; si es otro día, lo ajusto en la edición).
 
-Versión 2 del guion (9-12-2026), reescrita después de calificar la primera con la skill `yt-script`: la pregunta del día ahora se abre en el segundo 4 y no en el 17, el resumen para nuevos va después de la pregunta y el cierre tiene un solo pedido. Detalle en "Calificación" al final.
-
 ## Gancho
 
-- **Segundo 0**: tu personaje frente a un muñeco en la isla, todavía sin empujar (la pregunta: ¿se va a mover?).
-- **Texto en pantalla** debajo del contador: `¿LA IA HACE EL EMPUJÓN?`
-- **Primeras frases**: el título fijo y enseguida "En mi juego no puedes ganar si no puedes empujar, y a 23 días de lanzarlo, todavía nadie puede. Hoy lo intenta Claude."
+- **Fotograma 0**: tu personaje frente al muñeco en la isla. Si el primer intento falló, es ese momento: aprietas la tecla y no pasa lo que debía. Si funcionó a la primera, es el muñeco quieto justo antes.
+- **Texto en pantalla** debajo del contador: `¿CUÁNTOS INTENTOS?` y un marcador `INTENTO 0` que sube con cada intento.
+- **Primeras frases**: el título fijo y enseguida "Si la IA no logra esto, no hay juego: faltan 23 días y todavía nadie puede empujar. ¿Cuántos intentos crees que le toma?"
 
 ## Guion para leer
 
-Léelo como si se lo contaras a un amigo, sin prisa. Unas 130 palabras, unos 45 segundos ya editado. Lo que salga distinto y sea verdad, déjalo: en el Día 1 lo improvisado ("contando la suscripción de Claude") funcionó mejor que lo leído.
+Léelo como si se lo contaras a un amigo, sin prisa. Unas 100 palabras, unos 35 segundos ya editado. Lo que salga distinto y sea verdad, déjalo.
 
 > Día dos creando un juego en Roblox con inteligencia artificial hasta ganar mil dólares.
 >
-> En mi juego no puedes ganar si no puedes empujar, y a 23 días de lanzarlo, todavía nadie puede. Hoy lo intenta Claude.
+> Si la IA no logra esto, no hay juego: faltan 23 días y todavía nadie puede empujar. ¿Cuántos intentos crees que le toma?
 >
-> Si es la primera vez que me ves: yo no sé programar. Mi juego se llama OUT!: ocho jugadores en una isla que se cae a pedazos, y gana el último en pie. Todo el código lo escribe Claude, una inteligencia artificial.
+> Yo no sé programar, todo el código lo escribe Claude, y en mi juego, OUT!, gana el último que queda en la isla.
 >
-> Le escribí esto: [lee tu pedido tal cual lo escribiste].
+> Le pedí: [tu pedido, en una frase].
 >
-> Le pedí un muñeco para probarlo, apreté la tecla, y…
+> Intento uno: [lo que pasó].
 >
-> [SI FUNCIONÓ A LA PRIMERA] …salió volando de la isla. A la primera.
-> [SI TOMÓ VARIOS INTENTOS] …[lo que pasó en el primero: salió volando hasta el cielo / me empujé yo mismo / no se movió]. Le conté a Claude qué pasó, y en el intento número [N]… salió volando de la isla.
-> [SI NO FUNCIONÓ HOY] …[lo que pasó]. Lo intenté [N] veces y todavía no funciona.
+> [Por cada intento que falló, máximo dos más:] Le dije a Claude: [lo que le dijiste]. Intento [N]: [lo que pasó].
 >
-> [SI FUNCIONÓ] Ya existe lo más importante del juego. Mañana: que la isla se vaya cayendo.
-> [SI NO FUNCIONÓ] Mañana sigo, porque sin esto no hay juego.
+> [Si hubo más de tres intentos:] Y así seguí, hasta el intento [N]…
 >
-> Ayúdenme con algo: ¿con qué tecla empujo, E, F o clic? Comenten. La más votada se queda en el juego.
+> [EL QUE FUNCIONÓ] …y salió volando de la isla. [N] intentos.
+>
+> [SI HOY NO FUNCIONÓ] Intento [N], y todavía no. Mañana sigo, porque sin esto no hay juego.
+
+Lo de mañana ("la isla se empieza a caer") no se dice: va escrito en pantalla en los últimos segundos, como el "MAÑANA, DÍA 2: EL EMPUJÓN" del Día 1. Así el video termina justo en la respuesta.
 
 ## Qué se ve mientras hablas
 
-| Tiempo  | Frase                                         | Se ve                                                                      |
-| ------- | --------------------------------------------- | -------------------------------------------------------------------------- |
-| 0-4 s   | Título                                        | `D02_play`: tu personaje frente al muñeco, quieto; contador y texto arriba |
-| 4-10 s  | "En mi juego no puedes ganar…"                | Tarjeta: 8 jugadores quietos en la isla, nadie se mueve (la hago yo)       |
-| 10-20 s | "Si es la primera vez que me ves…"            | Tú en el carro y la tarjeta de OUT! del Día 1 (la reutilizo)               |
-| 20-25 s | "Le escribí esto…"                            | `D02_prompt`: tu pedido escribiéndose, con zoom al texto                   |
-| 25-28 s | "Le pedí un muñeco… apreté la tecla, y…"      | `D02_play` a pantalla completa                                             |
-| 28-36 s | El resultado (y los intentos, si hubo varios) | `D02_play` en el momento exacto y `D02_reaccion` justo en esa palabra      |
-| 36-45 s | Lo de mañana y la votación                    | Tú en el carro; aparecen las tres opciones E / F / CLIC en pantalla        |
+| Tiempo  | Frase                            | Se ve                                                                                           |
+| ------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 0-4 s   | Título                           | `D02_play`: el fotograma 0; contador, `¿CUÁNTOS INTENTOS?` e `INTENTO 0`                        |
+| 4-9 s   | "Si la IA no logra esto…"        | Tarjeta: los 8 jugadores quietos en la isla, nadie se mueve (la hago yo)                        |
+| 9-14 s  | "Yo no sé programar…"            | Tú en el carro; la tarjeta de OUT! del Día 1 en pequeño                                         |
+| 14-17 s | "Le pedí…"                       | `D02_prompt`: tu pedido escribiéndose, con zoom al texto                                        |
+| 17-30 s | Cada intento                     | `D02_play` en cada Play; el marcador sube (`INTENTO 1`, `2`…) con un golpe de sonido            |
+| 30-34 s | El que funcionó y "[N] intentos" | `D02_play` justo en el empujón, `D02_reaccion` en esa palabra y el número grande                |
+| 34-36 s | (sin voz)                        | El muñeco reaparece quieto frente a ti, como en el fotograma 0 (loop); `MAÑANA: LA ISLA SE CAE` |
 
 ## Clips que necesito
 
-| Archivo            | Qué grabar                                                                                                                      | Duración    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `D02_carro.mp4`    | Tú en el carro leyendo el guion, **vertical**, 2 tomas seguidas. Estacionado, micrófono de solapa como el Día 1                 | 2-3 min     |
-| `D02_prompt.mp4`   | Pantalla: escribes el pedido del empujón en Claude Code y esperas la respuesta completa, sin cortar                             | lo que dure |
-| `D02_play.mp4`     | Pantalla: le das Play y empujas al muñeco **varias veces**, con los intentos que fallen o salgan raros                          | 1-3 min     |
-| `D02_reaccion.mp4` | Tu cara (segundo celular en el escritorio) la primera vez que empujas. Funcionó muy bien en el Día 1: es el plano que más se ve | lo que dure |
+| Archivo            | Qué grabar                                                                                                                       | Duración    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `D02_carro.mp4`    | Tú en el carro leyendo el guion ya con tus números, **vertical**, 2 tomas seguidas. Estacionado, micrófono de solapa             | 1-2 min     |
+| `D02_prompt.mp4`   | Pantalla: escribes el pedido del empujón en Claude Code y lo que le dices después de cada intento fallido, sin cortar            | lo que dure |
+| `D02_play.mp4`     | Pantalla: **todos los intentos**, desde que le das Play hasta que se ve qué pasó, incluidos los que fallan o salen raros         | lo que dure |
+| `D02_reaccion.mp4` | Tu cara (segundo celular en el escritorio) grabando toda la sesión de pruebas, para tener tu reacción en el intento que funciona | lo que dure |
 
-Para probar el empujón no necesitas otra persona: pídele a Claude "pon un muñeco (dummy) en la isla para probar el empujón". Si lo grabas con OBS en vez de filmar el monitor con el celular, la pantalla se ve más nítida en TikTok.
+Pídele a Claude dos cosas además del empujón:
+
+1. "Pon un muñeco (dummy) en la isla para probar el empujón": así no necesitas otra persona.
+2. "Que el muñeco reaparezca en el mismo lugar después de caer": eso da el último plano, que vuelve al primero y hace que el video se repita.
+
+Si grabas la pantalla con OBS en vez de filmar el monitor con el celular, se ve más nítido en TikTok.
 
 ## Empaque
 
-- **Texto del post**: `Día 2 creando un juego en Roblox con IA hasta ganar $1.000. Hoy le pedí a la IA lo más importante: empujar 💥`
+- **Texto del post**: `Día 2 creando un juego en Roblox con IA hasta ganar $1.000. ¿Cuántos intentos crees que le tomó a la IA hacer el empujón? 👇`
 - **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #claudeai`
-- **Comentario fijado**: `Vota aquí: ¿E, F o clic para empujar? 👇 La más votada queda en el juego. (Comenta TESTER si quieres jugar antes que nadie)`
+- **Comentario fijado**: `Di tu número antes de ver el final 👇 (y comenta TESTER si quieres jugar antes que nadie)`
 
-En el video se pide una sola cosa (votar la tecla); TESTER queda solo en el comentario fijado. Si usas la tecla ganadora, cuéntalo en el Día 3 ("ganó la E"): quien votó vuelve a ver si ganó.
+El único pedido es la misma pregunta del gancho: adivinar el número. Comentar no corta el video y quien apostó tiene una razón para verlo hasta el final. La votación de la tecla (E, F o clic) queda para otro día, cuando el empujón ya funcione.
 
 ## Calificación (9-12-2026)
 
-Con la skill `yt-script` (los primeros 15 s tienen que confirmar el título, abrir una pregunta y prometer que hay respuesta) y su medidor `hookscore.py`. El medidor está hecho para inglés: se calificó una traducción fiel de la frase que va después del título, que es lo que cambia entre versiones. Es una guía, no una promesa: su propia nota dice que separa ganchos malos de buenos, pero casi no distingue los éxitos de un creador de sus fracasos.
+Con `serie-out/rubrica-guion.md` (10 criterios de 10 puntos; salen de `ganchos-pregunta`, `yt-script`, `system/retencion.md`, `system/rubrica.json`, la biblia y `tiktok-alcance.md`).
 
-| Gancho (frase después del título)                                                                                                | Nota   |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| v1: "Si es la primera vez que me ves: no sé programar. Mi juego se llama OUT!…"                                                  | 35     |
-| "Hoy le pedí a la IA lo más importante de mi juego: empujar. Sin eso, mi juego no existe."                                       | 28     |
-| "Sin empujón, mi juego son ocho personas paradas en una isla. Hoy la IA tiene que arreglar eso."                                 | 37     |
-| "Faltan 23 días para lanzar mi juego y todavía no se puede lo único que importa: empujar."                                       | 51     |
-| **v2: "En mi juego no puedes ganar si no puedes empujar, y a 23 días de lanzarlo, todavía nadie puede. Hoy lo intenta Claude."** | **66** |
+| #   | Criterio             | v1  | v2  | v3  | Qué cambió en la v3                                                             |
+| --- | -------------------- | --- | --- | --- | ------------------------------------------------------------------------------- |
+| 1   | Fotograma 0          | 6   | 6   | 10  | El intento fallido (o el muñeco quieto) + `¿CUÁNTOS INTENTOS?` + marcador en 0  |
+| 2   | Pregunta hablada     | 2   | 8   | 10  | En el segundo 4, justo después del título                                       |
+| 3   | Pregunta no obvia    | 6   | 6   | 10  | "¿Cuántos intentos?" en vez de "¿funciona?", que todos suponen que sí           |
+| 4   | Pago visual al final | 6   | 6   | 10  | El empujón que funciona y el número llegan al final; antes llegaban a la mitad  |
+| 5   | Escalada             | 4   | 6   | 10  | Cada intento es un bloque nuevo: qué pasó y qué le dijiste a Claude             |
+| 6   | Contexto para nuevos | 3   | 5   | 10  | Una frase, después de la pregunta                                               |
+| 7   | Las 4 cosas          | 10  | 10  | 10  | Voz: no programa, Claude, OUT!; pantalla: $1.000, día y días que faltan         |
+| 8   | Genuino y en su voz  | 9   | 8   | 10  | Todo número es real; frases cortas como en el Día 1 ("le pedí", "toca")         |
+| 9   | Cierre               | 3   | 5   | 10  | Termina en "[N] intentos"; sin pedido hablado; el muñeco reaparece (loop)       |
+| 10  | Duración             | 5   | 6   | 10  | ~35 s; fuera el resumen largo, "ayer hice la plataforma" y los dólares hablados |
+|     | **Total**            | 54  | 66  | 100 |                                                                                 |
 
-Qué falló en la v1 y cómo se arregló:
+Los criterios 8 y 9 dependen también de la grabación (números reales, que el muñeco reaparezca): se vuelven a revisar en la edición.
 
-1. **La pregunta del día llegaba en el segundo 17.** Antes iban 40 palabras de resumen; es la zona donde más gente se va. Ahora se abre en el segundo 4 y el resumen va después, cuando ya hay una razón para quedarse.
-2. **El gancho hablaba de Pipe, no del espectador.** "No puedes ganar" le habla a quien juega; "23 días" y "nadie puede" ponen plazo y problema.
-3. **Faltaban números reales.** Ahora el guion pide el número de intentos y qué hizo el muñeco; si hubo varios intentos, eso abre una segunda pregunta a mitad del video sin inventar nada.
-4. **12 segundos de cola después del pago y dos pedidos** (dólares, mañana, TESTER). El dinero ya está en el contador; queda lo de mañana y un solo pedido, la votación.
-5. Se mantiene lo que ya estaba bien: pago visual (el muñeco volando y tu cara), historia que se entiende sin ver el Día 1 y nada inventado.
+**Medidor de ganchos** (`hookscore.py`, traducción fiel al inglés, solo para comparar):
+
+| Gancho                                                                                                                             | Nota   |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| v1: "Si es la primera vez que me ves: no sé programar…"                                                                            | 35     |
+| v2: "En mi juego no puedes ganar si no puedes empujar, y a 23 días de lanzarlo, todavía nadie puede. Hoy lo intenta Claude."       | 53     |
+| **v3: "Si la IA no logra esto, no hay juego: faltan 23 días y todavía nadie puede empujar. ¿Cuántos intentos crees que le toma?"** | **50** |
+
+La v3 saca casi lo mismo que la v2 en el medidor (50 contra 53) porque el medidor premia palabras en inglés como "you" y "until". Se queda la v3 porque gana en todo lo que el medidor no ve: la pregunta se responde con un número que se ve al final, cada intento la mantiene viva y el comentario es la misma apuesta.
+
+Ganchos probados con la skill `ganchos-pregunta` (nota de 1 a 10 por fuerza de la pregunta y qué tan visual es el pago):
+
+| Gancho                                   | Tipo        | Nota | Por qué                                                               |
+| ---------------------------------------- | ----------- | ---- | --------------------------------------------------------------------- |
+| **¿Cuántos intentos crees que le toma?** | 4 medida    | 9    | Pregunta nueva, el espectador apuesta, el pago es un número que se ve |
+| Si la IA no logra esto, no hay juego     | 3 reto      | 8    | Pone en juego todo el reto; va junto al ganador                       |
+| ¿La IA hace el empujón?                  | 3 reto      | 6    | Todos suponen que sí: la pregunta es débil                            |
+| ¿A dónde sale volando el muñeco?         | 1 desenlace | 6    | Solo sirve si el empujón ya funciona                                  |
+| El empujón en 1 minuto vs 1 hora         | 4 medida    | 9    | Muy fuerte, pero necesita que el empujón ya exista: Día 4-6           |

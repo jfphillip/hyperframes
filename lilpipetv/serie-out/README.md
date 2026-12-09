@@ -122,6 +122,8 @@ Claude entrega, siempre en este orden:
 3. **Clips que necesito**: la lista con nombres de archivo (`D01_carro.mp4`, `D01_prompt.mp4`…).
 4. **Empaque**: texto del post, hashtags y comentario fijado.
 
+Antes de entregarlo, cada guion pasa `serie-out/rubrica-guion.md` con 100/100. Si no llega, se reescribe (el gancho y el tema del día también se pueden cambiar).
+
 Pipe graba y sube los archivos al chat con esos nombres; Claude edita (contador, subtítulos, zooms a la pantalla, sonido) y entrega el video.
 
 ### Cómo grabar
