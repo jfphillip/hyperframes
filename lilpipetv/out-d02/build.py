@@ -10,6 +10,7 @@ captions and the sound effects on top. Every event is tied to a spoken word with
 
 import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -76,6 +77,48 @@ def hex_svg(hexes):
     return f'<svg class="hexes" width="1080" height="1920" viewBox="0 0 1080 1920">{"".join(polys)}</svg>'
 
 
+OUT_T0 = OUTC[0] + 0.5  # first push, right after the logo lands
+OUT_STEP = 0.18  # one player out every 0.18 s
+OUT_ORDER = [(1, -1), (6, 1), (3, -1), (0, 1), (5, -1), (2, 1), (7, -1)]  # (player, direction it flies)
+
+
+def island25():
+    """OUT! card island in 2.5D: squashed hex tops with a darker side, drawn back to front.
+
+    Returns the SVG, the tile centres and the order index of each tile (one <g> per tile so it can fall).
+    """
+    s, k, depth = 102, 0.6, 44
+    h = s * math.sqrt(3) / 2
+    tiles = []
+    for q in range(-2, 3):
+        for r in range(-2, 3):
+            if abs(q + r) <= 2:
+                x = 540 + s * 1.5 * q
+                y = 880 + (s * math.sqrt(3) * (r + q / 2)) * k
+                tiles.append((q, r, x, y))
+    tiles.sort(key=lambda t: (t[3], t[2]))
+    d = 0.93  # gap between tiles
+    top = [(s * d, 0), (s * d / 2, h * d * k), (-s * d / 2, h * d * k), (-s * d, 0), (-s * d / 2, -h * d * k), (s * d / 2, -h * d * k)]
+    side = top[:4] + [(-s * d, depth), (-s * d / 2, h * d * k + depth), (s * d / 2, h * d * k + depth), (s * d, depth)]
+    side = [top[0], top[1], top[2], top[3], (-s * d, depth), (-s * d / 2, h * d * k + depth), (s * d / 2, h * d * k + depth), (s * d, depth)]
+
+    def pts(poly, x, y):
+        return " ".join(f"{x + a:.0f},{y + b:.0f}" for a, b in poly)
+
+    gs = []
+    for n, (q, r, x, y) in enumerate(tiles):
+        light = (q - r) % 2 == 0
+        gs.append(
+            f'<g id="h{n}" class="tile">'
+            f'<polygon points="{pts(side, x, y)}" fill="{"#9fb4c4" if light else "#1784b8"}" />'
+            f'<polygon points="{pts(top, x, y)}" fill="{"#f4fbff" if light else "#3fd0ff"}" stroke="#ffffff" stroke-width="3" />'
+            f'<polygon class="hot" points="{pts(top, x, y)}" fill="#ff3b3b" opacity="0" />'
+            "</g>"
+        )
+    svg = f'<svg class="hexes" width="1080" height="1920" viewBox="0 0 1080 1920">{"".join(gs)}</svg>'
+    return svg, tiles
+
+
 def main():
     gs = [g for g in groups(WORDS) if g[-1]["end"] > TITLE[1]]
     cap_html, cap_js = [], []
@@ -102,12 +145,39 @@ def main():
     players = "".join(
         f'<div class="pl" style="left:{hexes[s][2] - 34:.0f}px;top:{hexes[s][3] - 80:.0f}px;background:{c}"></div>' for s, c in zip(seats, colors)
     )
-    # OUT! card: smaller island, players pushed off one by one, the last one gets the crown
-    ohex = hex_svg(hexes)
+    # OUT! card in 2.5D: 8 players, 7 pushed off fast (tile turns red and falls), the one in the centre wins
+    ohex, otiles = island25()
+    centre = next(n for n, t in enumerate(otiles) if t[0] == 0 and t[1] == 0)
+    ring = {(-2, 0), (2, -2), (0, -2), (-1, 2), (2, 0), (-2, 2), (1, 1)}
+    oseats = [n for n, t in enumerate(otiles) if (t[0], t[1]) in ring]
+    oseats = oseats[:4] + [centre] + oseats[4:]  # player 4 (centre) wins
     oplayers = "".join(
-        f'<div class="pl" id="op{k}" style="left:{hexes[s][2] - 34:.0f}px;top:{hexes[s][3] - 80:.0f}px;background:{c}"></div>'
-        for k, (s, c) in enumerate(zip(seats, colors))
+        f'<div class="shd" id="os{k}" style="left:{otiles[n][2] - 40:.0f}px;top:{otiles[n][3] - 14:.0f}px"></div>'
+        f'<div class="p3" id="op{k}" style="left:{otiles[n][2] - 33:.0f}px;top:{otiles[n][3] - 96:.0f}px;z-index:{int(otiles[n][3])};'
+        f'background:linear-gradient(90deg,{c} 0%,{c} 55%,rgba(0,0,0,.28) 100%),{c}"><i></i></div>'
+        f'<div class="burst" id="ob{k}" style="left:{otiles[n][2] - 90:.0f}px;top:{otiles[n][3] - 140:.0f}px"></div>'
+        for k, (n, c) in enumerate(zip(oseats, colors))
     )
+    tile_of = {k: n for k, n in enumerate(oseats)}
+    ring_order = sorted(range(len(otiles)), key=lambda n: math.hypot(otiles[n][2] - 540, (otiles[n][3] - 880) / 0.6))
+    out_js = [f'tl.from("#h{n}", {{ y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }}, OA + {0.02 + i * 0.016:.3f});' for i, n in enumerate(ring_order)]
+    out_js.append('tl.from("#outc .p3, #outc .shd", { y: -420, opacity: 0, duration: 0.28, ease: "back.out(1.6)", stagger: 0.02 }, OA + 0.2);')
+    for i, (k, dx) in enumerate(OUT_ORDER):
+        t = OUT_T0 + i * OUT_STEP
+        n = tile_of[k]
+        out_js += [
+            f'tl.fromTo("#ob{k}", {{ scale: 0.2, opacity: 1 }}, {{ scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }}, {t:.2f});',
+            f'tl.to("#op{k}", {{ scaleX: 1.25, scaleY: 0.7, duration: 0.05 }}, {t:.2f});',
+            f'tl.to("#op{k}", {{ x: {dx * 820}, rotation: {dx * 600}, scale: 0.55, duration: 0.6, ease: "power1.out" }}, {t + 0.05:.2f});',
+            f'tl.to("#op{k}", {{ y: -230, duration: 0.2, ease: "power2.out" }}, {t + 0.05:.2f});',
+            f'tl.to("#op{k}", {{ y: 900, duration: 0.45, ease: "power2.in" }}, {t + 0.25:.2f});',
+            f'tl.to("#os{k}", {{ opacity: 0, duration: 0.1 }}, {t + 0.05:.2f});',
+            f'tl.to("#h{n} .hot", {{ opacity: 0.85, duration: 0.06 }}, {t + 0.04:.2f});',
+            f'tl.to("#h{n}", {{ y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }}, {t + 0.16:.2f});',
+            f'tl.fromTo("#ostage", {{ x: {dx * -18} }}, {{ x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }}, {t:.2f});',
+        ]
+    cn = tile_of[4]
+    out_js.append(f'tl.to("#h{cn} .hot", {{ fill: "#ffd23f", opacity: 0.9, duration: 0.15 }}, @62);')
 
     page = TEMPLATE
     for key, val in {
@@ -122,7 +192,8 @@ def main():
         "{{PLAYERS}}": players,
         "{{OHEX}}": ohex,
         "{{OPLAYERS}}": oplayers,
-        "{{CROWN}}": f"left:{hexes[seats[4]][2] - 55:.0f}px;top:{hexes[seats[4]][3] - 185:.0f}px",
+        "{{OUTJS}}": "\n      ".join(out_js),
+        "{{CROWN}}": f"left:{otiles[tile_of[4]][2] - 55:.0f}px;top:{otiles[tile_of[4]][3] - 200:.0f}px",
         "{{TITLE_D}}": f"{TITLE[1]:.2f}",
         "{{ISLE_A}}": f"{ISLE[0]:.2f}",
         "{{ISLE_D}}": f"{ISLE[1] - ISLE[0]:.2f}",
@@ -187,9 +258,20 @@ TEMPLATE = """<!doctype html>
         border: 8px solid #3a3a3a; color: #e6e6e6; font-size: 76px; text-align: center; line-height: 112px; opacity: 0; }
       #btnx { position: absolute; left: 300px; top: 1555px; width: 480px; height: 22px; background: #ff3b3b; border-radius: 11px;
         transform-origin: 0 50%; }
-      #outc .logo { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 230px; color: #fff;
-        text-shadow: 0 10px 0 #1b3a6b, 0 0 30px rgba(0,0,0,.25); }
-      #crown { position: absolute; width: 110px; height: 80px; background: #ffd23f;
+      #outc .logo { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-size: 250px; color: #fff;
+        transform: rotate(-4deg);
+        text-shadow: 0 3px 0 #c9d8e6, 0 6px 0 #9fb4c4, 0 9px 0 #7f97ab, 0 12px 0 #5f7a92, 0 15px 0 #45607a, 0 18px 0 #2d4863,
+          0 22px 0 #1b3a6b, 0 30px 30px rgba(0,0,0,.35); }
+      #ostage { position: absolute; inset: 0; transform-origin: 540px 880px; }
+      #ostage .tile { transform-box: fill-box; transform-origin: 50% 50%; }
+      .p3 { position: absolute; width: 66px; height: 100px; border-radius: 30px 30px 20px 20px; border: 6px solid #1b1b1b;
+        box-shadow: inset 0 -12px 0 rgba(0,0,0,.18); transform-origin: 50% 100%; }
+      .p3 i { position: absolute; left: 12px; top: 22px; width: 30px; height: 12px;
+        background: radial-gradient(circle at 5px 6px, #111 4px, transparent 5px), radial-gradient(circle at 25px 6px, #111 4px, transparent 5px); }
+      .shd { position: absolute; width: 80px; height: 24px; border-radius: 50%; background: rgba(0,0,0,.22); }
+      .burst { position: absolute; width: 180px; height: 180px; border-radius: 50%; opacity: 0; z-index: 2000;
+        background: radial-gradient(circle, #fff 0 22%, #ffe14d 23% 40%, rgba(255,120,40,.7) 41% 58%, transparent 60%); }
+      #crown { position: absolute; z-index: 3000; width: 110px; height: 80px; background: #ffd23f; opacity: 0;
         clip-path: polygon(0 100%, 0 20%, 25% 55%, 50% 0, 75% 55%, 100% 20%, 100% 100%); }
     </style>
   </head>
@@ -210,8 +292,8 @@ TEMPLATE = """<!doctype html>
       </div>
       <div class="clip full card" id="outc" data-start="{{OUT_A}}" data-duration="{{OUT_D}}" data-track-index="2">
         <div class="sky"></div>
+        <div id="ostage">{{OHEX}}{{OPLAYERS}}<div id="crown" style="{{CROWN}}"></div></div>
         <div class="logo" id="ologo">OUT!</div>
-        <div class="isle" id="isle2">{{OHEX}}{{OPLAYERS}}<div id="crown" style="{{CROWN}}"></div></div>
       </div>
       <div class="clip" id="title" data-start="0.1" data-duration="{{TITLE_D}}" data-track-index="6">
         <div class="d" id="t1">DÍA 2</div>
@@ -258,12 +340,14 @@ TEMPLATE = """<!doctype html>
       // OUT! card: logo, players pushed off, the last one is crowned
       const OA = {{OUT_A}};
       tl.from("#outc .sky", { opacity: 0, duration: 0.2 }, OA);
-      tl.from("#isle2", { y: 500, opacity: 0, duration: 0.45, ease: "power3.out" }, OA + 0.05);
-      tl.from("#ologo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, OA + 0.1);
-      [1, 3, 5, 0, 6, 7, 2].forEach((k, i) =>
-        tl.to("#op" + k, { x: (i % 2 ? 1 : -1) * 700, y: 500, rotation: (i % 2 ? 1 : -1) * 220, duration: 0.6, ease: "power2.in" }, @60 + i * 0.22));
-      tl.to("#op4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, @62);
-      tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, @66);
+      tl.fromTo("#ostage", { scale: 1 }, { scale: 1.08, duration: {{OUT_D}}, ease: "none" }, OA);
+      {{OUTJS}}
+      // logo slams in and shakes the camera
+      tl.fromTo("#ologo", { scale: 3.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.in" }, OA + 0.1);
+      tl.fromTo("#outc", { y: 22 }, { y: 0, duration: 0.25, ease: "elastic.out(1, 0.3)", immediateRender: false }, OA + 0.3);
+      // the last one standing: grows, then the crown drops
+      tl.fromTo("#op4", { scale: 1 }, { scale: 1.45, duration: 0.35, ease: "back.out(3)", immediateRender: false }, @62);
+      tl.fromTo("#crown", { opacity: 0, y: -260 }, { opacity: 1, y: -40, duration: 0.45, ease: "bounce.out", immediateRender: false }, @66);
       // attempt counter, only from the first attempt: 1 ✗ → 2, 3, 4 → 5 ✓
       tl.set("#att", { opacity: 1 }, @96);
       const bump = (t) => tl.fromTo("#att .box", { scale: 1.3 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, t);

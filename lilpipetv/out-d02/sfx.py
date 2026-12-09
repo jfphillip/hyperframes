@@ -21,6 +21,16 @@ def W(i):
 
 TAIL = 0.0
 S.start(round(CUTS[-1][2], 3) + TAIL)
+# OUT! card (same times as build.py: OUT_T0 = card start + 0.5, one push every 0.18 s)
+OA = W(56) - 0.05
+S.whoosh(OA, 0.35)  # the island drops in
+S.boom(OA + 0.3, 0.55)  # the logo slams
+for i in range(7):  # each player pushed off: a hit that climbs in pitch + a swish
+    t = OA + 0.5 + i * 0.18
+    S.pop(t, 480 + i * 85)
+    S.thwip(t + 0.03)
+S.sparkle(W(62))  # "el último": the winner
+S.chime(W(66), 1046)  # the crown lands
 S.tick(W(96))  # INTENTO 1
 S.fallwhistle(W(97), 1.2)  # falls through the sky
 S.tick(W(103))  # 2

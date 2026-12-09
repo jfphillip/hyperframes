@@ -52,3 +52,11 @@ Día 2 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
 - "Que se vea moviendo el personaje de Roblox": el inicio ya no es una foto con zoom. Es `d02_walk.mp4`, el personaje caminando hacia Codex (juego 0,2-3,85 s, antes del primer "¡PUM!" en 3,9 s), a 0,74x para cubrir los 4,9 s del título. La grabación cruda antes de 5,0 s no sirve: es OBS, cielo y la aparición del personaje.
 - "Los últimos segundos córtalos si no tienen voz": sin cola. El video termina con la voz (40,5 s). Se fueron "5 INTENTOS", "Mañana, Día 3" y Codex que vuelve; el pago queda en INTENTO 5 ✓ y el empujón.
 - "No pongas tanto texto arriba, nadie lo lee y se pierde el foco" y "solo en partes importantes y que duren al menos 3 segundos": fuera el contador de dinero y días y el zoom de 0,6 s al nombre de Codex. Arriba hay un solo texto a la vez: ¿CUÁNTOS INTENTOS? (4,7 s y 3,1 s) o INTENTO n (desde el primer intento, 7,5 s). El botón EMPUJAR y el logo de OUT! entran con su tarjeta para durar más de 3 s, y las tres líneas del título salen juntas.
+- "Haz mejor la animación de OUT!, como en 3D, con sonidos cuando cada jugador se elimina, movimiento de las baldosas, más rápido, más acción": la tarjeta de OUT! se rehízo en 2,5D (`island25()` en `build.py`).
+  - Hexágonos aplastados con un lado más oscuro, dibujados de atrás hacia adelante; un `<g>` SVG por baldosa (sin `clip-path`).
+  - Las baldosas caen en ola desde el centro y los jugadores aterrizan.
+  - El logo tiene relieve con sombras apiladas, entra de golpe y sacude la tarjeta.
+  - 7 eliminaciones, una cada 0,18 s: destello, aplastón, el jugador sale volando con giro, la baldosa se pone roja y cae, la cámara se sacude.
+  - El del centro gana: crece, su baldosa se pone dorada y le cae la corona.
+  - Sonidos: whoosh, boom, pop que sube de tono más thwip por eliminación, sparkle y chime. Quedan unos 12 dB bajo la voz.
+  - La isla subió (centro y = 880) para que los subtítulos (top 1200) no la tapen.
