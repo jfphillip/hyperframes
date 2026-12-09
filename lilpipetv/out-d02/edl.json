@@ -1,0 +1,16 @@
+[
+  ["titulo", 9.07, 14.2, "split"],
+  ["no_hay_juego", 16.96, 21.69, "split"],
+  ["faltan", 23.8, 31.08, "split"],
+  ["cuantos", 33.21, 37.3, "split"],
+  ["no_se_programar", 40.38, 53.64, "split"],
+  ["le_dije", 77.82, 80.98, "split"],
+  ["entre_mas", 88.09, 91.66, "split"],
+  ["contrincante", 92.66, 93.66, "exact"],
+  ["muneco", 99.64, 105.37, "split"],
+  ["que", 115.76, 116.02, "exact"],
+  ["se_llame_codex", 116.88, 118.24, "exact"],
+  ["intente", 135.38, 137.35, "split"],
+  ["varios", 137.61, 140.96, "split"],
+  ["volando", 148.61, 151.06, "split"]
+]

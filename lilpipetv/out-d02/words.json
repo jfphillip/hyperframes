@@ -1,0 +1,597 @@
+[
+  {
+    "text": "Día",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "text": "2",
+    "start": 0.16,
+    "end": 0.33
+  },
+  {
+    "text": "creando",
+    "start": 0.33,
+    "end": 0.73
+  },
+  {
+    "text": "un",
+    "start": 0.73,
+    "end": 0.84
+  },
+  {
+    "text": "juego",
+    "start": 0.84,
+    "end": 1.13
+  },
+  {
+    "text": "en",
+    "start": 1.13,
+    "end": 1.24
+  },
+  {
+    "text": "Roblox",
+    "start": 1.24,
+    "end": 1.55
+  },
+  {
+    "text": "con",
+    "start": 1.63,
+    "end": 1.74
+  },
+  {
+    "text": "inteligencia",
+    "start": 1.74,
+    "end": 2.43
+  },
+  {
+    "text": "artificial",
+    "start": 2.43,
+    "end": 2.96
+  },
+  {
+    "text": "hasta",
+    "start": 3.15,
+    "end": 3.48
+  },
+  {
+    "text": "ganar",
+    "start": 3.48,
+    "end": 3.77
+  },
+  {
+    "text": "mil",
+    "start": 3.88,
+    "end": 4.08
+  },
+  {
+    "text": "dólares.",
+    "start": 4.08,
+    "end": 4.9
+  },
+  {
+    "text": "Si",
+    "start": 4.95,
+    "end": 5.12
+  },
+  {
+    "text": "la",
+    "start": 5.12,
+    "end": 5.32
+  },
+  {
+    "text": "IA",
+    "start": 5.44,
+    "end": 5.56
+  },
+  {
+    "text": "no",
+    "start": 5.56,
+    "end": 5.78
+  },
+  {
+    "text": "logra",
+    "start": 5.78,
+    "end": 6.34
+  },
+  {
+    "text": "esto,",
+    "start": 6.34,
+    "end": 7.03
+  },
+  {
+    "text": "no",
+    "start": 7.03,
+    "end": 7.2
+  },
+  {
+    "text": "hay",
+    "start": 7.23,
+    "end": 7.51
+  },
+  {
+    "text": "juego.",
+    "start": 7.51,
+    "end": 8
+  },
+  {
+    "text": "Faltan",
+    "start": 8.05,
+    "end": 8.43
+  },
+  {
+    "text": "23",
+    "start": 8.54,
+    "end": 8.97
+  },
+  {
+    "text": "días",
+    "start": 8.97,
+    "end": 9.29
+  },
+  {
+    "text": "para",
+    "start": 9.29,
+    "end": 9.48
+  },
+  {
+    "text": "el",
+    "start": 9.63,
+    "end": 9.77
+  },
+  {
+    "text": "lanzamiento",
+    "start": 9.77,
+    "end": 10.66
+  },
+  {
+    "text": "y",
+    "start": 10.72,
+    "end": 10.78
+  },
+  {
+    "text": "todavía",
+    "start": 10.78,
+    "end": 11.28
+  },
+  {
+    "text": "no",
+    "start": 11.36,
+    "end": 11.51
+  },
+  {
+    "text": "tengo",
+    "start": 11.51,
+    "end": 11.92
+  },
+  {
+    "text": "la",
+    "start": 11.92,
+    "end": 12.08
+  },
+  {
+    "text": "mecánica",
+    "start": 12.08,
+    "end": 12.63
+  },
+  {
+    "text": "de",
+    "start": 12.63,
+    "end": 12.87
+  },
+  {
+    "text": "empujar.",
+    "start": 13,
+    "end": 13.5
+  },
+  {
+    "text": "¿Cuántos",
+    "start": 13.52,
+    "end": 14.04
+  },
+  {
+    "text": "intentos",
+    "start": 14.04,
+    "end": 14.39
+  },
+  {
+    "text": "crees",
+    "start": 14.39,
+    "end": 14.67
+  },
+  {
+    "text": "que",
+    "start": 14.67,
+    "end": 14.84
+  },
+  {
+    "text": "me",
+    "start": 14.84,
+    "end": 14.95
+  },
+  {
+    "text": "va",
+    "start": 14.95,
+    "end": 14.98
+  },
+  {
+    "text": "a",
+    "start": 14.98,
+    "end": 15.13
+  },
+  {
+    "text": "tomar",
+    "start": 15.13,
+    "end": 15.4
+  },
+  {
+    "text": "programarla?",
+    "start": 15.4,
+    "end": 16.3
+  },
+  {
+    "text": "Yo",
+    "start": 16.35,
+    "end": 16.48
+  },
+  {
+    "text": "no",
+    "start": 16.48,
+    "end": 16.66
+  },
+  {
+    "text": "sé",
+    "start": 16.66,
+    "end": 16.73
+  },
+  {
+    "text": "programar.",
+    "start": 16.84,
+    "end": 17.7
+  },
+  {
+    "text": "Todo",
+    "start": 17.75,
+    "end": 17.95
+  },
+  {
+    "text": "el",
+    "start": 17.95,
+    "end": 18.07
+  },
+  {
+    "text": "código",
+    "start": 18.07,
+    "end": 18.44
+  },
+  {
+    "text": "lo",
+    "start": 18.44,
+    "end": 18.56
+  },
+  {
+    "text": "escribe",
+    "start": 18.56,
+    "end": 18.99
+  },
+  {
+    "text": "Claude.",
+    "start": 18.99,
+    "end": 19.4
+  },
+  {
+    "text": "Y en",
+    "start": 19.45,
+    "end": 19.65
+  },
+  {
+    "text": "mi",
+    "start": 19.65,
+    "end": 19.81
+  },
+  {
+    "text": "juego,",
+    "start": 19.82,
+    "end": 20.43
+  },
+  {
+    "text": "OUT!,",
+    "start": 20.43,
+    "end": 20.88
+  },
+  {
+    "text": "gana",
+    "start": 20.95,
+    "end": 21.19
+  },
+  {
+    "text": "el",
+    "start": 21.19,
+    "end": 21.34
+  },
+  {
+    "text": "último",
+    "start": 21.34,
+    "end": 21.7
+  },
+  {
+    "text": "que",
+    "start": 21.78,
+    "end": 22.02
+  },
+  {
+    "text": "se",
+    "start": 22.02,
+    "end": 22.17
+  },
+  {
+    "text": "quede",
+    "start": 22.17,
+    "end": 22.35
+  },
+  {
+    "text": "en",
+    "start": 22.55,
+    "end": 22.68
+  },
+  {
+    "text": "la",
+    "start": 22.76,
+    "end": 22.84
+  },
+  {
+    "text": "isla.",
+    "start": 22.84,
+    "end": 23.2
+  },
+  {
+    "text": "Y le",
+    "start": 23.25,
+    "end": 23.45
+  },
+  {
+    "text": "dije",
+    "start": 23.45,
+    "end": 23.79
+  },
+  {
+    "text": "a",
+    "start": 23.79,
+    "end": 23.87
+  },
+  {
+    "text": "Claude.",
+    "start": 23.87,
+    "end": 24.4
+  },
+  {
+    "text": "Entre",
+    "start": 24.45,
+    "end": 24.71
+  },
+  {
+    "text": "más",
+    "start": 24.71,
+    "end": 24.83
+  },
+  {
+    "text": "oprimes",
+    "start": 24.94,
+    "end": 25.3
+  },
+  {
+    "text": "el",
+    "start": 25.34,
+    "end": 25.44
+  },
+  {
+    "text": "botón",
+    "start": 25.44,
+    "end": 25.75
+  },
+  {
+    "text": "empujar,",
+    "start": 25.75,
+    "end": 26.38
+  },
+  {
+    "text": "más",
+    "start": 26.38,
+    "end": 26.59
+  },
+  {
+    "text": "fuerte",
+    "start": 26.59,
+    "end": 27.01
+  },
+  {
+    "text": "vas",
+    "start": 27.01,
+    "end": 27.22
+  },
+  {
+    "text": "a",
+    "start": 27.22,
+    "end": 27.29
+  },
+  {
+    "text": "empujar",
+    "start": 27.29,
+    "end": 27.78
+  },
+  {
+    "text": "al",
+    "start": 27.78,
+    "end": 27.92
+  },
+  {
+    "text": "contrincante.",
+    "start": 27.92,
+    "end": 28.99
+  },
+  {
+    "text": "También",
+    "start": 29,
+    "end": 29.62
+  },
+  {
+    "text": "créame",
+    "start": 29.62,
+    "end": 30.14
+  },
+  {
+    "text": "un",
+    "start": 30.14,
+    "end": 30.31
+  },
+  {
+    "text": "muñeco",
+    "start": 30.31,
+    "end": 30.81
+  },
+  {
+    "text": "de",
+    "start": 30.81,
+    "end": 30.98
+  },
+  {
+    "text": "pruebas",
+    "start": 30.98,
+    "end": 31.59
+  },
+  {
+    "text": "que",
+    "start": 31.59,
+    "end": 31.85
+  },
+  {
+    "text": "se",
+    "start": 31.85,
+    "end": 31.96
+  },
+  {
+    "text": "llame",
+    "start": 32.15,
+    "end": 32.45
+  },
+  {
+    "text": "Codex.",
+    "start": 32.45,
+    "end": 33
+  },
+  {
+    "text": "Intenté",
+    "start": 33.05,
+    "end": 33.41
+  },
+  {
+    "text": "empujar",
+    "start": 33.42,
+    "end": 33.84
+  },
+  {
+    "text": "al",
+    "start": 33.84,
+    "end": 33.96
+  },
+  {
+    "text": "muñeco",
+    "start": 33.96,
+    "end": 34.32
+  },
+  {
+    "text": "de",
+    "start": 34.32,
+    "end": 34.44
+  },
+  {
+    "text": "pruebas",
+    "start": 34.44,
+    "end": 34.9
+  },
+  {
+    "text": "y",
+    "start": 34.9,
+    "end": 34.97
+  },
+  {
+    "text": "después",
+    "start": 34.97,
+    "end": 35.46
+  },
+  {
+    "text": "de",
+    "start": 35.46,
+    "end": 35.6
+  },
+  {
+    "text": "varios",
+    "start": 35.6,
+    "end": 35.96
+  },
+  {
+    "text": "intentos",
+    "start": 36.15,
+    "end": 36.6
+  },
+  {
+    "text": "lo",
+    "start": 36.6,
+    "end": 36.74
+  },
+  {
+    "text": "hizo",
+    "start": 36.75,
+    "end": 37.03
+  },
+  {
+    "text": "perfectamente.",
+    "start": 37.03,
+    "end": 38
+  },
+  {
+    "text": "Aunque",
+    "start": 38,
+    "end": 38.39
+  },
+  {
+    "text": "creo",
+    "start": 38.39,
+    "end": 38.65
+  },
+  {
+    "text": "que",
+    "start": 38.65,
+    "end": 38.84
+  },
+  {
+    "text": "lo",
+    "start": 38.84,
+    "end": 38.97
+  },
+  {
+    "text": "saqué",
+    "start": 38.97,
+    "end": 39.29
+  },
+  {
+    "text": "volando",
+    "start": 39.29,
+    "end": 39.74
+  },
+  {
+    "text": "de",
+    "start": 39.74,
+    "end": 39.82
+  },
+  {
+    "text": "la",
+    "start": 39.87,
+    "end": 40
+  },
+  {
+    "text": "isla.",
+    "start": 40,
+    "end": 40.47
+  }
+]
