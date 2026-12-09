@@ -47,3 +47,10 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
 - "Creemos la serie perfecta": **ningún guion se aprueba sin la mejor puntuación posible**, usando todas las skills instaladas. Si hay que cambiar el gancho o el tema del día, se cambia.
 - La puerta es `serie-out/rubrica-guion.md` (10 criterios, 100/100 en papel); lo que depende de la grabación se revisa otra vez en la edición.
 - Pidió aprender de los errores: quedan anotados en esa misma rúbrica.
+
+## Decisión del 2026-12-09 (texto en pantalla y cierre)
+
+- Tipo: preferencia. Confianza: alta (lo pidió Pipe al ver el Día 2).
+- Poco texto arriba: un solo elemento a la vez, solo en las partes importantes y en pantalla 3 s o más. Si no, nadie lo lee y se pierde el foco. Los subtítulos de la voz no cuentan.
+- Sin segundos finales sin voz: el video termina cuando termina su voz.
+- El juego tiene que verse en movimiento (aunque sea caminando), no en fotos fijas.

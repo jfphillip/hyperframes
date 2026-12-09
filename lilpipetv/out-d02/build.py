@@ -17,12 +17,11 @@ HERE = Path(__file__).parent
 WORDS = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
 CUTS = json.loads((HERE / "cuts.json").read_text(encoding="utf-8"))  # [label, start, end, src_in, src_out] per piece
 VOICE = round(CUTS[-1][2], 3)
-TAIL = 2.6  # Codex comes back angry + "5 INTENTOS", no voice
+TAIL = 0.0  # Pipe: the video ends with his voice
 DUR = round(VOICE + TAIL, 3)
 
 # play clip: Codex launches (¡PUM!) at 11.0 s of d02_play.mp4; "Volví. Y estoy MUY enojado" from 16.3 s
 PUM = 11.0
-VOLVI = 16.3
 
 
 def W(i):
@@ -35,16 +34,15 @@ PLAY_A = W(107) - 0.05  # "lo hizo perfectamente"
 BROLL = [
     ("b_codigo", "d02_codigo.mp4", W(46) - 0.05, W(56) - 0.05, 12.0, "center"),  # "yo no sé programar… lo escribe Claude"
     ("b_prompt", "d02_prompt.mp4", W(69) - 0.05, W(86) - 0.05, 45.0, "center"),  # the request
-    ("b_codex", "d02_codigo.mp4", W(86) - 0.05, W(95) - 0.05, 18.5, "center"),  # "créame un muñeco de pruebas" (local codex)
+    ("b_codex", "d02_codigo.mp4", W(86) - 0.05, W(96) - 0.05, 18.5, "center"),  # "créame un muñeco de pruebas" (local codex)
+    ("b_walk", "d02_walk.mp4", 0.0, W(14) - 0.05, 0, "center"),  # opening: the character walks up to Codex (stops before the first push)
     ("b_intento1", "d02_intento1.mp4", W(96) - 0.05, W(102) - 0.05, 5.8, "center"),  # attempt 1: falls, no island
     ("b_studio", "d02_studio_codigo.mp4", W(102) - 0.05, W(107) - 0.05, 0.3, "center"),  # "y después de varios intentos"
     ("b_play", "d02_play.mp4", PLAY_A, VOICE, round(PUM - (W(115) - PLAY_A), 2), "center"),  # works; flies on "volando"
-    ("b_volvi", "d02_play.mp4", VOICE, DUR, VOLVI, "center"),  # tail: Codex comes back angry
 ]
 TITLE = (0.0, W(14) - 0.05)
 ISLE = (W(23) - 0.05, W(37) - 0.05)  # "faltan 23 días… todavía no tengo la mecánica de empujar"
 OUTC = (W(56) - 0.05, W(69) - 0.05)  # "y en mi juego OUT! gana el último…"
-CODEX = (W(95) - 0.05, W(96) - 0.05)  # "Codex": zoom on its name tag
 ZOOM = [(c[1], 1.12 if k % 2 else 1.0) for k, c in enumerate(CUTS)]
 
 
@@ -130,8 +128,6 @@ def main():
         "{{ISLE_D}}": f"{ISLE[1] - ISLE[0]:.2f}",
         "{{OUT_A}}": f"{OUTC[0]:.2f}",
         "{{OUT_D}}": f"{OUTC[1] - OUTC[0]:.2f}",
-        "{{CODEX_A}}": f"{CODEX[0]:.2f}",
-        "{{CODEX_D}}": f"{CODEX[1] - CODEX[0]:.2f}",
     }.items():
         page = page.replace(key, val)
     page = re.sub(r"@(\d+)", lambda m: f"{W(int(m.group(1))):.2f}", page)
@@ -154,24 +150,15 @@ TEMPLATE = """<!doctype html>
       #carw { position: absolute; inset: 0; transform-origin: 540px 700px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
-      #f0, #codex { z-index: 3; overflow: hidden; }
-      #f0 img, #codex img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
-      #f0 img { transform-origin: 300px 900px; }
       #isle1 { transform-origin: 540px 900px; }
-      #codex img { transform-origin: 90px 820px; }
-      /* counter and attempt marker, inside the top safe line (108 px) */
-      #counter { position: absolute; left: 0; right: 0; top: 130px; z-index: 20; text-align: center; }
-      #counter .pill { display: inline-block; padding: 14px 30px; border-radius: 40px; background: rgba(0,0,0,.72);
-        color: #fff; font-size: 40px; letter-spacing: 1px; white-space: nowrap; }
-      #counter .neg { color: #ff5a5a; }
-      #att { position: absolute; left: 0; right: 0; top: 232px; z-index: 21; text-align: center; }
+      #att { position: absolute; left: 0; right: 0; top: 150px; opacity: 0; z-index: 21; text-align: center; }
       #att .box { display: inline-block; padding: 12px 34px; border-radius: 22px; background: #ffd23f; color: #111;
         font-size: 56px; box-shadow: 0 8px 0 rgba(0,0,0,.4); }
       #att .n { display: inline-block; min-width: 40px; }
       #att .ok, #att .no { display: none; margin-left: 14px; }
       #att .ok { color: #0c8a2a; }
       #att .no { color: #d62020; }
-      #ask { position: absolute; left: 0; right: 0; top: 350px; z-index: 21; text-align: center; opacity: 0; }
+      #ask { position: absolute; left: 0; right: 0; top: 150px; z-index: 21; text-align: center; opacity: 0; }
       #ask span { display: inline-block; padding: 18px 36px; border-radius: 26px; background: #fff; color: #111; font-size: 64px;
         box-shadow: 0 12px 0 rgba(0,0,0,.35); }
       /* captions: one group visible at a time, ~650 px from the bottom */
@@ -204,12 +191,6 @@ TEMPLATE = """<!doctype html>
         text-shadow: 0 10px 0 #1b3a6b, 0 0 30px rgba(0,0,0,.25); }
       #crown { position: absolute; width: 110px; height: 80px; background: #ffd23f;
         clip-path: polygon(0 100%, 0 20%, 25% 55%, 50% 0, 75% 55%, 100% 20%, 100% 100%); }
-      /* ending */
-      #fin { position: absolute; left: 0; right: 0; top: 1150px; z-index: 22; text-align: center; }
-      #fin .big { display: inline-block; padding: 22px 44px; border-radius: 30px; background: #ffd23f; color: #111; font-size: 120px;
-        box-shadow: 0 14px 0 rgba(0,0,0,.4); }
-      #fin .next { display: inline-block; margin-top: 34px; padding: 16px 30px; border-radius: 22px; background: rgba(0,0,0,.78);
-        color: #fff; font-size: 50px; }
     </style>
   </head>
   <body>
@@ -219,9 +200,7 @@ TEMPLATE = """<!doctype html>
           data-start="0" data-duration="{{VOICE}}" data-track-index="0"></video>
       </div>
       <audio class="clip" id="sfx" src="media/sfx.wav" data-start="0" data-duration="{{DUR}}" data-volume="0.35" data-track-index="7"></audio>
-      <div class="clip full" id="f0" data-start="0" data-duration="{{TITLE_D}}" data-track-index="1"><img src="media/d02_frame0.jpg" alt="" /></div>
 {{BROLL}}
-      <div class="clip full" id="codex" data-start="{{CODEX_A}}" data-duration="{{CODEX_D}}" data-track-index="2"><img src="media/d02_codex.jpg" alt="" /></div>
       <div class="clip full card" id="islec" data-start="{{ISLE_A}}" data-duration="{{ISLE_D}}" data-track-index="2">
         <div class="sky"></div>
         <div class="isle" id="isle1">{{HEX}}{{PLAYERS}}</div>
@@ -243,13 +222,6 @@ TEMPLATE = """<!doctype html>
       <div class="clip" id="att" data-start="0" data-duration="{{VOICE}}" data-track-index="9">
         <div class="box">INTENTO <span class="n" id="an">0</span><span class="no" id="ano">✗</span><span class="ok" id="aok">✓</span></div>
       </div>
-      <div class="clip" id="fin" data-start="{{VOICE}}" data-duration="{{TAIL}}" data-track-index="6">
-        <div class="big" id="fbig">5 INTENTOS</div><br />
-        <div class="next" id="fnext">MAÑANA, DÍA 3: OTRA MECÁNICA CLAVE</div>
-      </div>
-      <div id="counter" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="4">
-        <div class="pill">DÍA 2 · <span class="neg">-$20</span> / $1.000 · SALE EN 23 DÍAS</div>
-      </div>
       <div id="caps" class="clip" data-start="0" data-duration="{{VOICE}}" data-track-index="5" data-track-kind="captions">
 {{CAPS}}
       </div>
@@ -259,17 +231,15 @@ TEMPLATE = """<!doctype html>
       // car punch-ins at the jump cuts
       {{ZOOMJS}}
       // title over the first frame (Codex standing, nobody pushed yet)
-      // slow camera push on the opening game frame (a still frame for 4.7 s reads as frozen)
-      tl.fromTo("#f0 img", { scale: 1 }, { scale: 1.14, duration: {{TITLE_D}}, ease: "none" }, 0);
       tl.from("#t1", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.12);
       tl.from("#t2", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.5);
-      tl.from("#t3", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, @10);
+      tl.from("#t3", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.5);
       tl.to("#title > div", { opacity: 0, duration: 0.15 }, {{TITLE_D}} - 0.2);
-      // the question: on screen from frame 0, back big when he asks it, off once the counter runs
+      // the question: on screen from frame 0, back when he asks it, 3 s or more each time
       tl.set("#ask", { opacity: 1 }, 0);
       tl.to("#ask", { opacity: 0, duration: 0.15 }, @14 - 0.2);
       tl.fromTo("#ask", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, @37);
-      tl.to("#ask", { opacity: 0, duration: 0.15 }, @46 - 0.2);
+      tl.to("#ask", { opacity: 0, duration: 0.15 }, @37 + 3.15);  // on screen 3 s or more
       // b-roll: slow push-in so screen footage never sits still
       document.querySelectorAll(".br").forEach((el) => {
         const v = el.querySelector("video");
@@ -283,29 +253,25 @@ TEMPLATE = """<!doctype html>
       // slow camera push so the island never sits still while he talks
       tl.fromTo("#isle1", { scale: 1 }, { scale: 1.1, duration: @37 - IA - 0.6, ease: "none", immediateRender: false }, IA + 0.55);
       tl.fromTo("#days", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, @24);
-      tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @34);
+      tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, IA + 0.6);
       tl.fromTo("#btnx", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, @36);
       // OUT! card: logo, players pushed off, the last one is crowned
       const OA = {{OUT_A}};
       tl.from("#outc .sky", { opacity: 0, duration: 0.2 }, OA);
       tl.from("#isle2", { y: 500, opacity: 0, duration: 0.45, ease: "power3.out" }, OA + 0.05);
-      tl.from("#ologo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, @59);
+      tl.from("#ologo", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.6)" }, OA + 0.1);
       [1, 3, 5, 0, 6, 7, 2].forEach((k, i) =>
         tl.to("#op" + k, { x: (i % 2 ? 1 : -1) * 700, y: 500, rotation: (i % 2 ? 1 : -1) * 220, duration: 0.6, ease: "power2.in" }, @60 + i * 0.22));
       tl.to("#op4", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, @62);
       tl.fromTo("#crown", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, @66);
-      // "Codex": zoom into its name tag
-      tl.fromTo("#codex img", { scale: 1 }, { scale: 1.7, duration: {{CODEX_D}}, ease: "power2.out" }, {{CODEX_A}});
-      // attempt counter: 0 → 1 ✗ → 2, 3, 4 → 5 ✓
+      // attempt counter, only from the first attempt: 1 ✗ → 2, 3, 4 → 5 ✓
+      tl.set("#att", { opacity: 1 }, @96);
       const bump = (t) => tl.fromTo("#att .box", { scale: 1.3 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, t);
       [[1, @96], [2, @103], [3, @105], [4, @106], [5, @107]].forEach(([n, t]) => { tl.set("#an", { textContent: String(n) }, t); bump(t); });
       tl.set("#ano", { display: "inline" }, @99);
       tl.set("#ano", { display: "none" }, @103);
       tl.set("#aok", { display: "inline" }, @107);
       tl.to("#att .box", { backgroundColor: "#7dff8a", duration: 0.15 }, @107);
-      // ending: the answer, then tomorrow
-      tl.fromTo("#fbig", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, {{VOICE}});
-      tl.fromTo("#fnext", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, {{VOICE}} + 0.6);
       // captions
       function cap(sel, a, b, words) {
         tl.set(sel, { visibility: "visible", opacity: 1 }, a);

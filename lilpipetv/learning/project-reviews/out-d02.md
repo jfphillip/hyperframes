@@ -46,3 +46,9 @@ Día 2 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
 - `review.py` sobre la v1: -11,8 LUFS (fuera de la puerta por pedido de Pipe, igual que el Día 1), congelados de 0,7 a 4,7 s (fotograma 0 quieto bajo el título) y de 9,7 a 11,3 s (isla quieta), plano más largo 9,2 s, 2,4 s de silencio en la cola.
 - El clip del juego no sirve para dar movimiento al inicio: a los 4 s ya hay un "¡PUM!" que adelanta el pago. Arreglo en la v2: acercamiento lento de cámara (escala 1 → 1,14 en el fotograma 0, 1 → 1,1 en la isla).
 - v2: `check` pasa, congelados ninguno, -11,8 LUFS, pico -2,4 dBTP, video 43,1 s. Quedan dos avisos: LUFS (pedido de Pipe) y plano más largo 9,2 s (23,2 → 32,4). Ese aviso es del detector: el prompt y el código de Codex son la misma pantalla oscura y el corte de 29,0 s no se detecta. Entregada.
+
+## Feedback de Pipe sobre la v2 y v3 (2026-12-09)
+
+- "Que se vea moviendo el personaje de Roblox": el inicio ya no es una foto con zoom. Es `d02_walk.mp4`, el personaje caminando hacia Codex (juego 0,2-3,85 s, antes del primer "¡PUM!" en 3,9 s), a 0,74x para cubrir los 4,9 s del título. La grabación cruda antes de 5,0 s no sirve: es OBS, cielo y la aparición del personaje.
+- "Los últimos segundos córtalos si no tienen voz": sin cola. El video termina con la voz (40,5 s). Se fueron "5 INTENTOS", "Mañana, Día 3" y Codex que vuelve; el pago queda en INTENTO 5 ✓ y el empujón.
+- "No pongas tanto texto arriba, nadie lo lee y se pierde el foco" y "solo en partes importantes y que duren al menos 3 segundos": fuera el contador de dinero y días y el zoom de 0,6 s al nombre de Codex. Arriba hay un solo texto a la vez: ¿CUÁNTOS INTENTOS? (4,7 s y 3,1 s) o INTENTO n (desde el primer intento, 7,5 s). El botón EMPUJAR y el logo de OUT! entran con su tarjeta para durar más de 3 s, y las tres líneas del título salen juntas.

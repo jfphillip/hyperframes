@@ -19,7 +19,7 @@ def W(i):
     return WORDS[i]["start"]
 
 
-TAIL = 2.6
+TAIL = 0.0
 S.start(round(CUTS[-1][2], 3) + TAIL)
 S.tick(W(96))  # INTENTO 1
 S.fallwhistle(W(97), 1.2)  # falls through the sky
@@ -28,6 +28,5 @@ S.tick(W(105))  # 3
 S.tick(W(106))  # 4
 S.ding(W(107))  # 5, it works
 S.boom(W(115) - 0.03, 0.8)  # Codex flies (¡PUM!)
-S.pop(round(CUTS[-1][2], 3) + 0.05)  # 5 INTENTOS
 S.save(str(HERE / "media" / "sfx.wav"))
 print("media/sfx.wav")
