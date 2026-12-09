@@ -69,6 +69,10 @@ Si grabas la pantalla con OBS en vez de filmar el monitor con el celular, se ve 
 ## Empaque
 
 - **Texto del post**: `Día 2 creando un juego en Roblox con IA hasta ganar $1.000. ¿Cuántos intentos crees que le tomó a la IA hacer el empujón? 👇`
+- **Versión SEO entregada (9-12-2026)**:
+  - Título (portada o primera línea): `Día 2: ¿cuántos intentos le tomó a la IA? | Juego de Roblox con IA`
+  - Descripción: `Día 2 creando un juego en Roblox con IA hasta ganar $1.000 🎮 No sé programar, así que le pedí a Claude que hiciera la mecánica de empujar de mi juego OUT! en Roblox Studio. ¿Cuántos intentos crees que le tomó? Di tu número antes del final 👇`
+  - Las palabras de búsqueda (juego de Roblox, Roblox Studio, IA, programar) van en la primera frase. El número no se dice para no adelantar el final.
 - **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #claudeai`
 - **Comentario fijado**: `Di tu número antes de ver el final 👇 (y comenta TESTER si quieres jugar antes que nadie)`
 
