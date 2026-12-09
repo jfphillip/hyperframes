@@ -7,7 +7,7 @@ source: "Edición del 2026-12-09 con la toma del carro y 4 grabaciones de pantal
 context: "Serie OUT! en TikTok, segundo episodio; primer guion que pasó la rúbrica de guion con 100/100"
 evidence: "Pendiente: el video aún no está publicado"
 limitations: "Sin métricas todavía; solo se grabaron los intentos 1 y 5, los intentos 2-4 van sobre el código de Studio; 43,1 s, un poco sobre los 30-40 s de la rúbrica"
-results: "v1 (43,1 s) con el inicio y la isla quietos; v2 con acercamiento de cámara, sin congelados. Pregunta ¿CUÁNTOS INTENTOS? desde el fotograma 0, pago INTENTO 5 ✓ con el empujón, loop con Codex que vuelve enojado"
+results: "v1 (43,1 s) con inicio e isla quietos; v2 con acercamiento de cámara; v3 (40,5 s) con el personaje caminando al inicio, poco texto arriba, sin cola muda y la tarjeta de OUT! en 2,5D con sonidos por eliminación"
 updated: 2026-12-09
 tags: [proyecto, tiktok, out, serie, carro, pantalla]
 summary: "Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA"
@@ -60,3 +60,7 @@ Día 2 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo Ti
   - El del centro gana: crece, su baldosa se pone dorada y le cae la corona.
   - Sonidos: whoosh, boom, pop que sube de tono más thwip por eliminación, sparkle y chime. Quedan unos 12 dB bajo la voz.
   - La isla subió (centro y = 880) para que los subtítulos (top 1200) no la tapen.
+- v3: 40,5 s, video y audio iguales; -11,8 LUFS, pico -2,4 dBTP; sin congelados ni silencios.
+  - Aviso de plano más largo (9,8 s, 23,2 → 33,0): son el prompt y el código, dos pantallas oscuras que el detector no separa.
+  - `check` marca contraste bajo en el título sobre la caminata (1,4:1 y 2:1, el chequeo no cuenta el contorno negro) y en el botón gris, que es gris a propósito. En los fotogramas el título se lee por el contorno.
+  - Entregada.
