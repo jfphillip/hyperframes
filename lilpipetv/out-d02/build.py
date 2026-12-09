@@ -156,6 +156,8 @@ TEMPLATE = """<!doctype html>
       .br { position: absolute; inset: 0; z-index: 2; }
       #f0, #codex { z-index: 3; overflow: hidden; }
       #f0 img, #codex img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      #f0 img { transform-origin: 300px 900px; }
+      #isle1 { transform-origin: 540px 900px; }
       #codex img { transform-origin: 90px 820px; }
       /* counter and attempt marker, inside the top safe line (108 px) */
       #counter { position: absolute; left: 0; right: 0; top: 130px; z-index: 20; text-align: center; }
@@ -257,6 +259,8 @@ TEMPLATE = """<!doctype html>
       // car punch-ins at the jump cuts
       {{ZOOMJS}}
       // title over the first frame (Codex standing, nobody pushed yet)
+      // slow camera push on the opening game frame (a still frame for 4.7 s reads as frozen)
+      tl.fromTo("#f0 img", { scale: 1 }, { scale: 1.14, duration: {{TITLE_D}}, ease: "none" }, 0);
       tl.from("#t1", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.12);
       tl.from("#t2", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, 0.5);
       tl.from("#t3", { y: 40, opacity: 0, duration: 0.3, ease: "power2.out" }, @10);
@@ -276,6 +280,8 @@ TEMPLATE = """<!doctype html>
       const IA = {{ISLE_A}};
       tl.from("#islec .sky", { opacity: 0, duration: 0.2 }, IA);
       tl.from("#isle1", { y: 500, opacity: 0, duration: 0.5, ease: "power3.out" }, IA + 0.05);
+      // slow camera push so the island never sits still while he talks
+      tl.fromTo("#isle1", { scale: 1 }, { scale: 1.1, duration: @37 - IA - 0.6, ease: "none", immediateRender: false }, IA + 0.55);
       tl.fromTo("#days", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, @24);
       tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, @34);
       tl.fromTo("#btnx", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, @36);

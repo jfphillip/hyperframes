@@ -1,0 +1,47 @@
+---
+id: review-out-d02
+title: "Revisión de out-d02 (OUT! Día 2, TikTok)"
+type: registro
+confidence: media
+source: "Edición del 2026-12-09 con la toma del carro y 4 grabaciones de pantalla del PC que mandó Pipe"
+context: "Serie OUT! en TikTok, segundo episodio; primer guion que pasó la rúbrica de guion con 100/100"
+evidence: "Pendiente: el video aún no está publicado"
+limitations: "Sin métricas todavía; solo se grabaron los intentos 1 y 5, los intentos 2-4 van sobre el código de Studio; 43,1 s, un poco sobre los 30-40 s de la rúbrica"
+results: "v1 (43,1 s): pregunta ¿CUÁNTOS INTENTOS? desde el fotograma 0, pago visual INTENTO 5 ✓ con el empujón, loop con Codex que vuelve enojado"
+updated: 2026-12-09
+tags: [proyecto, tiktok, out, serie, carro, pantalla]
+summary: "Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA"
+status: en-revision
+format: carro
+---
+
+# Revisión de out-d02
+
+## Qué es
+
+Día 2 de "Día N creando un juego en Roblox con IA hasta ganar $1.000", solo TikTok. Guion en `serie-out/dia-02.md` (v3, 100/100 en `serie-out/rubrica-guion.md`).
+
+## Cómo se hizo
+
+- `media/aroll.mp4`: la toma del carro reducida con una EDL (`edl.json`, 14 tramos de la toma original) y luego sin pausas (envolvente RMS de 10 ms, umbral -48 dB). 26 piezas, 40,5 s, video y audio de igual duración.
+- Pantallas del PC a vertical: el código con relleno gris oscuro (`pad` #181818), el juego con fondo borroso del mismo recorte. Se recortó la barra lateral de Claude (nombre y proyectos de Pipe) y `delogo` tapa el panel de personas de Roblox.
+- `build.py` genera `index.html` con eventos anclados a palabras (`W(i)`, `@N`): isla con 8 jugadores y botón EMPUJAR tachado, tarjeta de OUT!, zoom a Codex, contador INTENTO 1→5 con ✗ y ✓, final "5 INTENTOS" sobre Codex que vuelve.
+- Las islas hexagonales van en un solo SVG de polígonos: 38 `clip-path` disparaban la advertencia de capas pesadas (riesgo de captura negra).
+
+## Notas de producción
+
+- Empalmes revisados transcribiendo el resultado: se recuperó "se llame", se quitó un "Pruebas" suelto y el tartamudeo "al contrín… al contrincante".
+- El cierre necesita ~0,5 s + 0,3 s por palabra (`line_unread`): cola de 2,6 s.
+- El primer fotograma de cada clip de pantalla se eligió mirando snapshots: el juego en 0,3 s no mostraba personajes, el intento 1 en 0 s era solo cielo.
+
+## Diferencias con el guion (dichas a Pipe)
+
+- Solo hay grabación de los intentos 1 y 5; 2, 3 y 4 se cuentan sobre el código de Studio.
+- Pipe dice "después de varios intentos"; la pantalla dice 5 (dato que dio Pipe).
+- No hay clip de reacción.
+- Dura 43,1 s (la rúbrica pide 30-40 s).
+
+## v1 → v2 (2026-12-09)
+
+- `review.py` sobre la v1: -11,8 LUFS (fuera de la puerta por pedido de Pipe, igual que el Día 1), congelados de 0,7 a 4,7 s (fotograma 0 quieto bajo el título) y de 9,7 a 11,3 s (isla quieta), plano más largo 9,2 s, 2,4 s de silencio en la cola.
+- El clip del juego no sirve para dar movimiento al inicio: a los 4 s ya hay un "¡PUM!" que adelanta el pago. Arreglo en la v2: acercamiento lento de cámara (escala 1 → 1,14 en el fotograma 0, 1 → 1,1 en la isla).
