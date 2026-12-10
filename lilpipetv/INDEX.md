@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-12-09. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-10. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.

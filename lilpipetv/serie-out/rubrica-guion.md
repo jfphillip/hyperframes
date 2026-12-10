@@ -38,3 +38,5 @@ Pedido de Pipe (9-12-2026): **ningún guion se aprueba sin la mejor puntuación 
 - **Día 2 v1 y v2**: tres frases de resumen para nuevos, cuando la biblia dice una desde el Día 2.
 - **Día 2 v1 y v2**: el pago llegaba a la mitad y después venían 10-12 s de cola con pedidos. El pago va al final.
 - **Día 2 v1**: dos pedidos (TESTER y la votación). Un solo pedido, y mejor si es la misma pregunta del gancho.
+- **Día 2 v3**: en papel la pregunta iba "en el segundo 4". En la edición llegó a los 13,5 s, porque antes iba una frase entera ("Si la IA no logra esto…"). Desde el Día 3 la pregunta es la frase que sigue al título, sin nada entre los dos.
+- **Día 2 (feedback de Pipe al editar)**: demasiado texto arriba, una cola de 2,6 s sin voz y una foto fija al inicio. Los guiones planean un solo texto arriba a la vez, de 3 s o más, terminan con la voz y muestran el juego en movimiento desde el fotograma 0.

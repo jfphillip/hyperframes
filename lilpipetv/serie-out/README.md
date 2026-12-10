@@ -6,17 +6,17 @@ Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ga
 
 ## Datos fijos
 
-|                      |                                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Plataforma           | **Solo TikTok, solo cortos.** Vertical 1080x1920. En este proyecto no se hacen videos largos                                               |
-| Duración             | 40-60 s. La historia manda: si se entiende en 40, se deja en 40                                                                            |
-| Juego                | **OUT!**: 8 jugadores en una isla flotante que se cae a pedazos; empujas a los demás y el último en pie gana                               |
-| Cómo se construye    | Con **Claude Code**, una IA que programa: Pipe le explica en español lo que quiere y ella escribe el código. Pipe no sabe programar        |
-| Por qué              | Pipe quiere tener algo suyo: un juego que la gente juegue y que él pueda vender                                                            |
-| Lanzamiento          | **Sábado 2 de enero de 2027, 6:00 pm (Colombia)**                                                                                          |
-| Meta del juego       | **$1.000 USD antes del 31 de marzo de 2027** (≈ 376.000 Robux gastados por jugadores; ver `knowledge/platform-strategies/roblox-devex.md`) |
-| Contador en pantalla | `DÍA N · $X / $1.000` arriba. Antes del lanzamiento añade `· sale en N días`; después, `· N jugadores`                                     |
-| Reglas del reto      | 1) Todo el código lo escribe la IA. 2) Se muestra cada dólar. 3) La fecha no se mueve. 4) Si sale mal, se cuenta                           |
+|                      |                                                                                                                                                                   |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plataforma           | **Solo TikTok, solo cortos.** Vertical 1080x1920. En este proyecto no se hacen videos largos                                                                      |
+| Duración             | 40-60 s. La historia manda: si se entiende en 40, se deja en 40                                                                                                   |
+| Juego                | **OUT!**: 8 jugadores en una isla flotante que se cae a pedazos; empujas a los demás y el último en pie gana                                                      |
+| Cómo se construye    | Con **Claude Code**, una IA que programa: Pipe le explica en español lo que quiere y ella escribe el código. Pipe no sabe programar                               |
+| Por qué              | Pipe quiere tener algo suyo: un juego que la gente juegue y que él pueda vender                                                                                   |
+| Lanzamiento          | **Sábado 2 de enero de 2027, 6:00 pm (Colombia)**                                                                                                                 |
+| Meta del juego       | **$1.000 USD antes del 31 de marzo de 2027** (≈ 376.000 Robux gastados por jugadores; ver `knowledge/platform-strategies/roblox-devex.md`)                        |
+| Contador en pantalla | Quitado el 9-12-2026 a pedido de Pipe ("nadie lo lee y se pierde el foco"). El día va en el título, los días que faltan por voz y los dólares solo cuando cambian |
+| Reglas del reto      | 1) Todo el código lo escribe la IA. 2) Se muestra cada dólar. 3) La fecha no se mueve. 4) Si sale mal, se cuenta                                                  |
 
 ## Cómo se cuenta la historia
 
