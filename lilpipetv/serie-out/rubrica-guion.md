@@ -20,7 +20,7 @@ Pedido de Pipe (9-12-2026): **ningún guion se aprueba sin la mejor puntuación 
 | #   | Criterio             | 10 puntos cuando…                                                                                                   |
 | --- | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | 1   | Fotograma 0          | Muestra el conflicto en curso y una pregunta de máximo 6 palabras; se entiende sin sonido                           |
-| 2   | Pregunta hablada     | Se dice antes del segundo 5 (justo después del título fijo)                                                         |
+| 2   | Pregunta hablada     | Se abre en la primera frase, en el segundo 0. Nada de título de la serie ni saludo antes (desde el 10-12-2026)      |
 | 3   | Pregunta no obvia    | Es una pregunta que el espectador no se hacía y no se responde hasta el final                                       |
 | 4   | Pago visual al final | La respuesta se ve (no se cuenta) y llega al final, no a la mitad                                                   |
 | 5   | Escalada             | Cada bloque trae información o tensión nueva; hay una segunda pregunta a la mitad que sale de lo que pasó de verdad |
@@ -40,3 +40,4 @@ Pedido de Pipe (9-12-2026): **ningún guion se aprueba sin la mejor puntuación 
 - **Día 2 v1**: dos pedidos (TESTER y la votación). Un solo pedido, y mejor si es la misma pregunta del gancho.
 - **Día 2 v3**: en papel la pregunta iba "en el segundo 4". En la edición llegó a los 13,5 s, porque antes iba una frase entera ("Si la IA no logra esto…"). Desde el Día 3 la pregunta es la frase que sigue al título, sin nada entre los dos.
 - **Día 2 (feedback de Pipe al editar)**: demasiado texto arriba, una cola de 2,6 s sin voz y una foto fija al inicio. Los guiones planean un solo texto arriba a la vez, de 3 s o más, terminan con la voz y muestran el juego en movimiento desde el fotograma 0.
+- **Día 1 v1 y Día 2 (10-12-2026)**: no se hicieron virales. Los dos abrían con el título de la serie, que el medidor clasifica como "un resumen, no un gancho" (35). Desde ahora el gancho va en el segundo 0 y el video se entiende sin haber visto los anteriores.

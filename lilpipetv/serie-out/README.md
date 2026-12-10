@@ -1,6 +1,6 @@
 # Serie OUT! (solo TikTok, solo videos cortos)
 
-Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**.
+Nombre de la serie: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**. Va en el texto del post, no al inicio del video. Desde el 10-12-2026, a pedido de Pipe, cada video abre con el gancho y el día se dice después, en la frase de contexto.
 
 **Objetivo de la serie: vistas, atención y viralidad.** Monetizar en TikTok no importa. Los $1.000 son la meta del juego y lo que le da tensión a la historia.
 
@@ -9,7 +9,7 @@ Título fijo de cada video: **"Día N creando un juego en Roblox con IA hasta ga
 |                      |                                                                                                                                                                   |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Plataforma           | **Solo TikTok, solo cortos.** Vertical 1080x1920. En este proyecto no se hacen videos largos                                                                      |
-| Duración             | 40-60 s. La historia manda: si se entiende en 40, se deja en 40                                                                                                   |
+| Duración             | 30-40 s ya editado (rúbrica de guiones). Si la historia se entiende en 30, se deja en 30                                                                          |
 | Juego                | **OUT!**: 8 jugadores en una isla flotante que se cae a pedazos; empujas a los demás y el último en pie gana                                                      |
 | Cómo se construye    | Con **Claude Code**, una IA que programa: Pipe le explica en español lo que quiere y ella escribe el código. Pipe no sabe programar                               |
 | Por qué              | Pipe quiere tener algo suyo: un juego que la gente juegue y que él pueda vender                                                                                   |
@@ -31,17 +31,17 @@ Quien llega por primera vez no sabe nada. Cada episodio lo dice en una o dos fra
 3. **Para qué**: ganar $1.000 antes del 31 de marzo. Sale el 2 de enero.
 4. **Dónde va**: día N, cuántos dólares lleva, cuántos días faltan.
 
-### Esqueleto de cada episodio (40-60 s)
+### Esqueleto de cada episodio (30-40 s)
 
 Cada parte lleva a la siguiente, como se le cuenta algo a un amigo en el carro.
 
-| Parte                        | Qué se dice                                                                                   | Qué se ve                     |
-| ---------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------- |
-| **1. El título**             | "Día N creando un juego en Roblox con IA hasta ganar mil dólares."                            | Pipe en el carro + contador   |
-| **2. Dónde vamos**           | Quién es, qué juego hace y con qué IA, en 2-3 frases (el Día 1 más largo; después, una frase) | Carro, con clips del juego    |
-| **3. Lo de hoy**             | Lo que quería lograr hoy y por qué importa para el juego                                      | Pantalla: Studio, Claude Code |
-| **4. Lo que pasó de verdad** | Cómo le fue, con lo que sintió. Si falló, se cuenta igual                                     | Pantalla: le da Play; su cara |
-| **5. Lo que sigue**          | Lo de mañana y una frase honesta de cómo va el reto                                           | Carro                         |
+| Parte                        | Qué se dice                                                                              | Qué se ve                     |
+| ---------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------- |
+| **1. El gancho**             | La frase que abre la pregunta, en el segundo 0. Nada de título ni saludo antes           | El juego en movimiento        |
+| **2. Dónde vamos**           | Quién es, qué juego hace, con qué IA y para qué, en una sola frase (también en el Día 1) | Carro, con clips del juego    |
+| **3. Lo de hoy**             | Lo que quería lograr hoy y por qué importa para el juego                                 | Pantalla: Studio, Claude Code |
+| **4. Lo que pasó de verdad** | Cómo le fue, con lo que sintió. Si falló, se cuenta igual                                | Pantalla: le da Play; su cara |
+| **5. Lo que sigue**          | Lo de mañana y una frase honesta de cómo va el reto                                      | Carro                         |
 
 Lo que no se hace:
 
@@ -66,7 +66,7 @@ Los que aparecen siempre:
 
 ## Banco de ganchos calificados
 
-Desde el 8-12-2026 cada video abre con el título fijo ("Día N creando un juego en Roblox con IA…"). Estos ganchos son **el tema del día**: van en el texto en pantalla debajo del contador y en el texto del post, y deciden qué se graba ese día.
+Desde el 10-12-2026 cada video abre con el gancho, sin el título de la serie delante (el Día 1 y el Día 2 abrían con el título y no se hicieron virales). Estos ganchos son **el tema del día**: van en el texto en pantalla debajo del contador y en el texto del post, y deciden qué se graba ese día.
 
 Hechos con el marco de "ganchos de pregunta": un buen gancho crea una pregunta que el espectador no se estaba haciendo, y la respuesta llega al final y se ve. Tipos: 1 desenlace (¿qué pasa?), 2 transformación (¿cómo queda?), 3 reto (¿lo logra?), 4 medida o tiempo (¿cuánto?). Nota de 1 a 10 por fuerza de la pregunta y qué tan visual es el pago.
 
@@ -147,7 +147,7 @@ Lo que hacemos con eso (hipótesis hasta tener números propios):
 - **Comentarios como parte de la historia**: cada episodio pide algo concreto ("comenta TESTER", "¿qué le agrego mañana?"). Los mejores comentarios se responden **con un video**: es el episodio del día siguiente o uno extra.
 - **Comentario fijado** con una apuesta: "¿Llego a los $1.000? Sí o no".
 - **Serie fácil de seguir**: `DÍA N` en el primer fotograma y en el texto del post. Si TikTok te muestra la opción de listas de reproducción, una lista "OUT!" con todos los días.
-- **Duración**: 40-60 s, lo que pida la historia. Se mide con la analítica de TikTok (porcentaje que lo ve completo) antes de cambiarla.
+- **Duración**: 30-40 s, lo que pida la historia. Se mide con la analítica de TikTok (porcentaje que lo ve completo) antes de cambiarla.
 - **Cada video es nuevo**: el contador cambia cada día, nunca se resube el mismo video.
 - **3-5 hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #out`.
 - Tono para todo público. Nunca prometer Robux gratis.
