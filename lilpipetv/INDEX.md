@@ -84,7 +84,7 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 | ---- | ----- | ----------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)       | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                                            |
 | P    | alta  | 2026-11-29  | [look-brillante](knowledge/user-preferences/look-brillante.md)     | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                          |
-| P    | alta  | 2026-12-09  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
+| P    | alta  | 2026-12-10  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
 | P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)       | Referencias = estilo visual; temas = skill + investigación                                                                                 |
 | P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                 | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                                                                          |
 

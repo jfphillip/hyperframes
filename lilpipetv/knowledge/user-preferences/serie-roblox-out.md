@@ -8,7 +8,7 @@ context: "Contenido desde diciembre 2026"
 evidence: "Pide una serie 'Día 1 intentando hacer 1.000 dólares con Roblox', en Shorts y videos largos, grabada en el carro con storytelling y clips de lo que hace; construye el juego con Claude Code sin saber programar; lanzamiento 1 o 3 de enero de 2027; vende game passes y objetos"
 limitations: "Todavía no hay métricas de este contenido"
 results: "Biblia de la serie solo TikTok, banco de ganchos calificados y Día 1 entregados el 2026-12-07"
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [roblox, out, serie, tiktok, cortos, carro, ganchos]
 summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención"
 ---
@@ -54,3 +54,14 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
 - Poco texto arriba: un solo elemento a la vez, solo en las partes importantes y en pantalla 3 s o más. Si no, nadie lo lee y se pierde el foco. Los subtítulos de la voz no cuentan.
 - Sin segundos finales sin voz: el video termina cuando termina su voz.
 - El juego tiene que verse en movimiento (aunque sea caminando), no en fotos fijas.
+
+## Feedback del 2026-12-10: el Día 1 y el Día 2 no se hicieron virales
+
+- Tipo: hecho (lo dice Pipe), sin números todavía. Confianza: media.
+- Hipótesis (no reglas, dos videos no alcanzan):
+  - Los primeros 5 s eran el título de la serie y no un gancho.
+  - Los videos se entendían solo siguiendo la serie.
+  - Mucho carro y mucho código.
+  - Se usó poco el formato con más evidencia (1 min vs 10 min vs 1 hora).
+- Lo que se hizo: el Día 3 v2 (`serie-out/dia-03.md`) abre con el gancho, funciona solo y es casi todo juego. Quitar el título fijo hablado al inicio queda pendiente del OK de Pipe.
+- Para confirmar o descartar las hipótesis faltan los números de TikTok de cada video: vistas, tiempo promedio visto y porcentaje que lo vio completo.
