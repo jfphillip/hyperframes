@@ -1,0 +1,11 @@
+[
+  ["nunca", 4.28, 15.5, "split"],
+  ["reto", 22.95, 24.75, "split"],
+  ["claude", 26.6, 28.85, "split"],
+  ["juego", 31.95, 44.2, "split"],
+  ["abri", 48.93, 62.3, "split"],
+  ["play", 69.41, 70.36, "split"],
+  ["pausa", 67.3, 68.1, "exact"],
+  ["funciono", 70.4, 72.4, "split"],
+  ["nomucho", 74.25, 77.74, "split"]
+]
