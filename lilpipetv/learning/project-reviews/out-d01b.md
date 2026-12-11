@@ -47,3 +47,10 @@ format: carro
 - **Arriba un solo texto**: `LE PAGUÉ $20 A UNA IA` 5 s.
 - **Tarjetas**: la de OUT! es la del Día 2 en 3D. La de $1.000 cuenta de 0 a 1.000 con monedas cayendo y "ANTES DEL 31 DE MARZO" debajo.
 - **Subtítulos**: mientras se escribe el pedido en el celular, bajan sobre el teclado (dentro de la zona segura) para no tapar el texto.
+
+## v1 (render)
+
+- 33,6 s, 1080x1920 a 30 fps; video 33,5 s y audio 33,6 s; -11,8 LUFS, pico -2,3 dBTP.
+- `review.py`: FALLA solo por LUFS (fuera de la puerta por pedido de Pipe, igual que Día 1 y Día 2). Avisos: borde/centro 0,587 (no hay viñeta: los bordes oscuros son la interfaz oscura de Studio y el monitor) y plano más largo 7,2 s (apertura en Studio, que lleva texto arriba y subtítulos). Sin congelados, negro ni silencios. Luma media 100,2, primer fotograma 96,7.
+- Fotogramas revisados (1, 8, 12, 16,7, 20,7, 28,7, 29,3 y 32 s): la cara de Pipe sale con luz natural, sin el gris del HDR; tarjeta OUT!, tarjeta del dinero, reacción y plataforma correctas.
+- Entregada a Pipe para revisión.
