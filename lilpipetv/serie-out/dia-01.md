@@ -72,6 +72,11 @@ Lo demás ya está en `out-d01/media`.
 - **Hashtags**: `#roblox #robloxstudio #gamedev #inteligenciaartificial #claudeai`
 - **Comentario fijado**: `¿Valieron la pena los $20? Sí o no 👇 (y comenta TESTER si quieres jugar antes que nadie)`
 
+- **Versión SEO entregada (11-12-2026)**, para el corte final (out-d01b v1):
+  - Título: `Le pagué $20 a una IA para hacer mi juego de Roblox sin saber programar | Día 1`
+  - Descripción: `Día 1 creando un juego en Roblox con IA hasta ganar $1.000 🎮 Nunca he escrito una línea de código, así que le pagué $20 a Claude para que me haga OUT! en Roblox Studio. ¿Valieron la pena los $20? 👇`
+  - Las palabras de búsqueda (juego de Roblox, IA, sin saber programar, Roblox Studio) van en el título y en la primera frase. No dice si funcionó, para no adelantar el final.
+
 Publicarlo de nuevo como Día 1 puede confundir a quien ya vio el primero. Lo dejo a tu decisión: TikTok no recomienda contenido duplicado, pero este video tiene otra voz, otro gancho y otro orden.
 
 ## Calificación (10-12-2026)
