@@ -64,3 +64,10 @@ Lo que no se pudo hacer con el material actual:
 - La frase corta del gancho ("Voy a convertir 20 dólares en mil creando un juego de Roblox con inteligencia artificial") necesita una toma nueva.
 - No hay grabaciones de caídas al vacío, varios jugadores u otros ángulos: solo dos empujones fuertes y uno débil. La v3 reutiliza el empujón del gancho al final.
 - La resolución de 512x910 que vio el revisor era la compresión del chat: el archivo es 1080x1920.
+
+Render v3:
+
+- 28,4 s, 1080x1920 H.264 High a 18,6 Mbps (`render --video-bitrate 20M`; el revisor pidió 15-25 Mbps). Con CRF 16 salía a 12,4 Mbps.
+- -12,0 LUFS, pico real -1,9 dBTP.
+- `review.py`: falla solo por LUFS (excepción pedida por Pipe). 20 planos con una media de 1,42 s; el más largo dura 4,8 s (antes 7,4 s) y ya no salta el aviso. Sin congelados, negro ni silencios.
+- Revisé 16 fotogramas del render: billete y piel con su color, Codex volando en la repetición, sin bandas borrosas.
