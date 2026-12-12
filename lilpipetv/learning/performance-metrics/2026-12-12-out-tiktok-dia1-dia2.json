@@ -1,0 +1,23 @@
+{
+  "channel": "TikTok de Pipe (serie OUT!)",
+  "fetched": "2026-12-12",
+  "source": "Lo pegó Pipe el 2026-12-12 dentro del plan del Día 1 v3 (texto preparado fuera de esta sesión, probablemente con TikTok Studio a la vista)",
+  "limitations": "No hay captura ni exportación: los números vienen de un texto. 'Último video' no dice si es el Día 1 v2 o el Día 2. Sin vistas totales ni fuente de tráfico. No sacar reglas de estos dos videos.",
+  "reported": {
+    "ultimos_dos_videos": {
+      "perdidos_al_inicio_pct_aprox": 58,
+      "texto": "perdieron aproximadamente al 58% de las personas expuestas en el feed"
+    },
+    "ultimo_video": {
+      "decidieron_quedarse_viendo_pct": 41.4,
+      "porcentaje_medio_reproducido_pct": 64.7
+    }
+  },
+  "objetivos_dia1_v3": {
+    "decidieron_quedarse_viendo_pct": 75,
+    "porcentaje_medio_reproducido_pct": 90,
+    "duracion_s": 30,
+    "visualizacion_media_s": 27,
+    "nota": "Metas experimentales del plan de Pipe, no predicciones"
+  }
+}

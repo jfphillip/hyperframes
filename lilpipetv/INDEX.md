@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-12-11. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-12. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.
@@ -84,7 +84,7 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 | ---- | ----- | ----------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)       | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                                            |
 | P    | alta  | 2026-12-11  | [look-brillante](knowledge/user-preferences/look-brillante.md)     | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                          |
-| P    | alta  | 2026-12-10  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
+| P    | alta  | 2026-12-12  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md) | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
 | P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)       | Referencias = estilo visual; temas = skill + investigación                                                                                 |
 | P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                 | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                                                                          |
 
@@ -99,10 +99,11 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### experiments
 
-| Tipo | Conf. | Actualizado | Entrada                                                                          | Resumen                                                                |
-| ---- | ----- | ----------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| E    | baja  | 2026-11-29  | [exp-001-look-vs-idea](learning/experiments/exp-001-look-vs-idea.md) (abierto)   | Hacer una historia nostálgica (formato que rinde) con el motor animado |
-| E    | baja  | 2026-11-29  | [exp-002-umbral-vineta](learning/experiments/exp-002-umbral-vineta.md) (abierto) | Juntar 5 juicios del usuario para endurecer la puerta de viñeta        |
+| Tipo | Conf. | Actualizado | Entrada                                                                            | Resumen                                                                                           |
+| ---- | ----- | ----------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| E    | baja  | 2026-11-29  | [exp-001-look-vs-idea](learning/experiments/exp-001-look-vs-idea.md) (abierto)     | Hacer una historia nostálgica (formato que rinde) con el motor animado                            |
+| E    | baja  | 2026-11-29  | [exp-002-umbral-vineta](learning/experiments/exp-002-umbral-vineta.md) (abierto)   | Juntar 5 juicios del usuario para endurecer la puerta de viñeta                                   |
+| E    | baja  | 2026-12-12  | [exp-003-ganchos-ab-out](learning/experiments/exp-003-ganchos-ab-out.md) (abierto) | Misma edición del segundo 5 en adelante; solo cambia el gancho; gana el que retenga más al inicio |
 
 ### feedback
 
@@ -112,22 +113,23 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### project-reviews
 
-| Tipo | Conf. | Actualizado | Entrada                                                                             | Resumen                                                                                                              |
-| ---- | ----- | ----------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| R    | media | 2026-11-29  | [review-cinco-minutos](learning/project-reviews/cinco-minutos.md) (entregado)       | POV: tu amigo dice que solo va a minar 5 minutos (Brayan, Pelusa)                                                    |
-| R    | media | 2026-11-29  | [review-estilo](learning/project-reviews/estilo.md) (entregado)                     | Prueba de estilo cine (banco del pueblo, estilo de referencia OrigenCosas)                                           |
-| R    | media | 2026-11-29  | [review-internet](learning/project-reviews/internet.md) (entregado)                 | POV se te cae el internet (arte propio)                                                                              |
-| R    | media | 2026-11-29  | [review-internet-mc](learning/project-reviews/internet-mc.md) (entregado)           | POV se te cae el internet, con texturas reales de Minecraft                                                          |
-| R    | media | 2026-11-29  | [review-jugador-promedio](learning/project-reviews/jugador-promedio.md) (entregado) | Novela 'El Jugador Promedio' Ep. 1 (rangos)                                                                          |
-| R    | media | 2026-11-29  | [review-mama](learning/project-reviews/mama.md) (entregado)                         | POV tu mamá te llama mientras minas (creeper, pausa, guardando, CRT)                                                 |
-| R    | media | 2026-11-29  | [review-mundos](learning/project-reviews/mundos.md) (entregado)                     | 5/10 mundos de videojuegos en los que no sobrevivirías                                                               |
-| R    | media | 2026-12-08  | [review-out-d01](learning/project-reviews/out-d01.md) (en-revision)                 | Día 1 de OUT!: quién es, qué juego hace, con qué IA, la meta y la primera plataforma                                 |
-| R    | media | 2026-12-11  | [review-out-d01b](learning/project-reviews/out-d01b.md) (en-revision)               | Día 1 rehecho con gancho primero; la toma de iPhone venía en HDR y se convirtió con tone map para que no salga opaca |
-| R    | media | 2026-12-09  | [review-out-d02](learning/project-reviews/out-d02.md) (en-revision)                 | Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA                                              |
-| R    | media | 2026-11-29  | [review-pov-amigo](learning/project-reviews/pov-amigo.md) (entregado)               | Versión del POV del amigo con mundo de arte propio (lib/world.js)                                                    |
-| R    | media | 2026-11-29  | [review-salvar-kaizen](learning/project-reviews/salvar-kaizen.md) (entregado)       | Salvar a Kaizen (personajes propios)                                                                                 |
-| R    | media | 2026-11-29  | [review-secret-door](learning/project-reviews/secret-door.md) (entregado)           | POV tu amigo encuentra tu puerta secreta                                                                             |
-| R    | media | 2026-11-29  | [review-trampa](learning/project-reviews/trampa.md) (entregado)                     | Trampa ilegal (parte 2), hook explosivo con más animaciones                                                          |
+| Tipo | Conf. | Actualizado | Entrada                                                                             | Resumen                                                                                                                                                |
+| ---- | ----- | ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| R    | media | 2026-12-12  | [out-d01c](learning/project-reviews/out-d01c.md)                                    | Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $20 → $1.000, calendario, OUT!, fracaso, 5 intentos, ¡POR FIN!, votación de poderes |
+| R    | media | 2026-11-29  | [review-cinco-minutos](learning/project-reviews/cinco-minutos.md) (entregado)       | POV: tu amigo dice que solo va a minar 5 minutos (Brayan, Pelusa)                                                                                      |
+| R    | media | 2026-11-29  | [review-estilo](learning/project-reviews/estilo.md) (entregado)                     | Prueba de estilo cine (banco del pueblo, estilo de referencia OrigenCosas)                                                                             |
+| R    | media | 2026-11-29  | [review-internet](learning/project-reviews/internet.md) (entregado)                 | POV se te cae el internet (arte propio)                                                                                                                |
+| R    | media | 2026-11-29  | [review-internet-mc](learning/project-reviews/internet-mc.md) (entregado)           | POV se te cae el internet, con texturas reales de Minecraft                                                                                            |
+| R    | media | 2026-11-29  | [review-jugador-promedio](learning/project-reviews/jugador-promedio.md) (entregado) | Novela 'El Jugador Promedio' Ep. 1 (rangos)                                                                                                            |
+| R    | media | 2026-11-29  | [review-mama](learning/project-reviews/mama.md) (entregado)                         | POV tu mamá te llama mientras minas (creeper, pausa, guardando, CRT)                                                                                   |
+| R    | media | 2026-11-29  | [review-mundos](learning/project-reviews/mundos.md) (entregado)                     | 5/10 mundos de videojuegos en los que no sobrevivirías                                                                                                 |
+| R    | media | 2026-12-08  | [review-out-d01](learning/project-reviews/out-d01.md) (en-revision)                 | Día 1 de OUT!: quién es, qué juego hace, con qué IA, la meta y la primera plataforma                                                                   |
+| R    | media | 2026-12-11  | [review-out-d01b](learning/project-reviews/out-d01b.md) (en-revision)               | Día 1 rehecho con gancho primero; la toma de iPhone venía en HDR y se convirtió con tone map para que no salga opaca                                   |
+| R    | media | 2026-12-09  | [review-out-d02](learning/project-reviews/out-d02.md) (en-revision)                 | Día 2 de OUT!: la mecánica de empujar, cuántos intentos le tomó a la IA                                                                                |
+| R    | media | 2026-11-29  | [review-pov-amigo](learning/project-reviews/pov-amigo.md) (entregado)               | Versión del POV del amigo con mundo de arte propio (lib/world.js)                                                                                      |
+| R    | media | 2026-11-29  | [review-salvar-kaizen](learning/project-reviews/salvar-kaizen.md) (entregado)       | Salvar a Kaizen (personajes propios)                                                                                                                   |
+| R    | media | 2026-11-29  | [review-secret-door](learning/project-reviews/secret-door.md) (entregado)           | POV tu amigo encuentra tu puerta secreta                                                                                                               |
+| R    | media | 2026-11-29  | [review-trampa](learning/project-reviews/trampa.md) (entregado)                     | Trampa ilegal (parte 2), hook explosivo con más animaciones                                                                                            |
 
 ### research-history
 

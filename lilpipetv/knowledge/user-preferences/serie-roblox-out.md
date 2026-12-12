@@ -8,7 +8,7 @@ context: "Contenido desde diciembre 2026"
 evidence: "Pide una serie 'Día 1 intentando hacer 1.000 dólares con Roblox', en Shorts y videos largos, grabada en el carro con storytelling y clips de lo que hace; construye el juego con Claude Code sin saber programar; lanzamiento 1 o 3 de enero de 2027; vende game passes y objetos"
 limitations: "Todavía no hay métricas de este contenido"
 results: "Biblia de la serie solo TikTok, banco de ganchos calificados y Día 1 entregados el 2026-12-07"
-updated: 2026-12-10
+updated: 2026-12-12
 tags: [roblox, out, serie, tiktok, cortos, carro, ganchos]
 summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención"
 ---
@@ -65,3 +65,12 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
   - Se usó poco el formato con más evidencia (1 min vs 10 min vs 1 hora).
 - Lo que se hizo: el Día 3 v2 (`serie-out/dia-03.md`) abre con el gancho, funciona solo y es casi todo juego. Quitar el título fijo hablado al inicio queda pendiente del OK de Pipe.
 - Para confirmar o descartar las hipótesis faltan los números de TikTok de cada video: vistas, tiempo promedio visto y porcentaje que lo vio completo.
+
+## Decisión del 2026-12-12: formato nuevo y tres ganchos por día
+
+- Tipo: preferencia. Confianza: alta (plan completo que mandó Pipe con la grabación).
+- Pipe rehízo el Día 1 con un plan propio: guion de 30 s narrado "como si le contaras a un amigo una locura", storyboard segundo a segundo, gancho A de dinero, título `¿Puedo convertir $20 en $1.000 con Roblox? 💸` y comentario fijado con votación de poderes. Está en `serie-out/dia-01-v3.md`.
+- **Tres videos por día**, uno por gancho (A dinero, B reto, C ambición), para pruebas A/B: `learning/experiments/exp-003-ganchos-ab-out.md`.
+- Cinco reglas para todos los episodios: historia completa, un conflicto, una recompensa visual, se entiende sin ver los anteriores, y deja ganas de jugar OUT!. "La IA es la herramienta. OUT! es el producto. Tú eres el protagonista. El reto de los $1.000 es la historia."
+- Edición: 28-30 s, cambio visual cada 0,7-2 s cuando aporte, subtítulos de 3-5 palabras, Anton o Montserrat ExtraBold, blanco de base, verde para dinero y logros, rojo para errores, cortes directos, sin intro ni despedida, sonido como puntuación. Primer fotograma: acción del juego, no código, no Studio, no un cartel de "Día 1".
+- Métricas que dio Pipe (último video): 41,4 % decidió quedarse viendo, 64,7 % de reproducción media; los dos últimos perdieron ~58 % al inicio. Metas: 75 % y 90 %. Ver `learning/performance-metrics/2026-12-12-out-tiktok-dia1-dia2.json`.

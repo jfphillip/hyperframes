@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""SFX for OUT! Día 1, versión 3: sound as punctuation, not wallpaper.
+
+    python3 sfx.py        # writes media/sfx.wav (times come from words.json, like build.py)
+
+The music bed is media/music.wav (HeyGen library track 109bed7c, "upbeat funny comedy track"), cut with
+ffmpeg: it stops for "no sé programar" and goes silent before "¡Por fin!", then comes back.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "library" / "sound-design"))
+import sfxlib as S  # noqa: E402
+
+WORDS = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
+CUTS = json.loads((HERE / "cuts.json").read_text(encoding="utf-8"))
+
+
+def W(i):
+    return WORDS[i]["start"]
+
+
+VOICE = round(CUTS[-1][2], 3)
+S.start(VOICE + 0.3)
+# frame 0: the launch, then cash
+S.boom(0.37, 0.8)
+S.thwip(0.38)
+S.pluck(W(2), 1568)
+S.pluck(W(2) + 0.07, 2093)
+S.ding(W(2) + 0.14)
+# "mil": $20 counts up to $1.000, hit at the end
+for k in range(7):
+    S.pluck(W(11) + k * 0.12, 1200 + k * 120, 0.22)
+S.boom(W(11) + 0.9, 0.45)
+S.ding(W(11) + 0.92)
+# calendar: whoosh, clock ticks while the pages flip, thunk on "31"
+CA = W(15) - 0.03
+S.whoosh(CA, 0.3)
+for k in range(7):
+    S.tick(CA + 0.1 + k * (W(18) - CA - 0.1) / 6, 0.6)
+S.thunk(W(18))
+# "no sé programar": half a second of code glitches, the music stops with a scratch
+S.glitch(W(28) - 0.55, 0.25)
+S.scratchrec(W(28) - 0.08)
+# OUT! card
+OA = W(31) - 0.05
+S.whoosh(OA, 0.35)
+S.boom(W(36), 0.55)
+for i in range(7):
+    t = W(39) + i * 0.36
+    S.pop(t, 480 + i * 85)
+    S.thwip(t + 0.03)
+S.sparkle(W(50) - 0.3)
+S.chime(W(50), 1046)
+# "no funciona": error
+S.womp(W(51) + 0.15)
+S.glitch(W(51) + 0.15, 0.2)
+# attempts: one tick per clip and a rising tone, cut to silence before the result
+MT = [W(60) - 0.05 + k * 0.49 for k in range(5)]
+for t in MT:
+    S.tick(t, 0.7)
+n = int(S.SR * (MT[-1] - MT[0]))
+rise = S.tone(180, 720, MT[-1] - MT[0]) * np.linspace(0.05, 0.35, n)
+S.put(MT[0], rise, 0.6)
+# "¡Por fin!": the push, celebration
+S.boom(W(64), 1.0)
+S.thwip(W(64) + 0.02)
+S.sparkle(W(64) + 0.15)
+S.chime(W(64) + 0.35, 1046)
+S.chime(W(64) + 0.5, 1318)
+# the two powers
+S.whoosh(W(78) - 0.08, 0.3)
+S.pop(W(78) - 0.05, 700)
+S.pop(W(80), 900)
+S.thunk(W(81))
+S.save(str(HERE / "media" / "sfx.wav"))

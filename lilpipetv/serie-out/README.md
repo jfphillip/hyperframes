@@ -2,6 +2,8 @@
 
 Nombre de la serie: **"Día N creando un juego en Roblox con IA hasta ganar $1.000"**. Va en el texto del post, no al inicio del video. Desde el 10-12-2026, a pedido de Pipe, cada video abre con el gancho y el día se dice después, en la frase de contexto.
 
+**Desde el 12-12-2026 (plan de Pipe):** tres videos por día, uno por gancho (A/B, `learning/experiments/exp-003-ganchos-ab-out.md`), de 28-30 s. Cinco reglas para cada episodio: historia completa, un conflicto, una recompensa visual, se entiende sin ver los anteriores, y deja ganas de jugar OUT!. Modelo: `dia-01-v3.md`.
+
 **Objetivo de la serie: vistas, atención y viralidad.** Monetizar en TikTok no importa. Los $1.000 son la meta del juego y lo que le da tensión a la historia.
 
 ## Datos fijos
