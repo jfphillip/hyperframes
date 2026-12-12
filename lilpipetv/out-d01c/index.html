@@ -14,6 +14,19 @@
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
+      /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
+      #b_hook, #b_mid, #b_fail, #b_m1, #b_win, #b_act { transform: scale(1.2); transform-origin: 700px 760px; }
+      /* replay: the close shot in its own frame, not stretched */
+      #replayc .rlab { position: absolute; left: 60px; top: 1480px; z-index: 5; font-size: 50px; color: #fff; padding: 10px 24px; border-radius: 16px; background: rgba(0,0,0,.7); }
+      #replayc { z-index: 5; background: transparent; }
+      #replaybg { z-index: 3; background: #0d1b2a; }
+      #replayc .rlab i { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: #ff3b3b; margin-right: 16px; }
+      #b_replayw { z-index: 4; }
+      #b_replayw video { object-fit: contain; }
+      /* series counter */
+      #badge { position: absolute; left: 60px; top: 130px; z-index: 22; padding: 14px 28px; border-radius: 20px;
+        background: rgba(0,0,0,.72); color: #fff; font-size: 46px; opacity: 0; }
+      #badge span { color: #3dff6e; }
       /* top text: white, green for money and wins, red for problems; black outline so it reads on anything */
       .top { position: absolute; left: 0; right: 0; top: 150px; z-index: 21; text-align: center; opacity: 0; }
       .top .big { font-size: 104px; line-height: 1.02; color: #fff; letter-spacing: -1px;
@@ -90,22 +103,23 @@
 <div class="br" id="b_iaw"><video class="clip" id="b_ia" src="media/pantalla_celular.mp4" muted playsinline data-start="1.84" data-duration="0.84" data-media-start="14.0" data-track-index="1" style="object-position:center 10%"></video></div>
 <div class="br" id="b_compuw"><video class="clip" id="b_compu" src="media/compu.mp4" muted playsinline data-start="7.88" data-duration="1.49" data-media-start="4.0" data-track-index="1" style="object-position:center 40%"></video></div>
 <div class="br" id="b_codew"><video class="clip" id="b_code" src="media/d02_codigo.mp4" muted playsinline data-start="9.37" data-duration="0.51" data-media-start="10.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_midw"><video class="clip" id="b_mid" src="media/d02_play.mp4" muted playsinline data-start="14.30" data-duration="2.96" data-media-start="1.18" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_failw"><video class="clip" id="b_fail" src="media/d02_intento1.mp4" muted playsinline data-start="17.26" data-duration="1.17" data-media-start="6.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_frusw"><video class="clip" id="b_frus" src="media/reacciones.mp4" muted playsinline data-start="18.43" data-duration="1.14" data-media-start="0.3" data-track-index="1" style="object-position:center 30%"></video></div>
 <div class="br" id="b_m1w"><video class="clip" id="b_m1" src="media/d02_intento1.mp4" muted playsinline data-start="19.57" data-duration="0.32" data-media-start="13.2" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_m2w"><video class="clip" id="b_m2" src="media/d02_prompt.mp4" muted playsinline data-start="19.89" data-duration="0.32" data-media-start="30.0" data-track-index="1" style="object-position:center 85%"></video></div>
 <div class="br" id="b_m3w"><video class="clip" id="b_m3" src="media/d02_studio_codigo.mp4" muted playsinline data-start="20.22" data-duration="0.33" data-media-start="1.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_m4w"><video class="clip" id="b_m4" src="media/compu.mp4" muted playsinline data-start="20.55" data-duration="0.32" data-media-start="6.6" data-track-index="1" style="object-position:center 40%"></video></div>
-<div class="br" id="b_winw"><video class="clip" id="b_win" src="media/d02_play.mp4" muted playsinline data-start="20.87" data-duration="1.12" data-media-start="19.4" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_yayw"><video class="clip" id="b_yay" src="media/reacciones.mp4" muted playsinline data-start="21.99" data-duration="0.95" data-media-start="4.4" data-track-index="1" style="object-position:center 30%"></video></div>
-<div class="br" id="b_walkw"><video class="clip" id="b_walk" src="media/d02_walk.mp4" muted playsinline data-start="22.94" data-duration="1.67" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_islaw"><video class="clip" id="b_isla" src="media/d02_play.mp4" muted playsinline data-start="24.61" data-duration="3.69" data-media-start="1.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_winw"><video class="clip" id="b_win" src="media/d02_play.mp4" muted playsinline data-start="20.87" data-duration="1.00" data-media-start="19.4" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_replayw"><video class="clip" id="b_replay" src="media/replay.mp4" muted playsinline data-start="21.87" data-duration="0.86" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_yayw"><video class="clip" id="b_yay" src="media/reacciones.mp4" muted playsinline data-start="22.73" data-duration="0.80" data-media-start="4.4" data-track-index="1" style="object-position:center 30%"></video></div>
+<div class="br" id="b_actw"><video class="clip" id="b_act" src="media/d02_play.mp4" muted playsinline data-start="23.53" data-duration="4.77" data-media-start="10.0" data-track-index="1" style="object-position:center"></video></div>
       <div class="clip full" id="cal" data-start="5.16" data-duration="1.78" data-track-index="2">
         <div class="head">FECHA LÍMITE</div>
         <div class="sheet"><div class="page" id="pg0"><div class="mon">DICIEMBRE</div><div class="day">12</div></div><div class="page" id="pg1"><div class="mon">DICIEMBRE</div><div class="day">31</div></div><div class="page" id="pg2"><div class="mon">ENERO</div><div class="day">15</div></div><div class="page" id="pg3"><div class="mon">FEBRERO</div><div class="day">1</div></div><div class="page" id="pg4"><div class="mon">FEBRERO</div><div class="day">28</div></div><div class="page" id="pg5"><div class="mon">MARZO</div><div class="day">15</div></div><div class="page" id="pg6"><div class="mon">MARZO</div><div class="day">31</div></div></div>
         <div class="year" id="cyear">2027</div>
       </div>
-      <div class="clip full card" id="outc" data-start="11.17" data-duration="6.09" data-track-index="2">
+      <div class="clip full card" id="outc" data-start="11.17" data-duration="3.13" data-track-index="2">
         <div class="sky"></div>
         <div id="ostage"><svg class="hexes" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="h0" class="tile"><polygon points="635,688 587,737 493,737 445,688 445,732 493,781 587,781 635,732" fill="#9fb4c4" /><polygon points="635,688 587,737 493,737 445,688 493,639 587,639" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="635,688 587,737 493,737 445,688 493,639 587,639" fill="#ff3b3b" opacity="0" /></g><g id="h1" class="tile"><polygon points="482,741 434,790 340,790 292,741 292,785 340,834 434,834 482,785" fill="#9fb4c4" /><polygon points="482,741 434,790 340,790 292,741 340,692 434,692" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="482,741 434,790 340,790 292,741 340,692 434,692" fill="#ff3b3b" opacity="0" /></g><g id="h2" class="tile"><polygon points="788,741 740,790 646,790 598,741 598,785 646,834 740,834 788,785" fill="#1784b8" /><polygon points="788,741 740,790 646,790 598,741 646,692 740,692" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="788,741 740,790 646,790 598,741 646,692 740,692" fill="#ff3b3b" opacity="0" /></g><g id="h3" class="tile"><polygon points="329,794 281,843 187,843 139,794 139,838 187,887 281,887 329,838" fill="#9fb4c4" /><polygon points="329,794 281,843 187,843 139,794 187,745 281,745" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="329,794 281,843 187,843 139,794 187,745 281,745" fill="#ff3b3b" opacity="0" /></g><g id="h4" class="tile"><polygon points="635,794 587,843 493,843 445,794 445,838 493,887 587,887 635,838" fill="#1784b8" /><polygon points="635,794 587,843 493,843 445,794 493,745 587,745" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="635,794 587,843 493,843 445,794 493,745 587,745" fill="#ff3b3b" opacity="0" /></g><g id="h5" class="tile"><polygon points="941,794 893,843 799,843 751,794 751,838 799,887 893,887 941,838" fill="#9fb4c4" /><polygon points="941,794 893,843 799,843 751,794 799,745 893,745" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="941,794 893,843 799,843 751,794 799,745 893,745" fill="#ff3b3b" opacity="0" /></g><g id="h6" class="tile"><polygon points="482,847 434,896 340,896 292,847 292,891 340,940 434,940 482,891" fill="#1784b8" /><polygon points="482,847 434,896 340,896 292,847 340,798 434,798" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="482,847 434,896 340,896 292,847 340,798 434,798" fill="#ff3b3b" opacity="0" /></g><g id="h7" class="tile"><polygon points="788,847 740,896 646,896 598,847 598,891 646,940 740,940 788,891" fill="#9fb4c4" /><polygon points="788,847 740,896 646,896 598,847 646,798 740,798" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="788,847 740,896 646,896 598,847 646,798 740,798" fill="#ff3b3b" opacity="0" /></g><g id="h8" class="tile"><polygon points="329,900 281,949 187,949 139,900 139,944 187,993 281,993 329,944" fill="#1784b8" /><polygon points="329,900 281,949 187,949 139,900 187,851 281,851" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="329,900 281,949 187,949 139,900 187,851 281,851" fill="#ff3b3b" opacity="0" /></g><g id="h9" class="tile"><polygon points="635,900 587,949 493,949 445,900 445,944 493,993 587,993 635,944" fill="#9fb4c4" /><polygon points="635,900 587,949 493,949 445,900 493,851 587,851" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="635,900 587,949 493,949 445,900 493,851 587,851" fill="#ff3b3b" opacity="0" /></g><g id="h10" class="tile"><polygon points="941,900 893,949 799,949 751,900 751,944 799,993 893,993 941,944" fill="#1784b8" /><polygon points="941,900 893,949 799,949 751,900 799,851 893,851" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="941,900 893,949 799,949 751,900 799,851 893,851" fill="#ff3b3b" opacity="0" /></g><g id="h11" class="tile"><polygon points="482,953 434,1002 340,1002 292,953 292,997 340,1046 434,1046 482,997" fill="#9fb4c4" /><polygon points="482,953 434,1002 340,1002 292,953 340,904 434,904" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="482,953 434,1002 340,1002 292,953 340,904 434,904" fill="#ff3b3b" opacity="0" /></g><g id="h12" class="tile"><polygon points="788,953 740,1002 646,1002 598,953 598,997 646,1046 740,1046 788,997" fill="#1784b8" /><polygon points="788,953 740,1002 646,1002 598,953 646,904 740,904" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="788,953 740,1002 646,1002 598,953 646,904 740,904" fill="#ff3b3b" opacity="0" /></g><g id="h13" class="tile"><polygon points="329,1006 281,1055 187,1055 139,1006 139,1050 187,1099 281,1099 329,1050" fill="#9fb4c4" /><polygon points="329,1006 281,1055 187,1055 139,1006 187,957 281,957" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="329,1006 281,1055 187,1055 139,1006 187,957 281,957" fill="#ff3b3b" opacity="0" /></g><g id="h14" class="tile"><polygon points="635,1006 587,1055 493,1055 445,1006 445,1050 493,1099 587,1099 635,1050" fill="#1784b8" /><polygon points="635,1006 587,1055 493,1055 445,1006 493,957 587,957" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="635,1006 587,1055 493,1055 445,1006 493,957 587,957" fill="#ff3b3b" opacity="0" /></g><g id="h15" class="tile"><polygon points="941,1006 893,1055 799,1055 751,1006 751,1050 799,1099 893,1099 941,1050" fill="#9fb4c4" /><polygon points="941,1006 893,1055 799,1055 751,1006 799,957 893,957" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="941,1006 893,1055 799,1055 751,1006 799,957 893,957" fill="#ff3b3b" opacity="0" /></g><g id="h16" class="tile"><polygon points="482,1059 434,1108 340,1108 292,1059 292,1103 340,1152 434,1152 482,1103" fill="#1784b8" /><polygon points="482,1059 434,1108 340,1108 292,1059 340,1010 434,1010" fill="#3fd0ff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="482,1059 434,1108 340,1108 292,1059 340,1010 434,1010" fill="#ff3b3b" opacity="0" /></g><g id="h17" class="tile"><polygon points="788,1059 740,1108 646,1108 598,1059 598,1103 646,1152 740,1152 788,1103" fill="#9fb4c4" /><polygon points="788,1059 740,1108 646,1108 598,1059 646,1010 740,1010" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="788,1059 740,1108 646,1108 598,1059 646,1010 740,1010" fill="#ff3b3b" opacity="0" /></g><g id="h18" class="tile"><polygon points="635,1112 587,1161 493,1161 445,1112 445,1156 493,1205 587,1205 635,1156" fill="#9fb4c4" /><polygon points="635,1112 587,1161 493,1161 445,1112 493,1063 587,1063" fill="#f4fbff" stroke="#ffffff" stroke-width="3" /><polygon class="hot" points="635,1112 587,1161 493,1161 445,1112 493,1063 587,1063" fill="#ff3b3b" opacity="0" /></g></svg><div class="shd" id="os0" style="left:500px;top:674px"></div><div class="p3" id="op0" style="left:507px;top:592px;z-index:687;background:linear-gradient(90deg,#ff4d4d 0%,#ff4d4d 55%,rgba(0,0,0,.28) 100%),#ff4d4d"><i></i></div><div class="burst" id="ob0" style="left:450px;top:548px"></div><div class="shd" id="os1" style="left:194px;top:780px"></div><div class="p3" id="op1" style="left:201px;top:698px;z-index:793;background:linear-gradient(90deg,#ffb020 0%,#ffb020 55%,rgba(0,0,0,.28) 100%),#ffb020"><i></i></div><div class="burst" id="ob1" style="left:144px;top:654px"></div><div class="shd" id="os2" style="left:806px;top:780px"></div><div class="p3" id="op2" style="left:813px;top:698px;z-index:793;background:linear-gradient(90deg,#ffe14d 0%,#ffe14d 55%,rgba(0,0,0,.28) 100%),#ffe14d"><i></i></div><div class="burst" id="ob2" style="left:756px;top:654px"></div><div class="shd" id="os3" style="left:194px;top:992px"></div><div class="p3" id="op3" style="left:201px;top:910px;z-index:1006;background:linear-gradient(90deg,#4dd36b 0%,#4dd36b 55%,rgba(0,0,0,.28) 100%),#4dd36b"><i></i></div><div class="burst" id="ob3" style="left:144px;top:866px"></div><div class="shd" id="os4" style="left:500px;top:886px"></div><div class="p3" id="op4" style="left:507px;top:804px;z-index:900;background:linear-gradient(90deg,#38c6ff 0%,#38c6ff 55%,rgba(0,0,0,.28) 100%),#38c6ff"><i></i></div><div class="burst" id="ob4" style="left:450px;top:760px"></div><div class="shd" id="os5" style="left:806px;top:992px"></div><div class="p3" id="op5" style="left:813px;top:910px;z-index:1006;background:linear-gradient(90deg,#5d7bff 0%,#5d7bff 55%,rgba(0,0,0,.28) 100%),#5d7bff"><i></i></div><div class="burst" id="ob5" style="left:756px;top:866px"></div><div class="shd" id="os6" style="left:347px;top:1045px"></div><div class="p3" id="op6" style="left:354px;top:963px;z-index:1059;background:linear-gradient(90deg,#c45dff 0%,#c45dff 55%,rgba(0,0,0,.28) 100%),#c45dff"><i></i></div><div class="burst" id="ob6" style="left:297px;top:919px"></div><div class="shd" id="os7" style="left:653px;top:1045px"></div><div class="p3" id="op7" style="left:660px;top:963px;z-index:1059;background:linear-gradient(90deg,#ff6fc8 0%,#ff6fc8 55%,rgba(0,0,0,.28) 100%),#ff6fc8"><i></i></div><div class="burst" id="ob7" style="left:603px;top:919px"></div><div id="crown" style="left:485px;top:700px"></div></div>
         <div class="logo" id="ologo">OUT!</div>
@@ -125,8 +139,11 @@
         </div>
         <div id="vs">VS</div>
       </div>
-<div class="clip top" id="t_money" data-start="0.00" data-duration="5.16" data-track-index="8"><div class="lab" id="tm_lab">INVERTÍ</div><div class="big green"><span id="tm_20">$20</span><span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">20</b></span></div></div>
-<div class="clip top" id="t_last" data-start="13.83" data-duration="3.43" data-track-index="9"><div class="big">EL ÚLTIMO<br />SOBREVIVE</div></div>
+      <div class="clip full" id="replaybg" data-start="21.87" data-duration="0.86" data-track-index="11"></div>
+      <div class="clip full" id="replayc" data-start="21.87" data-duration="0.86" data-track-index="3"><div class="rlab"><i></i>REPETICIÓN</div></div>
+      <div class="clip" id="badge" data-start="7.88" data-duration="3.29" data-track-index="10">DÍA 01 · <span>$0</span> / $1.000</div>
+<div class="clip top" id="t_money" data-start="0.00" data-duration="5.16" data-track-index="8"><div class="big green"><span id="tm_20">$20</span><span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">1.000</b></span></div></div>
+<div class="clip top" id="t_last" data-start="14.30" data-duration="2.96" data-track-index="9"><div class="big">EL ÚLTIMO<br />SOBREVIVE</div></div>
 <div class="clip top" id="t_fail" data-start="17.46" data-duration="4.11" data-track-index="8"><div class="big red" id="tf_no">NO FUNCIONA</div><div class="big" id="tf_i1">INTENTO <span class="hash">#1</span></div><div class="big" id="tf_i2">INTENTO <span class="hash">#2</span></div><div class="big" id="tf_i3">INTENTO <span class="hash">#3</span></div><div class="big" id="tf_i4">INTENTO <span class="hash">#4</span></div><div class="big" id="tf_i5">INTENTO <span class="hash">#5</span></div></div>
 <div class="clip top" id="t_ok" data-start="21.57" data-duration="3.00" data-track-index="9"><div class="big green">¡FUNCIONA!</div></div>
 <div class="clip top" id="t_pow" data-start="24.51" data-duration="3.79" data-track-index="8"><div class="big">¿QUÉ PODER<br />AGREGAMOS?</div></div>
@@ -177,20 +194,18 @@
       // top texts pop in and out
       document.querySelectorAll(".top").forEach((el) => {
         const a = +el.dataset.start, d = +el.dataset.duration;
-        tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
+        if (a === 0) tl.set(el, { opacity: 1 }, 0);  // the mission is on screen from frame 0
+        else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
-      // INVERTÍ $20 → $20 → $1.000 on "mil"
-      tl.set("#tm_arrow, #tm_k", { opacity: 0, display: "none" }, 0);
-      tl.fromTo("#t_money .big", { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.37);
-      tl.to("#tm_lab", { opacity: 0, duration: 0.15 }, 3.48 - 0.15);
-      tl.set("#tm_arrow, #tm_k", { display: "inline-block" }, 3.48 - 0.01);
-      tl.to("#tm_arrow, #tm_k", { opacity: 1, duration: 0.15 }, 3.48);
-      tl.to("#t_money", { y: -40, duration: 0.2, ease: "power2.out" }, 3.48);
-      const cnt = { v: 20 };
-      tl.to(cnt, { v: 1000, duration: 0.9, ease: "power2.out", onUpdate: () => {
-        const n = Math.round(cnt.v); document.getElementById("tm_num").textContent = n >= 1000 ? "1.000" : String(n); } }, 3.48);
-      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.48 + 0.9);
+      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"
+      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.37);
+      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.48);
+      // series counter, small, while nothing else is on top
+      tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, 7.88);
+      tl.to("#badge", { opacity: 0, duration: 0.15 }, 11.17 - 0.15);
+      // the push that works: slow close replay
+      tl.fromTo("#b_replayw video", { scale: 1.0 }, { scale: 1.15, duration: 0.86, ease: "none" }, 21.87);
       // calendar flips to the deadline, lands on "31"
       const CA = 5.16, CN = document.querySelectorAll("#cal .page").length;
       tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);
@@ -204,7 +219,7 @@
       // OUT! card: tiles land, logo slams on "videojuego", players pushed off, the last one is crowned
       const OA = 11.17;
       tl.from("#outc .sky", { opacity: 0, duration: 0.15 }, OA);
-      tl.fromTo("#ostage", { scale: 1 }, { scale: 1.1, duration: 6.09, ease: "none" }, OA);
+      tl.fromTo("#ostage", { scale: 1 }, { scale: 1.1, duration: 3.13, ease: "none" }, OA);
       tl.from("#h9", { y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }, OA + 0.020);
       tl.from("#h4", { y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }, OA + 0.040);
       tl.from("#h14", { y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }, OA + 0.060);
@@ -225,72 +240,72 @@
       tl.from("#h15", { y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }, OA + 0.360);
       tl.from("#h0", { y: -520, opacity: 0, duration: 0.32, ease: "back.out(1.4)" }, OA + 0.380);
       tl.from("#outc .p3, #outc .shd", { y: -420, opacity: 0, duration: 0.28, ease: "back.out(1.6)", stagger: 0.03 }, OA + 0.3);
-      tl.fromTo("#ob1", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 13.88);
-      tl.to("#op1", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 13.88);
-      tl.to("#op1", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.93);
-      tl.to("#op1", { y: -230, duration: 0.2, ease: "power2.out" }, 13.93);
-      tl.to("#op1", { y: 900, duration: 0.45, ease: "power2.in" }, 14.13);
-      tl.to("#os1", { opacity: 0, duration: 0.1 }, 13.93);
-      tl.to("#h3 .hot", { opacity: 0.85, duration: 0.06 }, 13.92);
-      tl.to("#h3", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 14.04);
-      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 13.88);
-      tl.fromTo("#ob6", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 14.24);
-      tl.to("#op6", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 14.24);
-      tl.to("#op6", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 14.29);
-      tl.to("#op6", { y: -230, duration: 0.2, ease: "power2.out" }, 14.29);
-      tl.to("#op6", { y: 900, duration: 0.45, ease: "power2.in" }, 14.49);
-      tl.to("#os6", { opacity: 0, duration: 0.1 }, 14.29);
-      tl.to("#h16 .hot", { opacity: 0.85, duration: 0.06 }, 14.28);
-      tl.to("#h16", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 14.40);
-      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 14.24);
-      tl.fromTo("#ob3", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 14.60);
-      tl.to("#op3", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 14.60);
-      tl.to("#op3", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 14.65);
-      tl.to("#op3", { y: -230, duration: 0.2, ease: "power2.out" }, 14.65);
-      tl.to("#op3", { y: 900, duration: 0.45, ease: "power2.in" }, 14.85);
-      tl.to("#os3", { opacity: 0, duration: 0.1 }, 14.65);
-      tl.to("#h13 .hot", { opacity: 0.85, duration: 0.06 }, 14.64);
-      tl.to("#h13", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 14.76);
-      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 14.60);
-      tl.fromTo("#ob0", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 14.96);
-      tl.to("#op0", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 14.96);
-      tl.to("#op0", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 15.01);
-      tl.to("#op0", { y: -230, duration: 0.2, ease: "power2.out" }, 15.01);
-      tl.to("#op0", { y: 900, duration: 0.45, ease: "power2.in" }, 15.21);
-      tl.to("#os0", { opacity: 0, duration: 0.1 }, 15.01);
-      tl.to("#h0 .hot", { opacity: 0.85, duration: 0.06 }, 15.00);
-      tl.to("#h0", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 15.12);
-      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 14.96);
-      tl.fromTo("#ob5", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 15.32);
-      tl.to("#op5", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 15.32);
-      tl.to("#op5", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 15.37);
-      tl.to("#op5", { y: -230, duration: 0.2, ease: "power2.out" }, 15.37);
-      tl.to("#op5", { y: 900, duration: 0.45, ease: "power2.in" }, 15.57);
-      tl.to("#os5", { opacity: 0, duration: 0.1 }, 15.37);
-      tl.to("#h15 .hot", { opacity: 0.85, duration: 0.06 }, 15.36);
-      tl.to("#h15", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 15.48);
-      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 15.32);
-      tl.fromTo("#ob2", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 15.68);
-      tl.to("#op2", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 15.68);
-      tl.to("#op2", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 15.73);
-      tl.to("#op2", { y: -230, duration: 0.2, ease: "power2.out" }, 15.73);
-      tl.to("#op2", { y: 900, duration: 0.45, ease: "power2.in" }, 15.93);
-      tl.to("#os2", { opacity: 0, duration: 0.1 }, 15.73);
-      tl.to("#h5 .hot", { opacity: 0.85, duration: 0.06 }, 15.72);
-      tl.to("#h5", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 15.84);
-      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 15.68);
-      tl.fromTo("#ob7", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 16.04);
-      tl.to("#op7", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 16.04);
-      tl.to("#op7", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 16.09);
-      tl.to("#op7", { y: -230, duration: 0.2, ease: "power2.out" }, 16.09);
-      tl.to("#op7", { y: 900, duration: 0.45, ease: "power2.in" }, 16.29);
-      tl.to("#os7", { opacity: 0, duration: 0.1 }, 16.09);
-      tl.to("#h17 .hot", { opacity: 0.85, duration: 0.06 }, 16.08);
-      tl.to("#h17", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 16.20);
-      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 16.04);
-      tl.to("#h9 .hot", { fill: "#ffd23f", opacity: 0.9, duration: 0.15 }, 16.72);
-      tl.fromTo("#op4", { scale: 1 }, { scale: 1.45, duration: 0.35, ease: "back.out(3)", immediateRender: false }, 16.72);
-      tl.fromTo("#crown", { opacity: 0, y: -260 }, { opacity: 1, y: -40, duration: 0.4, ease: "bounce.out", immediateRender: false }, 17.02);
+      tl.fromTo("#ob1", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 12.63);
+      tl.to("#op1", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 12.63);
+      tl.to("#op1", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 12.68);
+      tl.to("#op1", { y: -230, duration: 0.2, ease: "power2.out" }, 12.68);
+      tl.to("#op1", { y: 900, duration: 0.45, ease: "power2.in" }, 12.88);
+      tl.to("#os1", { opacity: 0, duration: 0.1 }, 12.68);
+      tl.to("#h3 .hot", { opacity: 0.85, duration: 0.06 }, 12.67);
+      tl.to("#h3", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 12.79);
+      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 12.63);
+      tl.fromTo("#ob6", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 12.81);
+      tl.to("#op6", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 12.81);
+      tl.to("#op6", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 12.86);
+      tl.to("#op6", { y: -230, duration: 0.2, ease: "power2.out" }, 12.86);
+      tl.to("#op6", { y: 900, duration: 0.45, ease: "power2.in" }, 13.06);
+      tl.to("#os6", { opacity: 0, duration: 0.1 }, 12.86);
+      tl.to("#h16 .hot", { opacity: 0.85, duration: 0.06 }, 12.85);
+      tl.to("#h16", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 12.97);
+      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 12.81);
+      tl.fromTo("#ob3", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 12.99);
+      tl.to("#op3", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 12.99);
+      tl.to("#op3", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.04);
+      tl.to("#op3", { y: -230, duration: 0.2, ease: "power2.out" }, 13.04);
+      tl.to("#op3", { y: 900, duration: 0.45, ease: "power2.in" }, 13.24);
+      tl.to("#os3", { opacity: 0, duration: 0.1 }, 13.04);
+      tl.to("#h13 .hot", { opacity: 0.85, duration: 0.06 }, 13.03);
+      tl.to("#h13", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.15);
+      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 12.99);
+      tl.fromTo("#ob0", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 13.17);
+      tl.to("#op0", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 13.17);
+      tl.to("#op0", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.22);
+      tl.to("#op0", { y: -230, duration: 0.2, ease: "power2.out" }, 13.22);
+      tl.to("#op0", { y: 900, duration: 0.45, ease: "power2.in" }, 13.42);
+      tl.to("#os0", { opacity: 0, duration: 0.1 }, 13.22);
+      tl.to("#h0 .hot", { opacity: 0.85, duration: 0.06 }, 13.21);
+      tl.to("#h0", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.33);
+      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 13.17);
+      tl.fromTo("#ob5", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 13.35);
+      tl.to("#op5", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 13.35);
+      tl.to("#op5", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.40);
+      tl.to("#op5", { y: -230, duration: 0.2, ease: "power2.out" }, 13.40);
+      tl.to("#op5", { y: 900, duration: 0.45, ease: "power2.in" }, 13.60);
+      tl.to("#os5", { opacity: 0, duration: 0.1 }, 13.40);
+      tl.to("#h15 .hot", { opacity: 0.85, duration: 0.06 }, 13.39);
+      tl.to("#h15", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.51);
+      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 13.35);
+      tl.fromTo("#ob2", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 13.53);
+      tl.to("#op2", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 13.53);
+      tl.to("#op2", { x: 820, rotation: 600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.58);
+      tl.to("#op2", { y: -230, duration: 0.2, ease: "power2.out" }, 13.58);
+      tl.to("#op2", { y: 900, duration: 0.45, ease: "power2.in" }, 13.78);
+      tl.to("#os2", { opacity: 0, duration: 0.1 }, 13.58);
+      tl.to("#h5 .hot", { opacity: 0.85, duration: 0.06 }, 13.57);
+      tl.to("#h5", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.69);
+      tl.fromTo("#ostage", { x: -18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 13.53);
+      tl.fromTo("#ob7", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 13.71);
+      tl.to("#op7", { scaleX: 1.25, scaleY: 0.7, duration: 0.05 }, 13.71);
+      tl.to("#op7", { x: -820, rotation: -600, scale: 0.55, duration: 0.6, ease: "power1.out" }, 13.76);
+      tl.to("#op7", { y: -230, duration: 0.2, ease: "power2.out" }, 13.76);
+      tl.to("#op7", { y: 900, duration: 0.45, ease: "power2.in" }, 13.96);
+      tl.to("#os7", { opacity: 0, duration: 0.1 }, 13.76);
+      tl.to("#h17 .hot", { opacity: 0.85, duration: 0.06 }, 13.75);
+      tl.to("#h17", { y: 620, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.87);
+      tl.fromTo("#ostage", { x: 18 }, { x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, 13.71);
+      tl.to("#h9 .hot", { fill: "#ffd23f", opacity: 0.9, duration: 0.15 }, 13.79);
+      tl.fromTo("#op4", { scale: 1 }, { scale: 1.45, duration: 0.35, ease: "back.out(3)", immediateRender: false }, 13.79);
+      tl.fromTo("#crown", { opacity: 0, y: -260 }, { opacity: 1, y: -40, duration: 0.4, ease: "bounce.out", immediateRender: false }, 14.09);
       tl.fromTo("#ologo", { scale: 3.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.in" }, 12.38 - 0.2);
       tl.fromTo("#outc", { y: 22 }, { y: 0, duration: 0.25, ease: "elastic.out(1, 0.3)", immediateRender: false }, 12.38);
       tl.to("#ologo", { opacity: 0, scale: 0.7, duration: 0.15 }, 13.88 - 0.2);

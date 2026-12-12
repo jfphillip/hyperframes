@@ -31,11 +31,14 @@ def W(i):
 PUM_HOOK = 0.37  # dummy launched in media/hook_pum.mp4 (d02_play 11.08 s slowed 1.6x from 10.85 s)
 PUM_WIN = W(64)  # "¡Por fin!": the push that works (d02_play 20.10 s)
 CAL = (W(15) - 0.03, W(21) - 0.03)  # "Tengo hasta el 31 de marzo": calendar card
-OUTC = (W(31) - 0.05, W(51) - 0.05)  # "Mi idea es crear un videojuego … hasta que solo quede uno"
+OUTC = (W(31) - 0.05, 14.3)  # "Mi idea es crear un videojuego…": OUT! card, 3 s
+MID = (OUTC[1], W(51) - 0.05)  # "…empujar a tus amigos de una isla hasta que solo quede uno": real game, push on "uno"
 POW = (W(78) - 0.08, VOICE)  # "¿Qué debería poder agregar primero?": two powers
 WIN_A = PUM_WIN - 0.7  # attempt 5: the push charges for 0.7 s, PUM on "¡Por fin!"
 MONT = [W(60) - 0.05 + k * (WIN_A - W(60) + 0.05) / 4 for k in range(4)]  # "Después de varios intentos…": attempts 1-4
-YAY = PUM_WIN + 0.42
+REPLAY = (PUM_WIN + 0.3, PUM_WIN + 0.3 + 0.86)  # slow close replay of the push (raw Studio recording, another framing)
+YAY = REPLAY[1]
+ACT = YAY + 0.8  # "ahora necesito…": the other strong push lands on "divertido"
 
 # B-roll over the take: (id, src, start, end, media_start, object-position)
 BROLL = [
@@ -44,25 +47,28 @@ BROLL = [
     ("b_ia", "pantalla_celular.mp4", W(6) + 0.5, W(8) - 0.05, 14.0, "center 10%"),  # "inteligencia artificial"
     ("b_compu", "compu.mp4", W(23) - 0.03, W(28) - 0.55, 4.0, "center 40%"),  # "y hay un pequeño problema"
     ("b_code", "d02_codigo.mp4", W(28) - 0.55, W(28) - 0.04, 10.0, "center"),  # half a second of code
-    ("b_fail", "d02_intento1.mp4", OUTC[1], W(56) - 0.05, 6.0, "center"),  # "ni siquiera podía": falls, no island
+    ("b_mid", "d02_play.mp4", MID[0], MID[1], round(3.9 - (W(50) - MID[0]), 2), "center"),  # Codex drops in, pushed on "uno"
+    ("b_fail", "d02_intento1.mp4", MID[1], W(56) - 0.05, 6.0, "center"),  # "ni siquiera podía": falls, no island
     ("b_frus", "reacciones.mp4", W(56) - 0.05, MONT[0], 0.3, "center 30%"),  # hands on his head
     ("b_m1", "d02_intento1.mp4", MONT[0], MONT[1], 13.2, "center"),
     ("b_m2", "d02_prompt.mp4", MONT[1], MONT[2], 30.0, "center 85%"),
     ("b_m3", "d02_studio_codigo.mp4", MONT[2], MONT[3], 1.0, "center"),
     ("b_m4", "compu.mp4", MONT[3], WIN_A, 6.6, "center 40%"),
-    ("b_win", "d02_play.mp4", WIN_A, YAY, round(20.10 - (PUM_WIN - WIN_A), 2), "center"),  # charges in silence, PUM on "¡Por fin!"
-    ("b_yay", "reacciones.mp4", YAY, YAY + 0.95, 4.4, "center 30%"),  # celebrates
-    ("b_walk", "d02_walk.mp4", YAY + 0.95, W(74), 0.0, "center"),  # "ahora necesito…": the game, moving
-    ("b_isla", "d02_play.mp4", W(74), VOICE, 1.0, "center"),
+    ("b_win", "d02_play.mp4", WIN_A, REPLAY[0], round(20.10 - (PUM_WIN - WIN_A), 2), "center"),  # charges, PUM on "¡Por fin!"
+    ("b_replay", "replay.mp4", REPLAY[0], REPLAY[1], 0.0, "center"),
+    ("b_yay", "reacciones.mp4", YAY, ACT, 4.4, "center 30%"),  # celebrates
+    ("b_act", "d02_play.mp4", ACT, VOICE, round(11.08 - (W(74) - ACT), 2), "center"),  # charge, PUM on "divertido", then the powers
 ]
+BADGE = (W(23) - 0.03, W(31) - 0.05)  # "y hay un pequeño problema: ¡no sé programar!": nothing else on top
+GAME = ["b_hook", "b_mid", "b_fail", "b_m1", "b_win", "b_act"]  # Day 2 game clips: zoomed past their blurred bands
 # the face is the aroll itself between the inserts; quick punch on "no sé programar"
 NOSE = W(28) - 0.04
 ZOOM = [(0.0, 1.0), (W(8) - 0.05, 1.0), (CAL[1], 1.08), (NOSE, 1.0)]
 
 # on-screen text on top: one element at a time
 TOP = [
-    ("t_money", 0.0, CAL[0]),  # INVERTÍ $20 → $20 → $1.000
-    ("t_last", W(39) - 0.05, OUTC[1]),  # EL ÚLTIMO SOBREVIVE (replaces the OUT! logo)
+    ("t_money", 0.0, CAL[0]),  # $20 → $1.000 from frame 0
+    ("t_last", MID[0], MID[1]),  # EL ÚLTIMO SOBREVIVE, over the real game
     ("t_fail", W(51) + 0.15, PUM_WIN),  # NO FUNCIONA → INTENTO #1 … #5
     ("t_ok", PUM_WIN, PUM_WIN + 3.0),  # ¡FUNCIONA!
     ("t_pow", W(74) - 0.1, VOICE),  # ¿QUÉ PODER AGREGAMOS?
@@ -81,8 +87,8 @@ def groups(words, max_words=4, gap=0.3):
     return out
 
 
-OUT_T0 = W(39)  # first player pushed on "empujar"
-OUT_STEP = 0.36
+OUT_T0 = W(36) + 0.25  # first player pushed right after the logo
+OUT_STEP = 0.18
 OUT_ORDER = [(1, -1), (6, 1), (3, -1), (0, 1), (5, -1), (2, 1), (7, -1)]  # (player, direction it flies)
 
 
@@ -149,7 +155,7 @@ def out_card():
             f'tl.fromTo("#ostage", {{ x: {dx * -18} }}, {{ x: 0, duration: 0.16, ease: "power2.out", immediateRender: false }}, {t:.2f});',
         ]
     cn = tile_of[4]
-    win = W(50)  # crown on "uno"
+    win = OUT_T0 + len(OUT_ORDER) * OUT_STEP + 0.2  # crown before the cut to the game
     js.append(f'tl.to("#h{cn} .hot", {{ fill: "#ffd23f", opacity: 0.9, duration: 0.15 }}, {win - 0.3:.2f});')
     js.append(f'tl.fromTo("#op4", {{ scale: 1 }}, {{ scale: 1.45, duration: 0.35, ease: "back.out(3)", immediateRender: false }}, {win - 0.3:.2f});')
     js.append(f'tl.fromTo("#crown", {{ opacity: 0, y: -260 }}, {{ opacity: 1, y: -40, duration: 0.4, ease: "bounce.out", immediateRender: false }}, {win:.2f});')
@@ -181,8 +187,8 @@ def main():
     )
     zoom_js = "".join(f'tl.set("#carw",{{scale:{s}}},{t:.2f});' for t, s in ZOOM)
     top_html = {
-        "t_money": '<div class="lab" id="tm_lab">INVERTÍ</div><div class="big green"><span id="tm_20">$20</span>'
-        '<span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">20</b></span></div>',
+        "t_money": '<div class="big green"><span id="tm_20">$20</span>'
+        '<span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">1.000</b></span></div>',
         "t_last": '<div class="big">EL ÚLTIMO<br />SOBREVIVE</div>',
         "t_fail": '<div class="big red" id="tf_no">NO FUNCIONA</div>'
         + "".join(f'<div class="big" id="tf_i{n}">INTENTO <span class="hash">#{n}</span></div>' for n in range(1, 6)),
@@ -219,6 +225,12 @@ def main():
         "{{NOSE}}": f"{NOSE:.2f}",
         "{{PUM_HOOK}}": f"{PUM_HOOK:.2f}",
         "{{PUM_WIN}}": f"{PUM_WIN:.2f}",
+        "{{BADGE_A}}": f"{BADGE[0]:.2f}",
+        "{{BADGE_B}}": f"{BADGE[1]:.2f}",
+        "{{BADGE_D}}": f"{BADGE[1] - BADGE[0]:.2f}",
+        "{{REPLAY_A}}": f"{REPLAY[0]:.2f}",
+        "{{REPLAY_D}}": f"{REPLAY[1] - REPLAY[0]:.2f}",
+        "{{GAMECSS}}": ", ".join(f"#{g}" for g in GAME),
         "{{MONT}}": json.dumps([round(t, 2) for t in MONT + [WIN_A]]),
     }.items():
         page = page.replace(key, val)
@@ -243,6 +255,19 @@ TEMPLATE = """<!doctype html>
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
+      /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
+      {{GAMECSS}} { transform: scale(1.2); transform-origin: 700px 760px; }
+      /* replay: the close shot in its own frame, not stretched */
+      #replayc .rlab { position: absolute; left: 60px; top: 1480px; z-index: 5; font-size: 50px; color: #fff; padding: 10px 24px; border-radius: 16px; background: rgba(0,0,0,.7); }
+      #replayc { z-index: 5; background: transparent; }
+      #replaybg { z-index: 3; background: #0d1b2a; }
+      #replayc .rlab i { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: #ff3b3b; margin-right: 16px; }
+      #b_replayw { z-index: 4; }
+      #b_replayw video { object-fit: contain; }
+      /* series counter */
+      #badge { position: absolute; left: 60px; top: 130px; z-index: 22; padding: 14px 28px; border-radius: 20px;
+        background: rgba(0,0,0,.72); color: #fff; font-size: 46px; opacity: 0; }
+      #badge span { color: #3dff6e; }
       /* top text: white, green for money and wins, red for problems; black outline so it reads on anything */
       .top { position: absolute; left: 0; right: 0; top: 150px; z-index: 21; text-align: center; opacity: 0; }
       .top .big { font-size: 104px; line-height: 1.02; color: #fff; letter-spacing: -1px;
@@ -340,6 +365,9 @@ TEMPLATE = """<!doctype html>
         </div>
         <div id="vs">VS</div>
       </div>
+      <div class="clip full" id="replaybg" data-start="{{REPLAY_A}}" data-duration="{{REPLAY_D}}" data-track-index="11"></div>
+      <div class="clip full" id="replayc" data-start="{{REPLAY_A}}" data-duration="{{REPLAY_D}}" data-track-index="3"><div class="rlab"><i></i>REPETICIÓN</div></div>
+      <div class="clip" id="badge" data-start="{{BADGE_A}}" data-duration="{{BADGE_D}}" data-track-index="10">DÍA 01 · <span>$0</span> / $1.000</div>
 {{TOPS}}
       <div id="caps" class="clip" data-start="0" data-duration="{{VOICE}}" data-track-index="5" data-track-kind="captions">
 {{CAPS}}
@@ -364,20 +392,18 @@ TEMPLATE = """<!doctype html>
       // top texts pop in and out
       document.querySelectorAll(".top").forEach((el) => {
         const a = +el.dataset.start, d = +el.dataset.duration;
-        tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
+        if (a === 0) tl.set(el, { opacity: 1 }, 0);  // the mission is on screen from frame 0
+        else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
-      // INVERTÍ $20 → $20 → $1.000 on "mil"
-      tl.set("#tm_arrow, #tm_k", { opacity: 0, display: "none" }, 0);
-      tl.fromTo("#t_money .big", { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @2);
-      tl.to("#tm_lab", { opacity: 0, duration: 0.15 }, @11 - 0.15);
-      tl.set("#tm_arrow, #tm_k", { display: "inline-block" }, @11 - 0.01);
-      tl.to("#tm_arrow, #tm_k", { opacity: 1, duration: 0.15 }, @11);
-      tl.to("#t_money", { y: -40, duration: 0.2, ease: "power2.out" }, @11);
-      const cnt = { v: 20 };
-      tl.to(cnt, { v: 1000, duration: 0.9, ease: "power2.out", onUpdate: () => {
-        const n = Math.round(cnt.v); document.getElementById("tm_num").textContent = n >= 1000 ? "1.000" : String(n); } }, @11);
-      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @11 + 0.9);
+      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"
+      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @2);
+      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @11);
+      // series counter, small, while nothing else is on top
+      tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, {{BADGE_A}});
+      tl.to("#badge", { opacity: 0, duration: 0.15 }, {{BADGE_B}} - 0.15);
+      // the push that works: slow close replay
+      tl.fromTo("#b_replayw video", { scale: 1.0 }, { scale: 1.15, duration: {{REPLAY_D}}, ease: "none" }, {{REPLAY_A}});
       // calendar flips to the deadline, lands on "31"
       const CA = {{CAL_A}}, CN = document.querySelectorAll("#cal .page").length;
       tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);

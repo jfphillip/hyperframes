@@ -46,3 +46,21 @@ summary: "Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $
 - "Los cortes tienen pausas muy largas, hazme que siempre esté hablando": umbral -48 dB, hueco mínimo 0,08 s, 0,03 s antes y 0,07 s después; fuera la pausa de 1,4 s antes de "¡Por fin!". La voz pasó de 31,4 a 28,3 s y `silencedetect` (-40 dB, 0,12 s) no encuentra silencios. La retranscripción tiene las 86 palabras.
 - Montaje de intentos: 4 clips de 0,32 s y el empujón cargando 0,7 s antes de "¡Por fin!". La música se calla durante esa carga y vuelve con el ¡PUM!.
 - Render: 28,4 s, -12,0 LUFS, pico -2,5 dBTP (limitador a 0,68: con 0,75 el pico llegó a -0,2 dBTP porque sin la pausa la música suena más tiempo). `review.py` falla solo por LUFS (excepción de Pipe); aviso de plano largo por la tarjeta OUT! animada. 18 planos, media 1,58 s. Sin congelados, negro ni silencios.
+
+## v3 (crítica de un revisor que reenvió Pipe, 8,3/10)
+
+Cambios aplicados:
+
+- "$20 → $1.000" visible desde el fotograma 0 (antes contaba hacia arriba en "mil"). Sin la etiqueta INVERTÍ.
+- La tarjeta OUT! dura unos 3 s (W(31) a 14,3 s, hexágonos cada 0,18 s) y sigue con un empujón real del juego en "uno" (d02_play 3,9 s).
+- "¡Por fin!": empujón → repetición de cerca a 2,2x de lentitud (grabación cruda de Studio 24,92 s, recorte 600x798, 0,86 s, etiqueta REPETICIÓN) → reacción de Pipe. En total unos 2 s.
+- En "divertido" ahora hay un empujón (d02_play 11,08) en vez de gameplay tranquilo.
+- Contador discreto "DÍA 01 · $0 / $1.000" arriba a la izquierda solo durante "y hay un pequeño problema: ¡no sé programar!". Pipe lo había quitado el 9-12 ("nadie lo lee"); vuelve pequeño y en un solo momento porque lo pidió el revisor. Es un cambio que Pipe debe confirmar.
+- Clips de juego del día 2 con zoom 1,2 (origen 700 px, 760 px): ya no se ven las bandas borrosas de arriba y abajo.
+- SFX: tarjeta OUT! con los tiempos nuevos, boom en los dos empujones nuevos, rebobinado y whoosh en la repetición; sin los plucks del conteo.
+
+Lo que no se pudo hacer con el material actual:
+
+- La frase corta del gancho ("Voy a convertir 20 dólares en mil creando un juego de Roblox con inteligencia artificial") necesita una toma nueva.
+- No hay grabaciones de caídas al vacío, varios jugadores u otros ángulos: solo dos empujones fuertes y uno débil. La v3 reutiliza el empujón del gancho al final.
+- La resolución de 512x910 que vio el revisor era la compresión del chat: el archivo es 1080x1920.

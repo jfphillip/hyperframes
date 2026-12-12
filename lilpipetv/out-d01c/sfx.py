@@ -32,11 +32,8 @@ S.thwip(0.38)
 S.pluck(W(2), 1568)
 S.pluck(W(2) + 0.07, 2093)
 S.ding(W(2) + 0.14)
-# "mil": $20 counts up to $1.000, hit at the end
-for k in range(7):
-    S.pluck(W(11) + k * 0.12, 1200 + k * 120, 0.22)
-S.boom(W(11) + 0.9, 0.45)
-S.ding(W(11) + 0.92)
+# "mil": the $1.000 already on screen pulses
+S.ding(W(11))
 # calendar: whoosh, clock ticks while the pages flip, thunk on "31"
 CA = W(15) - 0.03
 S.whoosh(CA, 0.3)
@@ -50,12 +47,15 @@ S.scratchrec(W(28) - 0.08)
 OA = W(31) - 0.05
 S.whoosh(OA, 0.35)
 S.boom(W(36), 0.55)
+OUT_T0, OUT_STEP = W(36) + 0.25, 0.18  # same as build.py: the card is about 3 s now
 for i in range(7):
-    t = W(39) + i * 0.36
+    t = OUT_T0 + i * OUT_STEP
     S.pop(t, 480 + i * 85)
-    S.thwip(t + 0.03)
-S.sparkle(W(50) - 0.3)
-S.chime(W(50), 1046)
+S.sparkle(OUT_T0 + 7 * OUT_STEP + 0.1)
+S.chime(OUT_T0 + 7 * OUT_STEP + 0.2, 1046)
+# "...gana el último que quede en pie. Uno": a real push in the game
+S.boom(W(50), 0.6)
+S.thwip(W(50) + 0.02)
 # "no funciona": error
 S.womp(W(51) + 0.15)
 S.glitch(W(51) + 0.15, 0.2)
@@ -73,6 +73,13 @@ S.thwip(W(64) + 0.02)
 S.sparkle(W(64) + 0.15)
 S.chime(W(64) + 0.35, 1046)
 S.chime(W(64) + 0.5, 1318)
+# replay of the push: rewind, then the slow flight
+S.rewind(W(64) + 0.3, 0.12)
+S.whoosh(W(64) + 0.42, 0.6)
+S.thwip(W(64) + 0.75)
+# "divertido": another push, action instead of calm gameplay
+S.boom(W(74), 0.6)
+S.thwip(W(74) + 0.02)
 # the two powers
 S.whoosh(W(78) - 0.08, 0.3)
 S.pop(W(78) - 0.05, 700)
