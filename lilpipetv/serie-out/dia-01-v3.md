@@ -14,7 +14,7 @@
 
 En la toma (IMG_7769) dijo "Mi idea es crear un videojuego donde puedes…" y "¿Qué debería poder agregar primero?". Los subtítulos ponen lo que dijo. De "Ahora necesito…" se usó la segunda toma, la completa.
 
-## Cómo quedó la edición (tiempos del video)
+## Cómo quedó la edición (tiempos de la v1; en la v2 todo se adelanta: sin pausas dura 28,3 s)
 
 | Tiempo    | Voz                                    | Imagen                                                            | Texto arriba                   |
 | --------- | -------------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
@@ -28,13 +28,13 @@ En la toma (IMG_7769) dijo "Mi idea es crear un videojuego donde puedes…" y "�
 | 11,7-18,1 | "Mi idea es crear un videojuego…"      | Tarjeta OUT!: isla, logo, 7 empujados, corona en "uno"            | EL ÚLTIMO SOBREVIVE            |
 | 18,1-20,5 | "Pero al principio…"                   | Intento 1 real (cae al vacío) y Pipe agarrándose la cabeza        | NO FUNCIONA                    |
 | 20,5-22,4 | "Después de varios intentos…"          | Montaje de 0,5 s: intento, prompt, código, Pipe en la compu       | INTENTO #1 … #4                |
-| 22,4-24,0 | (silencio)                             | El empujón cargando                                               | INTENTO #5                     |
+| 22,4-24,0 | (silencio; en la v2 no hay)            | El empujón cargando                                               | INTENTO #5                     |
 | 24,0-25,4 | "¡Por fin!"                            | ¡PUM!, Codex sale volando; Pipe celebra                           | ¡FUNCIONA!                     |
 | 25,4-28,7 | "Ahora necesito…"                      | El personaje caminando y en la isla                               | ¿QUÉ PODER AGREGAMOS?          |
 | 28,7-31,4 | "…¿qué debería poder agregar primero?" | MEGA EMPUJÓN vs CONGELAR sobre el juego                           | ¿QUÉ PODER AGREGAMOS?          |
 
 - 5 intentos es el dato que dio Pipe en el Día 2; solo hay video de los intentos 1 y 5, los otros van sobre el prompt, el código y Pipe en la compu.
-- La voz va a 1,1x (31,4 s; a velocidad normal eran 34,5 s). Termina con su voz.
+- La voz va a 1,1x. v1: 31,4 s con una pausa de 1,4 s antes de "¡Por fin!". v2 (pedido de Pipe, "que siempre esté hablando"): sin esa pausa y con menos de 0,1 s entre frases, 28,3 s. Termina con su voz.
 - Música: pista de la biblioteca de HeyGen ("upbeat funny comedy track"), a 0,15 debajo de la voz; se corta en "no sé programar" y se calla antes de "¡Por fin!".
 - Letra Montserrat 900 (la que trae HyperFrames; Anton no está incluida). Blanco, verde para dinero y logros, rojo para errores.
 

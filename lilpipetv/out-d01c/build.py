@@ -33,8 +33,8 @@ PUM_WIN = W(64)  # "¡Por fin!": the push that works (d02_play 20.10 s)
 CAL = (W(15) - 0.03, W(21) - 0.03)  # "Tengo hasta el 31 de marzo": calendar card
 OUTC = (W(31) - 0.05, W(51) - 0.05)  # "Mi idea es crear un videojuego … hasta que solo quede uno"
 POW = (W(78) - 0.08, VOICE)  # "¿Qué debería poder agregar primero?": two powers
-MONT = [W(60) - 0.05 + k * 0.49 for k in range(4)]  # "Después de varios intentos…": attempts 1-4, then 5 works
-WIN_A = MONT[-1] + 0.49
+WIN_A = PUM_WIN - 0.7  # attempt 5: the push charges for 0.7 s, PUM on "¡Por fin!"
+MONT = [W(60) - 0.05 + k * (WIN_A - W(60) + 0.05) / 4 for k in range(4)]  # "Después de varios intentos…": attempts 1-4
 YAY = PUM_WIN + 0.42
 
 # B-roll over the take: (id, src, start, end, media_start, object-position)
@@ -348,6 +348,9 @@ TEMPLATE = """<!doctype html>
     <script>
       const tl = gsap.timeline({ paused: true });
       {{ZOOMJS}}
+      // over the $20 bill the captions drop below it so the bill stays visible
+      tl.set("#caps", { y: 200 }, 0.95);
+      tl.set("#caps", { y: 0 }, @6 + 0.5);
       // "no sé programar": fast punch-in on his face
       tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.22, duration: 0.18, ease: "power3.out", immediateRender: false }, {{NOSE}});
       // b-roll: slow push-in so nothing sits still

@@ -38,14 +38,14 @@ INVESTIGAR → PLANIFICAR → CREAR → EVALUAR → CRITICAR → MEJORAR → VAL
 
 ## Mapa
 
-| Ruta          | Qué                                                                                                                              |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `system/`     | Protocolos: ciclo, investigación, ideas, retención, crítica (`rubrica.json`), puertas (`gates.json`), aprendizaje, evolución, QA |
-| `knowledge/`  | Conocimiento por tema, una idea por archivo con tipo y confianza                                                                 |
-| `learning/`   | Registros de proyectos, feedback, métricas, investigaciones, experimentos, log de mejoras, evaluaciones                          |
-| `library/`    | Motor (`engine/`), SFX (`sound-design/sfxlib.py`), plantilla y presets: lo que un video nuevo reutiliza                          |
-| `tools/`      | `kb.py`, `channel.py`, `review.py`, `critique.py`, `mc_assets.py`, `new_project.py`, `audit.py`; pruebas en `tools/tests/`       |
-| `<proyecto>/` | Un video por carpeta (`index.html`, `lib/`, `brief.md`, `review/`)                                                               |
-| `scripts/`    | SFX de proyectos anteriores (históricos; los nuevos usan `sfxlib.py`)                                                            |
+| Ruta          | Qué                                                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `system/`     | Protocolos: ciclo, investigación, ideas, retención, crítica (`rubrica.json`), puertas (`gates.json`), aprendizaje, evolución, QA                                                 |
+| `knowledge/`  | Conocimiento por tema, una idea por archivo con tipo y confianza                                                                                                                 |
+| `learning/`   | Registros de proyectos, feedback, métricas, investigaciones, experimentos, log de mejoras, evaluaciones                                                                          |
+| `library/`    | Motor (`engine/`), SFX (`sound-design/sfxlib.py`), plantilla y presets: lo que un video nuevo reutiliza                                                                          |
+| `tools/`      | `kb.py`, `channel.py`, `review.py`, `critique.py`, `mc_assets.py`, `new_project.py`, `audit.py`, `hdr_to_sdr.py` (tomas del iPhone con su color real); pruebas en `tools/tests/` |
+| `<proyecto>/` | Un video por carpeta (`index.html`, `lib/`, `brief.md`, `review/`)                                                                                                               |
+| `scripts/`    | SFX de proyectos anteriores (históricos; los nuevos usan `sfxlib.py`)                                                                                                            |
 
 Pruebas del sistema: `python3 -m unittest discover -s tools/tests`.

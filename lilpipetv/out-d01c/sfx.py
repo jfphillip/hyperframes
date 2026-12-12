@@ -60,7 +60,8 @@ S.chime(W(50), 1046)
 S.womp(W(51) + 0.15)
 S.glitch(W(51) + 0.15, 0.2)
 # attempts: one tick per clip and a rising tone, cut to silence before the result
-MT = [W(60) - 0.05 + k * 0.49 for k in range(5)]
+WIN_A = W(64) - 0.7
+MT = [W(60) - 0.05 + k * (WIN_A - W(60) + 0.05) / 4 for k in range(5)]
 for t in MT:
     S.tick(t, 0.7)
 n = int(S.SR * (MT[-1] - MT[0]))
@@ -78,3 +79,13 @@ S.pop(W(78) - 0.05, 700)
 S.pop(W(80), 900)
 S.thunk(W(81))
 S.save(str(HERE / "media" / "sfx.wav"))
+
+# music bed: stops for "no sé programar", drops out while the push charges, back on "¡Por fin!"
+import subprocess  # noqa: E402
+
+a, b = W(28) - 0.08, W(28) + 0.55
+f0, f1, back = WIN_A - 0.3, WIN_A, W(64) - 0.02
+vol = f"if(between(t,{a:.2f},{b:.2f}),0,if(between(t,{f0:.2f},{f1:.2f}),1-(t-{f0:.2f})/0.3,if(between(t,{f1:.2f},{back:.2f}),0,1)))"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(HERE / "media" / "m_109bed7c.wav"), "-af",
+                f"volume='{vol}':eval=frame,afade=t=out:st={VOICE - 0.5:.2f}:d=0.5", "-t", f"{VOICE:.3f}",
+                str(HERE / "media" / "music.wav")], check=True)

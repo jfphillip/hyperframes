@@ -8,7 +8,7 @@ context: "Todo render 3D del canal"
 evidence: "La prueba 'estilo' usaba ACESFilmicToneMapping + viñeta y el usuario la vio oscura. Medición 2026-11-29: esquina más oscura/centro estilo 0.56 vs mama 0.98 y plantilla 0.81; la luminancia media NO los separa (estilo 91-97, mama 91-95)"
 limitations: "Calibración con solo 3 videos y 3 fotogramas cada uno; 'brillante' también depende de saturación y contraste, no medidos como puerta"
 results: "Desde 'mama': NoToneMapping, sin viñeta, luz hemisférica fuerte. review.py avisa si esquina/centro < 0.7"
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [look, render, brillo, vineta, tone-mapping]
 summary: "NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro"
 ---
@@ -32,4 +32,12 @@ Conclusión provisional: la sensación de oscuro viene de la viñeta y de las so
 
 - Tipo: preferencia. Confianza: alta.
 - "No le pongas filtros al video, se me opacó. La idea es que se vea luz natural o más iluminado."
-- Las tomas del iPhone pueden venir en HDR (HLG): se convierten a SDR con tone map (`tonemap=mobius`), nunca sin convertir ni con filtros de color. Detalle en `learning/project-reviews/out-d01b.md`.
+- ~~Tone map `mobius`~~: reemplazado el 2026-12-12, ver abajo.
+
+## 2026-12-12: el mismo color que el original (error repetido)
+
+- Tipo: preferencia. Confianza: alta. Pipe: "Le aumentaste el brillo, el billete de 20 casi no se ve, mi piel se ve muy iluminada, déjale el mismo color. Este error lo haces muy seguido."
+- En los videos de Pipe a cámara, "brillante" no quiere decir aclarar: la piel y los objetos quedan con su color real. Lo de brillante es para las escenas de Minecraft.
+- Causa: `tonemap=mobius:desat=0` con `npl=203` saturaba los tonos claros (piel naranja, billete amarillo y sin detalle).
+- Regla: toda toma del iPhone pasa por `python3 tools/hdr_to_sdr.py <entrada> <salida>` (hable, npl=100, desaturación por defecto). Nunca convertir a mano ni subir brillo, contraste o saturación.
+- Antes de editar, mirar un cuadro con piel y uno con un objeto claro (papel, billete, pantalla) junto al anterior.

@@ -74,3 +74,9 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
 - Cinco reglas para todos los episodios: historia completa, un conflicto, una recompensa visual, se entiende sin ver los anteriores, y deja ganas de jugar OUT!. "La IA es la herramienta. OUT! es el producto. Tú eres el protagonista. El reto de los $1.000 es la historia."
 - Edición: 28-30 s, cambio visual cada 0,7-2 s cuando aporte, subtítulos de 3-5 palabras, Anton o Montserrat ExtraBold, blanco de base, verde para dinero y logros, rojo para errores, cortes directos, sin intro ni despedida, sonido como puntuación. Primer fotograma: acción del juego, no código, no Studio, no un cartel de "Día 1".
 - Métricas que dio Pipe (último video): 41,4 % decidió quedarse viendo, 64,7 % de reproducción media; los dos últimos perdieron ~58 % al inicio. Metas: 75 % y 90 %. Ver `learning/performance-metrics/2026-12-12-out-tiktok-dia1-dia2.json`.
+
+## Feedback del 2026-12-12: siempre hablando
+
+- Tipo: preferencia. Confianza: alta. "Los cortes tienen pausas muy largas, hazme que siempre esté hablando en el video."
+- Entre frase y frase quedan menos de 0,1 s: cortes por tramos de voz con umbral -48 dB, 0,08 s de hueco mínimo, 0,03 s antes y 0,07 s después de cada tramo. Ningún silencio de más de 0,12 s (`silencedetect=noise=-40dB:d=0.12` sobre la voz cortada no debe encontrar nada).
+- Sin pausas dramáticas, aunque el guion las pida: la tensión la ponen la imagen y el sonido, no un silencio de la voz.
