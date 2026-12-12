@@ -7,7 +7,7 @@ source: "Sesión del 2026-12-12"
 context: "Serie OUT! en TikTok; primera de tres versiones A/B del Día 1"
 evidence: "lint 0 errores; check pasa; snapshots revisados"
 limitations: "Sin métricas todavía; B y C sin grabar"
-results: "Pendiente de render y revisión"
+results: "v1 entregada: 31,5 s, -12,0 LUFS, sin congelados ni negro"
 updated: 2026-12-12
 tags: [out, roblox, tiktok, dia1, ab, gancho]
 summary: "Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $20 → $1.000, calendario, OUT!, fracaso, 5 intentos, ¡POR FIN!, votación de poderes"
@@ -30,3 +30,11 @@ summary: "Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $
 - "2027" chocaba con los subtítulos: el calendario subió 60 px.
 - `transcribe` escribe `transcript.json` en la carpeta del audio, no en la carpeta desde donde se corre: transcribir un segmento en la misma carpeta pisó la transcripción completa. Cada segmento va en su propia carpeta.
 - El modelo `medium` de whisper no baja (host de descarga bloqueado); se usa `small`.
+
+## v1 (render)
+
+- 31,5 s, 1080x1920 a 30 fps; video 31,4 s y audio 31,5 s; -12,0 LUFS, pico -1,6 dBTP (cadena de voz más fuerte que pidió Pipe).
+- `review.py`: FALLA solo por LUFS (excepción pedida por Pipe, igual que los otros días). Aviso de plano más largo 7,7 s: es la tarjeta OUT!, que está animada todo el tiempo; el detector de cortes no ve el movimiento. El silencio de 23,15 a 23,5 s es la pausa antes de "¡Por fin!", a propósito. Luma media 137, primer fotograma 150,6, borde/centro 0,72.
+- 17 planos, media 1,85 s (el plan pedía un cambio cada 0,7-2 s).
+- Fotogramas del render revisados: coinciden con los snapshots.
+- Entregada a Pipe para revisión.
