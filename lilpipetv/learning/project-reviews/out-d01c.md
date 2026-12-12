@@ -38,3 +38,11 @@ summary: "Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $
 - 17 planos, media 1,85 s (el plan pedía un cambio cada 0,7-2 s).
 - Fotogramas del render revisados: coinciden con los snapshots.
 - Entregada a Pipe para revisión.
+
+## v2 (feedback de Pipe del 12-12-2026)
+
+- "Le aumentaste el brillo, el billete de 20 casi no se ve, mi piel se ve muy iluminada, déjale el mismo color. Este error lo haces muy seguido." Causa: `tonemap=mobius:desat=0` con `npl=203` saturaba los tonos claros (piel naranja, billete amarillo). Arreglo: `tools/hdr_to_sdr.py` (hable, npl=100, desaturación por defecto) para las 4 tomas. Comparado cuadro a cuadro: el billete queda verde y blanco con detalle y la piel con su tono.
+- Los subtítulos bajan 200 px mientras se ve el billete, para no taparlo.
+- "Los cortes tienen pausas muy largas, hazme que siempre esté hablando": umbral -48 dB, hueco mínimo 0,08 s, 0,03 s antes y 0,07 s después; fuera la pausa de 1,4 s antes de "¡Por fin!". La voz pasó de 31,4 a 28,3 s y `silencedetect` (-40 dB, 0,12 s) no encuentra silencios. La retranscripción tiene las 86 palabras.
+- Montaje de intentos: 4 clips de 0,32 s y el empujón cargando 0,7 s antes de "¡Por fin!". La música se calla durante esa carga y vuelve con el ¡PUM!.
+- Render: 28,4 s, -12,0 LUFS, pico -2,5 dBTP (limitador a 0,68: con 0,75 el pico llegó a -0,2 dBTP porque sin la pausa la música suena más tiempo). `review.py` falla solo por LUFS (excepción de Pipe); aviso de plano largo por la tarjeta OUT! animada. 18 planos, media 1,58 s. Sin congelados, negro ni silencios.
