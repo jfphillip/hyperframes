@@ -52,3 +52,11 @@ En el video salen dos de los cuatro poderes (Mega empujón y Congelar), como pid
 - **C (ambición):** "Voy a intentar crear un juego viral de Roblox sin tener ni idea de cómo programar."
 
 Con cada uno grabado, se cambia solo el arranque; el resto de la edición queda igual para que la prueba compare solo el gancho.
+
+**Hechos el 12-12-2026** (Pipe mandó los dos como notas de voz, sin imagen): `out-d01c-b/` (25,8 s) y `out-d01c-c/` (24,4 s). Cada uno dice la fecha límite y "no sé programar" una sola vez:
+
+| Versión | Arranque                                                                            | Luego                                                                          | Desde "Mi videojuego se llama OUT!" |
+| ------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------- |
+| A       | "Le pagué 20 dólares a una IA…" (cara, billete)                                     | "Tengo hasta el 31 de marzo…" + "Y hay un pequeño problema: ¡no sé programar!" | igual                               |
+| B       | "Tengo hasta el 31 de marzo para ganar mil dólares…" (calendario, juego, prototipo) | "Y hay un pequeño problema: ¡no sé programar!"                                 | igual                               |
+| C       | "Voy a intentar crear un juego viral de Roblox…" (juego, IA, código)                | "Tengo hasta el 31 de marzo para conseguirlo."                                 | igual                               |

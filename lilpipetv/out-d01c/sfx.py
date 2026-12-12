@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SFX for OUT! Día 1, versión 3: sound as punctuation, not wallpaper.
 
-    python3 sfx.py        # writes media/sfx.wav (times come from words.json, like build.py)
+    python3 sfx.py [b|c]   # writes media/sfx.wav and media/music.wav of variant A (here), B or C (../out-d01c-b, -c)
 
 The music bed is media/music.wav (HeyGen library track 109bed7c, "upbeat funny comedy track"), cut with
 ffmpeg: it stops for "no sé programar" and goes silent before "¡Por fin!", then comes back.
@@ -16,33 +16,63 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "library" / "sound-design"))
 import sfxlib as S  # noqa: E402
 
-WORDS = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
-CUTS = json.loads((HERE / "cuts.json").read_text(encoding="utf-8"))
+V = sys.argv[1] if len(sys.argv) > 1 else "a"
+PROJ = HERE if V == "a" else HERE.parent / f"out-d01c-{V}"
+WORDS = json.loads((PROJ / "words.json").read_text(encoding="utf-8"))
+CUTS = json.loads((PROJ / "cuts.json").read_text(encoding="utf-8"))
+IDX = {w.get("i", k): w for k, w in enumerate(WORDS)}
 
 
 def W(i):
-    return WORDS[i]["start"]
+    return IDX[i]["start"]
+
+
+def H(j):  # word j of the B or C hook
+    return IDX[100 + j]["start"]
 
 
 VOICE = round(CUTS[-1][2], 3)
 S.start(VOICE + 0.3)
-# frame 0: the launch, then cash
-S.boom(0.37, 0.8)
-S.thwip(0.38)
-S.pluck(W(2), 1568)
-S.pluck(W(2) + 0.07, 2093)
-S.ding(W(2) + 0.14)
-# "mil": the $1.000 already on screen pulses
-S.ding(W(11))
+# ---- the start (as in build.py) ----
+if V == "a":
+    # frame 0: the launch, then cash
+    S.boom(0.37, 0.8)
+    S.thwip(0.38)
+    S.pluck(W(2), 1568)
+    S.pluck(W(2) + 0.07, 2093)
+    S.ding(W(2) + 0.14)
+    # "mil": the $1.000 already on screen pulses
+    S.ding(W(11))
+    CA, C31 = W(15) - 0.03, W(18)
+elif V == "b":
+    CA, C31 = 0.0, H(3)  # frame 0: the calendar flips to "31"
+    P = H(6) - 0.03  # "para ganar": Codex flies off
+    S.boom(P + 0.37, 0.8)
+    S.thwip(P + 0.38)
+    S.ding(H(8))  # "mil"
+    S.whoosh(P + 0.9, 0.25)  # "con un videojuego"
+    S.glitch(H(15), 0.2)  # "no existe"
+else:
+    # frame 0: the launch
+    S.boom(0.37, 0.8)
+    S.thwip(0.38)
+    S.whoosh(0.9, 0.25)  # "crear un juego"
+    S.sparkle(H(6))  # "viral"
+    S.pop(H(9) - 0.05, 800)  # "sin tener ni idea": the phone
+    S.glitch(H(13) - 0.05, 0.25)  # "de cómo programar"
+    S.scratchrec(H(15) - 0.08)
+    CA, C31 = W(15) - 0.03, W(18)
 # calendar: whoosh, clock ticks while the pages flip, thunk on "31"
-CA = W(15) - 0.03
-S.whoosh(CA, 0.3)
+if CA > 0:
+    S.whoosh(CA, 0.3)
+F0 = CA + 0.1 if CA > 0 else 0.0  # first page (as in build.py)
 for k in range(7):
-    S.tick(CA + 0.1 + k * (W(18) - CA - 0.1) / 6, 0.6)
-S.thunk(W(18))
-# "no sé programar": half a second of code glitches, the music stops with a scratch
-S.glitch(W(28) - 0.55, 0.25)
-S.scratchrec(W(28) - 0.08)
+    S.tick(F0 + k * (C31 - F0) / 6, 0.6)
+S.thunk(C31)
+if V in "ab":
+    # "no sé programar": half a second of code glitches, the music stops with a scratch
+    S.glitch(W(28) - 0.55, 0.25)
+    S.scratchrec(W(28) - 0.08)
 # OUT! card
 OA = W(31) - 0.05
 S.whoosh(OA, 0.35)
@@ -85,14 +115,15 @@ S.whoosh(W(78) - 0.08, 0.3)
 S.pop(W(78) - 0.05, 700)
 S.pop(W(80), 900)
 S.thunk(W(81))
-S.save(str(HERE / "media" / "sfx.wav"))
+S.save(str(PROJ / "media" / "sfx.wav"))
 
 # music bed: stops for "no sé programar", drops out while the push charges, back on "¡Por fin!"
 import subprocess  # noqa: E402
 
-a, b = W(28) - 0.08, W(28) + 0.55
+NOCODE = H(15) if V == "c" else W(28)  # "programar" / "¡no sé programar!"
+a, b = NOCODE - 0.08, NOCODE + 0.55
 f0, f1, back = WIN_A - 0.3, WIN_A, W(64) - 0.02
 vol = f"if(between(t,{a:.2f},{b:.2f}),0,if(between(t,{f0:.2f},{f1:.2f}),1-(t-{f0:.2f})/0.3,if(between(t,{f1:.2f},{back:.2f}),0,1)))"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(HERE / "media" / "m_109bed7c.wav"), "-af",
                 f"volume='{vol}':eval=frame,afade=t=out:st={VOICE - 0.5:.2f}:d=0.5", "-t", f"{VOICE:.3f}",
-                str(HERE / "media" / "music.wav")], check=True)
+                str(PROJ / "media" / "music.wav")], check=True)

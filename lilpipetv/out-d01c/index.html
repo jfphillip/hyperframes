@@ -11,11 +11,12 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111;
         font-family: "Montserrat", sans-serif; font-weight: 900; }
       .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
       /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
-      #b_hook, #b_mid, #b_fail, #b_m1, #b_win, #b_act { transform: scale(1.2); transform-origin: 700px 760px; }
+      #b_hook, #b_walk, #b_mid, #b_fail, #b_m1, #b_win, #b_act { transform: scale(1.2); transform-origin: 700px 760px; }
       /* replay: the close shot in its own frame, not stretched */
       #replayc .rlab { position: absolute; left: 60px; top: 1480px; z-index: 5; font-size: 50px; color: #fff; padding: 10px 24px; border-radius: 16px; background: rgba(0,0,0,.7); }
       #replayc { z-index: 5; background: transparent; }
@@ -135,7 +136,7 @@
           <svg width="260" height="260" viewBox="0 0 260 260"><g stroke="#fff" stroke-width="22" stroke-linecap="round">
             <line x1="130" y1="16" x2="130" y2="244" /><line x1="31" y1="73" x2="229" y2="187" /><line x1="31" y1="187" x2="229" y2="73" /></g>
             <circle cx="130" cy="130" r="26" fill="#fff" /></svg>
-          <div class="pn">CONGELAR</div>
+          <div class="pn" data-layout-allow-occlusion>CONGELAR</div><!-- the VS pop grazes it for 0.1 s -->
         </div>
         <div id="vs">VS</div>
       </div>
@@ -181,6 +182,9 @@
       // over the $20 bill the captions drop below it so the bill stays visible
       tl.set("#caps", { y: 200 }, 0.95);
       tl.set("#caps", { y: 0 }, 1.34 + 0.5);
+      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"
+      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.37);
+      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.48);
       // "no sé programar": fast punch-in on his face
       tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.22, duration: 0.18, ease: "power3.out", immediateRender: false }, 9.88);
       // b-roll: slow push-in so nothing sits still
@@ -198,9 +202,6 @@
         else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
-      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"
-      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.37);
-      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.48);
       // series counter, small, while nothing else is on top
       tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, 7.88);
       tl.to("#badge", { opacity: 0, duration: 0.15 }, 11.17 - 0.15);
@@ -208,11 +209,12 @@
       tl.fromTo("#b_replayw video", { scale: 1.0 }, { scale: 1.15, duration: 0.86, ease: "none" }, 21.87);
       // calendar flips to the deadline, lands on "31"
       const CA = 5.16, CN = document.querySelectorAll("#cal .page").length;
-      tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);
+      if (CA > 0) tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);  // at frame 0 it is already there
+      const F0 = CA > 0 ? CA + 0.1 : 0;  // first page: after the slide-in, or on frame 0
       document.querySelectorAll("#cal .page").forEach((p, i) => {
-        const t = CA + 0.1 + i * ((6.01 - CA - 0.1) / (CN - 1));
+        const t = F0 + i * ((6.01 - F0) / (CN - 1));
         tl.set(p, { opacity: 1 }, t);
-        if (i < CN - 1) tl.set(p, { opacity: 0 }, CA + 0.1 + (i + 1) * ((6.01 - CA - 0.1) / (CN - 1)));
+        if (i < CN - 1) tl.set(p, { opacity: 0 }, F0 + (i + 1) * ((6.01 - F0) / (CN - 1)));
       });
       tl.fromTo("#cal .sheet", { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 6.01);
       tl.fromTo("#cyear", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 6.01 + 0.25);

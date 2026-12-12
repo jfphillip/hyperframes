@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Build index.html for OUT! Día 1, versión 3 (formato nuevo de Pipe, gancho A: dinero).
+"""Build index.html for OUT! Día 1, versión 3 (formato nuevo de Pipe), gancho A, B o C (exp-003).
 
-    python3 sfx.py && python3 build.py
+    python3 sfx.py && python3 build.py          # A, dinero: this folder
+    python3 sfx.py b && python3 build.py b      # B, fecha límite: ../out-d01c-b (voice from make_variant.py)
+    python3 sfx.py c && python3 build.py c      # C, ambición: ../out-d01c-c
+
+Only the start changes between A, B and C; from "Mi videojuego se llama OUT!" on, the edit is the same.
 
 media/aroll.mp4 is the voice take IMG_7769 (HDR tone-mapped, no color filters), cut to the spoken runs and
 sped to 1.1x. The b-roll is Pipe's own footage: the $20 bill, the computer, reactions, and the Day 1 and
@@ -12,26 +16,38 @@ Storyboard: serie-out/dia-01-v3.md.
 import html
 import json
 import math
+import os
 import re
+import shutil
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-WORDS = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
-CUTS = json.loads((HERE / "cuts.json").read_text(encoding="utf-8"))  # [label, start, end, src_in, src_out] per piece
+V = sys.argv[1] if len(sys.argv) > 1 else "a"
+PROJ = HERE if V == "a" else HERE.parent / f"out-d01c-{V}"
+WORDS = json.loads((PROJ / "words.json").read_text(encoding="utf-8"))
+CUTS = json.loads((PROJ / "cuts.json").read_text(encoding="utf-8"))  # [label, start, end, src_in, src_out] per piece
 VOICE = round(CUTS[-1][2], 3)
 DUR = VOICE  # the video ends with his voice
+for _k, _w in enumerate(WORDS):
+    _w.setdefault("i", _k)  # A word index; hook B/C words are 100 + their position
+IDX = {w["i"]: w for w in WORDS}
 
 
 def W(i):
-    """Start of word i on the aroll timeline."""
-    return WORDS[i]["start"]
+    """Start of A word i on this variant's aroll timeline."""
+    return IDX[i]["start"]
+
+
+def H(j):
+    """Start of word j of the B or C hook."""
+    return IDX[100 + j]["start"]
 
 
 # key moments
 PUM_HOOK = 0.37  # dummy launched in media/hook_pum.mp4 (d02_play 11.08 s slowed 1.6x from 10.85 s)
 PUM_WIN = W(64)  # "¡Por fin!": the push that works (d02_play 20.10 s)
-CAL = (W(15) - 0.03, W(21) - 0.03)  # "Tengo hasta el 31 de marzo": calendar card
-OUTC = (W(31) - 0.05, 14.3)  # "Mi idea es crear un videojuego…": OUT! card, 3 s
+OUTC = (W(31) - 0.05, W(31) + 3.08)  # "Mi idea es crear un videojuego…": OUT! card, 3 s
 MID = (OUTC[1], W(51) - 0.05)  # "…empujar a tus amigos de una isla hasta que solo quede uno": real game, push on "uno"
 POW = (W(78) - 0.08, VOICE)  # "¿Qué debería poder agregar primero?": two powers
 WIN_A = PUM_WIN - 0.7  # attempt 5: the push charges for 0.7 s, PUM on "¡Por fin!"
@@ -40,13 +56,64 @@ REPLAY = (PUM_WIN + 0.3, PUM_WIN + 0.3 + 0.86)  # slow close replay of the push 
 YAY = REPLAY[1]
 ACT = YAY + 0.8  # "ahora necesito…": the other strong push lands on "divertido"
 
-# B-roll over the take: (id, src, start, end, media_start, object-position)
-BROLL = [
-    ("b_hook", "hook_pum.mp4", 0.0, 0.95, 0.0, "center"),  # frame 0: Codex flies off the island
-    ("b_billete", "billete.mp4", 0.95, W(6) + 0.5, 1.0, "center 35%"),  # "20 dólares": the bill, eyes wide
-    ("b_ia", "pantalla_celular.mp4", W(6) + 0.5, W(8) - 0.05, 14.0, "center 10%"),  # "inteligencia artificial"
-    ("b_compu", "compu.mp4", W(23) - 0.03, W(28) - 0.55, 4.0, "center 40%"),  # "y hay un pequeño problema"
-    ("b_code", "d02_codigo.mp4", W(28) - 0.55, W(28) - 0.04, 10.0, "center"),  # half a second of code
+# ---- the start: the only thing that changes between A, B and C ----
+# HEAD: b-roll of the hook (id, src, start, end, media_start, object-position); CAL: calendar card, CAL31 its
+# landing on "31"; TOP0: the first top text; BADGE: series counter; NOSE: punch-in on "no sé programar" (face).
+if V == "a":  # "Le pagué 20 dólares a una inteligencia artificial para intentar ganar mil dólares en Roblox."
+    CAL, CAL31 = (W(15) - 0.03, W(21) - 0.03), W(18)  # "Tengo hasta el 31 de marzo"
+    HEAD = [
+        ("b_hook", "hook_pum.mp4", 0.0, 0.95, 0.0, "center"),  # frame 0: Codex flies off the island
+        ("b_billete", "billete.mp4", 0.95, W(6) + 0.5, 1.0, "center 35%"),  # "20 dólares": the bill, eyes wide
+        ("b_ia", "pantalla_celular.mp4", W(6) + 0.5, W(8) - 0.05, 14.0, "center 10%"),  # "inteligencia artificial"
+    ]
+    TOP0 = ("t_money", 0.0, CAL[0])  # $20 → $1.000 from frame 0
+    MONEY = "$20"
+    NEG = {28, 29, 30}
+    HOOKJS = (
+        "// over the $20 bill the captions drop below it so the bill stays visible\n"
+        '      tl.set("#caps", { y: 200 }, 0.95);\n'
+        '      tl.set("#caps", { y: 0 }, @6 + 0.5);\n'
+        '      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"\n'
+        '      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @2);\n'
+        '      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @11);'
+    )
+elif V == "b":  # "Tengo hasta el 31 de marzo para ganar mil dólares con un videojuego que todavía no existe por completo."
+    CAL, CAL31 = (0.0, H(6) - 0.03), H(3)  # frame 0: the calendar flips to the deadline
+    HEAD = [
+        ("b_hook", "hook_pum.mp4", CAL[1], CAL[1] + 0.95, 0.0, "center"),  # "para ganar": Codex flies off
+        ("b_walk", "d02_walk.mp4", CAL[1] + 0.95, H(13) - 0.05, 2.0, "center"),  # "con un videojuego"
+        ("b_proto", "plataforma.mp4", H(13) - 0.05, W(23) - 0.03, 1.0, "center 60%"),  # "que todavía no existe": the Day 1 prototype
+    ]
+    TOP0 = ("t_money", CAL[1], W(23) - 0.03)  # $0 → $1.000 after the calendar
+    MONEY = "$0"
+    NEG = {28, 29, 30}
+    HOOKJS = '// $1.000 pulses on "mil"\n      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, ' + f"{H(8):.2f});"
+else:  # c: "Voy a intentar crear un juego viral de Roblox sin tener ni idea de cómo programar."
+    CAL, CAL31 = (W(15) - 0.03, W(21) - 0.03), W(18)  # "Tengo hasta el 31 de marzo", as in A
+    HEAD = [
+        ("b_hook", "hook_pum.mp4", 0.0, 0.95, 0.0, "center"),  # frame 0: Codex flies off the island
+        ("b_walk", "d02_walk.mp4", 0.95, H(9) - 0.05, 1.5, "center"),  # "crear un juego viral de Roblox"
+        ("b_ia", "pantalla_celular.mp4", H(9) - 0.05, H(13) - 0.05, 14.0, "center 10%"),  # "sin tener ni idea": asking the AI
+        ("b_code", "d02_codigo.mp4", H(13) - 0.05, CAL[0], 10.0, "center"),  # "de cómo programar"
+    ]
+    TOP0 = ("t_money", 0.0, CAL[0])
+    MONEY = None
+    NEG = {113, 114, 115}
+    HOOKJS = ""
+if V in "ab":  # "Y hay un pequeño problema: ¡no sé programar!" (C says it in the hook)
+    HEAD += [
+        ("b_compu", "compu.mp4", W(23) - 0.03, W(28) - 0.55, 4.0, "center 40%"),  # "y hay un pequeño problema"
+        ("b_code", "d02_codigo.mp4", W(28) - 0.55, W(28) - 0.04, 10.0, "center"),  # half a second of code
+    ]
+    BADGE = (W(23) - 0.03, W(31) - 0.05)  # nothing else on top
+    NOSE = W(28) - 0.04  # the face is the aroll itself: quick punch on "no sé programar"
+    HOOKJS += '\n      // "no sé programar": fast punch-in on his face\n      tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.22, duration: 0.18, ease: "power3.out", immediateRender: false }, ' + f"{NOSE:.2f});"
+else:
+    BADGE = (CAL[0], W(31) - 0.05)  # over the calendar and "para lograrlo"
+ZOOM = [(0.0, 1.0)] + ([(W(8) - 0.05, 1.0), (CAL[1], 1.08), (NOSE, 1.0)] if V == "a" else [(CAL[1], 1.08)] if V == "c" else [(NOSE, 1.0)])
+
+# B-roll over the take, from "Mi videojuego se llama OUT!" on: the same in A, B and C
+BROLL = HEAD + [
     ("b_mid", "d02_play.mp4", MID[0], MID[1], round(3.9 - (W(50) - MID[0]), 2), "center"),  # Codex drops in, pushed on "uno"
     ("b_fail", "d02_intento1.mp4", MID[1], W(56) - 0.05, 6.0, "center"),  # "ni siquiera podía": falls, no island
     ("b_frus", "reacciones.mp4", W(56) - 0.05, MONT[0], 0.3, "center 30%"),  # hands on his head
@@ -59,15 +126,11 @@ BROLL = [
     ("b_yay", "reacciones.mp4", YAY, ACT, 4.4, "center 30%"),  # celebrates
     ("b_act", "d02_play.mp4", ACT, VOICE, round(11.08 - (W(74) - ACT), 2), "center"),  # charge, PUM on "divertido", then the powers
 ]
-BADGE = (W(23) - 0.03, W(31) - 0.05)  # "y hay un pequeño problema: ¡no sé programar!": nothing else on top
-GAME = ["b_hook", "b_mid", "b_fail", "b_m1", "b_win", "b_act"]  # Day 2 game clips: zoomed past their blurred bands
-# the face is the aroll itself between the inserts; quick punch on "no sé programar"
-NOSE = W(28) - 0.04
-ZOOM = [(0.0, 1.0), (W(8) - 0.05, 1.0), (CAL[1], 1.08), (NOSE, 1.0)]
+GAME = ["b_hook", "b_walk", "b_mid", "b_fail", "b_m1", "b_win", "b_act"]  # Day 2 game clips: zoomed past their blurred bands
 
 # on-screen text on top: one element at a time
 TOP = [
-    ("t_money", 0.0, CAL[0]),  # $20 → $1.000 from frame 0
+    TOP0,
     ("t_last", MID[0], MID[1]),  # EL ÚLTIMO SOBREVIVE, over the real game
     ("t_fail", W(51) + 0.15, PUM_WIN),  # NO FUNCIONA → INTENTO #1 … #5
     ("t_ok", PUM_WIN, PUM_WIN + 3.0),  # ¡FUNCIONA!
@@ -174,7 +237,7 @@ def main():
         nxt = gs[k + 1][0]["start"] - 0.05 if k + 1 < len(gs) else VOICE
         b = min(max(g[-1]["end"] + 0.25, a + 0.5), nxt)
         ids = {w["i"] for w in g}
-        tone = " neg" if ids & {28, 29, 30} else " pos" if ids & {64, 65} else ""
+        tone = " neg" if ids & NEG else " pos" if ids & {64, 65} else ""
         spans = "".join(f'<span class="w" id="w{w["i"]}">{html.escape(w["text"].upper().rstrip(".,:"))}</span> ' for w in g)
         cap_html.append(f'<div class="cg{tone}" id="cg{k}">{spans.strip()}</div>')
         cap_js.append(f'cap("#cg{k}",{a:.2f},{b:.2f},[{",".join(f"[{w["i"]},{w["start"]:.2f}]" for w in g)}]);')
@@ -187,8 +250,9 @@ def main():
     )
     zoom_js = "".join(f'tl.set("#carw",{{scale:{s}}},{t:.2f});' for t, s in ZOOM)
     top_html = {
-        "t_money": '<div class="big green"><span id="tm_20">$20</span>'
-        '<span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">1.000</b></span></div>',
+        "t_money": (f'<div class="big green"><span id="tm_20">{MONEY}</span>'
+        '<span id="tm_arrow"><svg width="150" height="96" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="tm_k">$<b id="tm_num">1.000</b></span></div>'
+            if MONEY else '<div class="big" style="font-size: 84px">¿UN JUEGO VIRAL<br />SIN PROGRAMAR?</div>'),  # inside the safe zone
         "t_last": '<div class="big">EL ÚLTIMO<br />SOBREVIVE</div>',
         "t_fail": '<div class="big red" id="tf_no">NO FUNCIONA</div>'
         + "".join(f'<div class="big" id="tf_i{n}">INTENTO <span class="hash">#{n}</span></div>' for n in range(1, 6)),
@@ -222,7 +286,10 @@ def main():
         "{{OUT_D}}": f"{OUTC[1] - OUTC[0]:.2f}",
         "{{POW_A}}": f"{POW[0]:.2f}",
         "{{POW_D}}": f"{POW[1] - POW[0]:.2f}",
-        "{{NOSE}}": f"{NOSE:.2f}",
+        "{{HOOKJS}}": HOOKJS,
+        "{{CAL31}}": f"{CAL31:.2f}",
+        "{{VARCSS}}": "#cal .head { top: 250px; }" if V == "c" else "",  # room for the counter above it
+        "{{VARIANT}}": V.upper(),
         "{{PUM_HOOK}}": f"{PUM_HOOK:.2f}",
         "{{PUM_WIN}}": f"{PUM_WIN:.2f}",
         "{{BADGE_A}}": f"{BADGE[0]:.2f}",
@@ -235,8 +302,18 @@ def main():
     }.items():
         page = page.replace(key, val)
     page = re.sub(r"@(\d+)", lambda m: f"{W(int(m.group(1))):.2f}", page)
-    (HERE / "index.html").write_text(page, encoding="utf-8")
-    print(f"index.html: {len(gs)} caption groups, {len(BROLL)} b-roll clips, {DUR} s")
+    if V != "a":  # a project folder of its own; media are hard links (no copies, not in git)
+        for f in ("hyperframes.json", "package.json", "lib/gsap.min.js"):
+            (PROJ / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE / f, PROJ / f)
+        pj = PROJ / "package.json"
+        pj.write_text(pj.read_text(encoding="utf-8").replace('"out-d01c"', f'"out-d01c-{V}"'), encoding="utf-8")
+        for f in (HERE / "media").iterdir():
+            dst = PROJ / "media" / f.name
+            if f.name not in ("aroll.mp4", "aroll_1x.mp4", "music.wav", "sfx.wav", "hook_tight.wav") and not dst.exists():
+                os.link(f, dst)
+    (PROJ / "index.html").write_text(page, encoding="utf-8")
+    print(f"{PROJ.name}/index.html: {len(gs)} caption groups, {len(BROLL)} b-roll clips, {DUR} s")
 
 
 TEMPLATE = """<!doctype html>
@@ -244,7 +321,7 @@ TEMPLATE = """<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <!-- OUT! Día 1, versión 3 (TikTok, gancho A). Generated by build.py: edit build.py, not this file. -->
+    <!-- OUT! Día 1, versión 3 (TikTok, gancho {{VARIANT}}). Generated by build.py: edit build.py, not this file. -->
     <script src="lib/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -252,6 +329,7 @@ TEMPLATE = """<!doctype html>
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111;
         font-family: "Montserrat", sans-serif; font-weight: 900; }
       .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      {{VARCSS}}
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
@@ -361,7 +439,7 @@ TEMPLATE = """<!doctype html>
           <svg width="260" height="260" viewBox="0 0 260 260"><g stroke="#fff" stroke-width="22" stroke-linecap="round">
             <line x1="130" y1="16" x2="130" y2="244" /><line x1="31" y1="73" x2="229" y2="187" /><line x1="31" y1="187" x2="229" y2="73" /></g>
             <circle cx="130" cy="130" r="26" fill="#fff" /></svg>
-          <div class="pn">CONGELAR</div>
+          <div class="pn" data-layout-allow-occlusion>CONGELAR</div><!-- the VS pop grazes it for 0.1 s -->
         </div>
         <div id="vs">VS</div>
       </div>
@@ -376,11 +454,7 @@ TEMPLATE = """<!doctype html>
     <script>
       const tl = gsap.timeline({ paused: true });
       {{ZOOMJS}}
-      // over the $20 bill the captions drop below it so the bill stays visible
-      tl.set("#caps", { y: 200 }, 0.95);
-      tl.set("#caps", { y: 0 }, @6 + 0.5);
-      // "no sé programar": fast punch-in on his face
-      tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.22, duration: 0.18, ease: "power3.out", immediateRender: false }, {{NOSE}});
+      {{HOOKJS}}
       // b-roll: slow push-in so nothing sits still
       document.querySelectorAll(".br").forEach((el) => {
         const v = el.querySelector("video");
@@ -396,9 +470,6 @@ TEMPLATE = """<!doctype html>
         else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
-      // $20 → $1.000 from frame 0: $20 pulses on "20", $1.000 on "mil"
-      tl.fromTo("#tm_20", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @2);
-      tl.fromTo("#tm_k", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @11);
       // series counter, small, while nothing else is on top
       tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, {{BADGE_A}});
       tl.to("#badge", { opacity: 0, duration: 0.15 }, {{BADGE_B}} - 0.15);
@@ -406,14 +477,15 @@ TEMPLATE = """<!doctype html>
       tl.fromTo("#b_replayw video", { scale: 1.0 }, { scale: 1.15, duration: {{REPLAY_D}}, ease: "none" }, {{REPLAY_A}});
       // calendar flips to the deadline, lands on "31"
       const CA = {{CAL_A}}, CN = document.querySelectorAll("#cal .page").length;
-      tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);
+      if (CA > 0) tl.from("#cal .sheet", { y: 700, rotation: -8, duration: 0.25, ease: "back.out(1.4)" }, CA);  // at frame 0 it is already there
+      const F0 = CA > 0 ? CA + 0.1 : 0;  // first page: after the slide-in, or on frame 0
       document.querySelectorAll("#cal .page").forEach((p, i) => {
-        const t = CA + 0.1 + i * ((@18 - CA - 0.1) / (CN - 1));
+        const t = F0 + i * (({{CAL31}} - F0) / (CN - 1));
         tl.set(p, { opacity: 1 }, t);
-        if (i < CN - 1) tl.set(p, { opacity: 0 }, CA + 0.1 + (i + 1) * ((@18 - CA - 0.1) / (CN - 1)));
+        if (i < CN - 1) tl.set(p, { opacity: 0 }, F0 + (i + 1) * (({{CAL31}} - F0) / (CN - 1)));
       });
-      tl.fromTo("#cal .sheet", { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, @18);
-      tl.fromTo("#cyear", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, @18 + 0.25);
+      tl.fromTo("#cal .sheet", { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, {{CAL31}});
+      tl.fromTo("#cyear", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, {{CAL31}} + 0.25);
       // OUT! card: tiles land, logo slams on "videojuego", players pushed off, the last one is crowned
       const OA = {{OUT_A}};
       tl.from("#outc .sky", { opacity: 0, duration: 0.15 }, OA);

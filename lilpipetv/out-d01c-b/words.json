@@ -1,0 +1,494 @@
+[
+  {
+    "text": "Tengo",
+    "start": 0.036,
+    "end": 0.318,
+    "i": 100
+  },
+  {
+    "text": "hasta",
+    "start": 0.318,
+    "end": 0.573,
+    "i": 101
+  },
+  {
+    "text": "el",
+    "start": 0.573,
+    "end": 0.664,
+    "i": 102
+  },
+  {
+    "text": "31",
+    "start": 0.718,
+    "end": 1.082,
+    "i": 103
+  },
+  {
+    "text": "de",
+    "start": 1.082,
+    "end": 1.209,
+    "i": 104
+  },
+  {
+    "text": "marzo",
+    "start": 1.209,
+    "end": 1.518,
+    "i": 105
+  },
+  {
+    "text": "para",
+    "start": 1.527,
+    "end": 1.782,
+    "i": 106
+  },
+  {
+    "text": "ganar",
+    "start": 1.782,
+    "end": 2.1,
+    "i": 107
+  },
+  {
+    "text": "mil",
+    "start": 2.1,
+    "end": 2.291,
+    "i": 108
+  },
+  {
+    "text": "dólares",
+    "start": 2.291,
+    "end": 2.745,
+    "i": 109
+  },
+  {
+    "text": "con",
+    "start": 2.818,
+    "end": 2.945,
+    "i": 110
+  },
+  {
+    "text": "un",
+    "start": 2.945,
+    "end": 3.045,
+    "i": 111
+  },
+  {
+    "text": "videojuego",
+    "start": 3.055,
+    "end": 3.591,
+    "i": 112
+  },
+  {
+    "text": "que",
+    "start": 3.664,
+    "end": 3.755,
+    "i": 113
+  },
+  {
+    "text": "todavía",
+    "start": 3.827,
+    "end": 4.127,
+    "i": 114
+  },
+  {
+    "text": "no",
+    "start": 4.127,
+    "end": 4.218,
+    "i": 115
+  },
+  {
+    "text": "existe",
+    "start": 4.218,
+    "end": 4.618,
+    "i": 116
+  },
+  {
+    "text": "por",
+    "start": 4.618,
+    "end": 4.745,
+    "i": 117
+  },
+  {
+    "text": "completo.",
+    "start": 4.745,
+    "end": 5.309,
+    "i": 118
+  },
+  {
+    "text": "Y",
+    "start": 5.425,
+    "end": 5.475,
+    "i": 23
+  },
+  {
+    "text": "hay",
+    "start": 5.455,
+    "end": 5.745,
+    "i": 24
+  },
+  {
+    "text": "un",
+    "start": 5.745,
+    "end": 5.935,
+    "i": 25
+  },
+  {
+    "text": "pequeño",
+    "start": 5.935,
+    "end": 6.645,
+    "i": 26
+  },
+  {
+    "text": "problema:",
+    "start": 6.645,
+    "end": 7.365,
+    "i": 27
+  },
+  {
+    "text": "¡no",
+    "start": 7.435,
+    "end": 7.615,
+    "i": 28
+  },
+  {
+    "text": "sé",
+    "start": 7.655,
+    "end": 7.855,
+    "i": 29
+  },
+  {
+    "text": "programar!",
+    "start": 7.855,
+    "end": 8.695,
+    "i": 30
+  },
+  {
+    "text": "Mi",
+    "start": 8.735,
+    "end": 8.805,
+    "i": 31
+  },
+  {
+    "text": "idea",
+    "start": 8.805,
+    "end": 9.125,
+    "i": 32
+  },
+  {
+    "text": "es",
+    "start": 9.135,
+    "end": 9.305,
+    "i": 33
+  },
+  {
+    "text": "crear",
+    "start": 9.305,
+    "end": 9.715,
+    "i": 34
+  },
+  {
+    "text": "un",
+    "start": 9.715,
+    "end": 9.895,
+    "i": 35
+  },
+  {
+    "text": "videojuego",
+    "start": 9.895,
+    "end": 10.675,
+    "i": 36
+  },
+  {
+    "text": "donde",
+    "start": 10.725,
+    "end": 10.995,
+    "i": 37
+  },
+  {
+    "text": "puedes",
+    "start": 10.995,
+    "end": 11.145,
+    "i": 38
+  },
+  {
+    "text": "empujar",
+    "start": 11.395,
+    "end": 11.855,
+    "i": 39
+  },
+  {
+    "text": "a",
+    "start": 11.855,
+    "end": 11.915,
+    "i": 40
+  },
+  {
+    "text": "tus",
+    "start": 11.915,
+    "end": 12.115,
+    "i": 41
+  },
+  {
+    "text": "amigos",
+    "start": 12.115,
+    "end": 12.515,
+    "i": 42
+  },
+  {
+    "text": "de",
+    "start": 12.515,
+    "end": 12.675,
+    "i": 43
+  },
+  {
+    "text": "una",
+    "start": 12.675,
+    "end": 12.805,
+    "i": 44
+  },
+  {
+    "text": "isla",
+    "start": 12.975,
+    "end": 13.365,
+    "i": 45
+  },
+  {
+    "text": "hasta",
+    "start": 13.365,
+    "end": 13.555,
+    "i": 46
+  },
+  {
+    "text": "que",
+    "start": 13.555,
+    "end": 13.675,
+    "i": 47
+  },
+  {
+    "text": "solo",
+    "start": 13.835,
+    "end": 14.065,
+    "i": 48
+  },
+  {
+    "text": "quede",
+    "start": 14.065,
+    "end": 14.535,
+    "i": 49
+  },
+  {
+    "text": "uno.",
+    "start": 14.535,
+    "end": 14.785,
+    "i": 50
+  },
+  {
+    "text": "Pero",
+    "start": 14.825,
+    "end": 14.925,
+    "i": 51
+  },
+  {
+    "text": "al",
+    "start": 14.925,
+    "end": 15.025,
+    "i": 52
+  },
+  {
+    "text": "principio",
+    "start": 15.025,
+    "end": 15.435,
+    "i": 53
+  },
+  {
+    "text": "ni",
+    "start": 15.505,
+    "end": 15.585,
+    "i": 54
+  },
+  {
+    "text": "siquiera",
+    "start": 15.585,
+    "end": 15.995,
+    "i": 55
+  },
+  {
+    "text": "podía",
+    "start": 15.995,
+    "end": 16.255,
+    "i": 56
+  },
+  {
+    "text": "empujar",
+    "start": 16.255,
+    "end": 16.595,
+    "i": 57
+  },
+  {
+    "text": "a",
+    "start": 16.605,
+    "end": 16.655,
+    "i": 58
+  },
+  {
+    "text": "nadie.",
+    "start": 16.655,
+    "end": 17.095,
+    "i": 59
+  },
+  {
+    "text": "Después",
+    "start": 17.135,
+    "end": 17.695,
+    "i": 60
+  },
+  {
+    "text": "de",
+    "start": 17.695,
+    "end": 17.885,
+    "i": 61
+  },
+  {
+    "text": "varios",
+    "start": 17.885,
+    "end": 18.455,
+    "i": 62
+  },
+  {
+    "text": "intentos...",
+    "start": 18.455,
+    "end": 18.885,
+    "i": 63
+  },
+  {
+    "text": "¡Por",
+    "start": 19.085,
+    "end": 19.335,
+    "i": 64
+  },
+  {
+    "text": "fin!",
+    "start": 19.385,
+    "end": 19.935,
+    "i": 65
+  },
+  {
+    "text": "Ahora",
+    "start": 19.985,
+    "end": 20.205,
+    "i": 66
+  },
+  {
+    "text": "necesito",
+    "start": 20.205,
+    "end": 20.715,
+    "i": 67
+  },
+  {
+    "text": "hacer",
+    "start": 20.715,
+    "end": 21.035,
+    "i": 68
+  },
+  {
+    "text": "que",
+    "start": 21.035,
+    "end": 21.225,
+    "i": 69
+  },
+  {
+    "text": "este",
+    "start": 21.225,
+    "end": 21.475,
+    "i": 70
+  },
+  {
+    "text": "juego",
+    "start": 21.485,
+    "end": 21.745,
+    "i": 71
+  },
+  {
+    "text": "sea",
+    "start": 21.745,
+    "end": 21.925,
+    "i": 72
+  },
+  {
+    "text": "tan",
+    "start": 21.985,
+    "end": 22.125,
+    "i": 73
+  },
+  {
+    "text": "divertido",
+    "start": 22.125,
+    "end": 22.785,
+    "i": 74
+  },
+  {
+    "text": "que",
+    "start": 22.785,
+    "end": 22.915,
+    "i": 75
+  },
+  {
+    "text": "nadie",
+    "start": 22.915,
+    "end": 23.185,
+    "i": 76
+  },
+  {
+    "text": "quiera",
+    "start": 23.185,
+    "end": 23.405,
+    "i": 77
+  },
+  {
+    "text": "dejar",
+    "start": 23.525,
+    "end": 23.755,
+    "i": 78
+  },
+  {
+    "text": "de",
+    "start": 23.815,
+    "end": 23.865,
+    "i": 79
+  },
+  {
+    "text": "jugarlo.",
+    "start": 23.865,
+    "end": 24.245,
+    "i": 80
+  },
+  {
+    "text": "¿Qué",
+    "start": 24.245,
+    "end": 24.405,
+    "i": 81
+  },
+  {
+    "text": "debería",
+    "start": 24.405,
+    "end": 24.825,
+    "i": 82
+  },
+  {
+    "text": "poder",
+    "start": 24.825,
+    "end": 25.125,
+    "i": 83
+  },
+  {
+    "text": "agregar",
+    "start": 25.125,
+    "end": 25.545,
+    "i": 84
+  },
+  {
+    "text": "primero?",
+    "start": 25.545,
+    "end": 25.815,
+    "i": 85
+  }
+]
