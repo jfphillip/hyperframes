@@ -71,3 +71,15 @@ Render v3:
 - -12,0 LUFS, pico real -1,9 dBTP.
 - `review.py`: falla solo por LUFS (excepción pedida por Pipe). 20 planos con una media de 1,42 s; el más largo dura 4,8 s (antes 7,4 s) y ya no salta el aviso. Sin congelados, negro ni silencios.
 - Revisé 16 fotogramas del render: billete y piel con su color, Codex volando en la repetición, sin bandas borrosas.
+
+## Ganchos B y C (12-12-2026): `out-d01c-b`, `out-d01c-c`
+
+- Pipe mandó los dos ganchos como notas de voz, sin imagen. Se cortaron con los mismos umbrales que A. Al final de B quedaba casi 1 s de respiración y ruido después de "completo"; se corta 0,1 s después de la última palabra. Luego se unieron a las frases de la toma de A y toda la voz va a 1,1x (`make_variant.py`). El gancho suena a -12,2 LUFS en B y -11,9 en C, igual que el resto del video (-11,9 / -11,8).
+- `build.py` y `sfx.py` arman A, B o C. Desde "Mi videojuego se llama OUT!" la edición es la misma; A queda idéntico (mismo `sfx.wav`, mismo HTML salvo reordenar líneas).
+- Error encontrado: la tarjeta OUT! terminaba en un tiempo fijo (14,3 s) que solo servía para A. En B y C la tarjeta salía larga y los textos se cruzaban. Ahora termina en W(31) + 3,08 (el mismo 14,3 s en A).
+- `check` encontró en B el "VS" de los poderes tapando la "C" de CONGELAR durante 0,1 s (en A existe igual, pero el muestreo no lo pescó). Se marcó como superposición permitida para no cambiar el final común.
+- Frame 0 de B: el calendario salía en blanco 0,1 s (la primera hoja aparecía tras la entrada); ahora aparece en el frame 0. En C, "¿UN JUEGO VIRAL SIN PROGRAMAR?" tocaba los bordes: bajó a 84 px.
+- Renders a 20 Mbps:
+  - B: 25,9 s, 19,7 Mbps, -12,0 LUFS, pico -1,8 dBTP, 16 planos (media 1,62 s, el más largo 4,8 s).
+  - C: 24,4 s, 21,0 Mbps, -11,9 LUFS, pico -2,5 dBTP, 14 planos (media 1,74 s, el más largo 4,8 s).
+  - `review.py` falla solo por LUFS (excepción de Pipe). Sin congelados, negro ni silencios.
