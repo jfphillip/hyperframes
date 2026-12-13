@@ -1,0 +1,36 @@
+{
+  "channel": "TikTok de Pipe (serie OUT!)",
+  "fetched": "2026-12-13",
+  "source": "Lo pegó Pipe el 2026-12-13 dentro del plan del Día 1 'destruir amistades' (texto preparado fuera de esta sesión a partir de sus capturas de TikTok Studio)",
+  "limitations": "Sin capturas en esta sesión: los números vienen de un texto. El propio texto dice que los tiempos desde la publicación son distintos. No dice a qué edición corresponde 'Nuevo Día 1' (lo más probable: out-d01c v3, gancho A) ni si se publicaron B y C. Sin compartidos por video salvo 'ningún compartido' en el Nuevo Día 1. No sacar reglas de cuatro videos.",
+  "reported": {
+    "dia1_original": {
+      "vistas_interesadas": 723,
+      "decidieron_quedarse_viendo_pct": 56.5,
+      "porcentaje_medio_reproducido_pct": 48
+    },
+    "dia2_original": {
+      "vistas_interesadas": 480,
+      "decidieron_quedarse_viendo_pct": 42.3,
+      "porcentaje_medio_reproducido_pct": 52
+    },
+    "le_pague_20_a_una_ia": {
+      "vistas_interesadas": 494,
+      "decidieron_quedarse_viendo_pct": 41.4,
+      "porcentaje_medio_reproducido_pct": 65
+    },
+    "nuevo_dia1": {
+      "vistas_interesadas": 2400,
+      "decidieron_quedarse_viendo_pct": 62.5,
+      "porcentaje_medio_reproducido_pct": 69,
+      "compartidos": 0
+    }
+  },
+  "objetivos_dia1_amistades": {
+    "decidieron_quedarse_viendo_pct": 75,
+    "porcentaje_medio_reproducido_pct": 90,
+    "duracion_s": "20-23",
+    "comparar_tambien": "compartidos, comentarios y seguidores a las 24 y 48 h",
+    "nota": "Metas experimentales del plan, no predicciones. No es una prueba A/B controlada."
+  }
+}

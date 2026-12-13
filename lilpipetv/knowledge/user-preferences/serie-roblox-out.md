@@ -80,3 +80,9 @@ summary: "Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta gan
 - Tipo: preferencia. Confianza: alta. "Los cortes tienen pausas muy largas, hazme que siempre esté hablando en el video."
 - Entre frase y frase quedan menos de 0,1 s: cortes por tramos de voz con umbral -48 dB, 0,08 s de hueco mínimo, 0,03 s antes y 0,07 s después de cada tramo. Ningún silencio de más de 0,12 s (`silencedetect=noise=-40dB:d=0.12` sobre la voz cortada no debe encontrar nada).
 - Sin pausas dramáticas, aunque el guion las pida: la tensión la ponen la imagen y el sonido, no un silencio de la voz.
+
+## Plan del 2026-12-13: probar "destruir amistades" (hipótesis, no regla)
+
+- Pipe reenvió un plan: hacer un último Día 1 con el juego como protagonista ("Estoy creando un videojuego para destruir amistades") en vez del dinero y la IA, y después seguir con el Día 2 sea cual sea el resultado. Grabó el guion (IMG_7798); edición en `out-d01d`.
+- Hipótesis del plan: el "Nuevo Día 1" (62,5 % se quedó, 69 % reproducido, 0 compartidos) genera curiosidad pero no entretenimiento; una pregunta final que haga pensar en un amigo ("¿A qué amigo empujarías primero?") invita a compartir.
+- Posible identidad de la serie si funciona: "el juego para destruir amistades". Se decide con números, no antes.
