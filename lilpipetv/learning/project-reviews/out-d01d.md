@@ -1,3 +1,18 @@
+---
+id: out-d01d
+title: "OUT! Día 1 'destruir amistades' (plan reenviado por Pipe el 13-12-2026)"
+type: registro
+confidence: media
+source: "Sesión del 2026-12-13"
+context: "Serie OUT! en TikTok; último experimento de Día 1 antes de seguir con el Día 2"
+evidence: "lint 0 errores; check pasa; snapshots y fotogramas del render revisados; review.py falla solo por LUFS (excepción de Pipe)"
+limitations: "Sin métricas todavía; solo tres empujones grabados, se reutilizan con otros encuadres"
+results: "Entregado: 24,0 s, 19,1 Mbps, -12,0 LUFS, 17 planos"
+updated: 2026-12-13
+tags: [out, roblox, tiktok, dia1, amistades, gancho]
+summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el frame 0, reglas que se encienden, $20 a una IA, intentos con ERROR, ¡mira esto! con plano cerrado, meta y fecha, ¿a quién empujarías?"
+---
+
 # out-d01d: OUT! Día 1 "destruir amistades"
 
 ## Hecho (13-12-2026)
