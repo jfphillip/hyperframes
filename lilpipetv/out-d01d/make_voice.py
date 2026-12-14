@@ -18,6 +18,8 @@ HERE = Path(__file__).parent
 SRC = HERE / "media" / "IMG_7798.mp4"
 SPEED, FPS = 1.1, 30
 TH, MINGAP, KEEP_BEFORE, KEEP_AFTER = -48, 0.08, 0.03, 0.07
+# false starts in the take, cut whole: (source start, source end, what he said)
+SKIP = [(40.10, 41.40, '"Mi reto es ganar." said twice: the first one goes (Pipe, 2026-12-14)')]
 
 
 def ff(*args):
@@ -46,7 +48,8 @@ def runs():
             merged[-1][1] = r[1]
         else:
             merged.append(r)
-    return [[max(0, a - KEEP_BEFORE), b + KEEP_AFTER] for a, b in merged if b - a >= 0.04]
+    keep = [[max(0, a - KEEP_BEFORE), b + KEEP_AFTER] for a, b in merged if b - a >= 0.04]
+    return [r for r in keep if not any(s0 <= r[0] and r[1] <= s1 for s0, s1, _ in SKIP)]
 
 
 def main():

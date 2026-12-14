@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-12-13. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-14. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.
@@ -23,12 +23,13 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### editing
 
-| Tipo | Conf. | Actualizado | Entrada                                                           | Resumen                                                                                      |
-| ---- | ----- | ----------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| H    | alta  | 2026-11-29  | [mezcla-audio](knowledge/editing/mezcla-audio.md)                 | Voz 1.0, música ~0.16-0.18, SFX sincronizados; final -14 LUFS / -1.5 dBTP                    |
-| H    | alta  | 2026-11-29  | [motor-minecraft-real](knowledge/editing/motor-minecraft-real.md) | library/engine/mc.js + tools/mc_assets.py: bloques, jugador 64x64, fuente del juego, GUI     |
-| O    | media | 2026-11-29  | [recursos-de-edicion](knowledge/editing/recursos-de-edicion.md)   | Impacto, slam, congelado, rebobinado, loop, UI del juego, CRT: catálogo en library/README.md |
-| H    | alta  | 2026-11-29  | [rendimiento-render](knowledge/editing/rendimiento-render.md)     | ~1 s/fotograma en 3D pesado: render en segundo plano, snapshots antes del render completo    |
+| Tipo | Conf. | Actualizado | Entrada                                                                 | Resumen                                                                                                                                               |
+| ---- | ----- | ----------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| H    | alta  | 2026-11-29  | [mezcla-audio](knowledge/editing/mezcla-audio.md)                       | Voz 1.0, música ~0.16-0.18, SFX sincronizados; final -14 LUFS / -1.5 dBTP                                                                             |
+| H    | alta  | 2026-11-29  | [motor-minecraft-real](knowledge/editing/motor-minecraft-real.md)       | library/engine/mc.js + tools/mc_assets.py: bloques, jugador 64x64, fuente del juego, GUI                                                              |
+| O    | media | 2026-11-29  | [recursos-de-edicion](knowledge/editing/recursos-de-edicion.md)         | Impacto, slam, congelado, rebobinado, loop, UI del juego, CRT: catálogo en library/README.md                                                          |
+| H    | alta  | 2026-11-29  | [rendimiento-render](knowledge/editing/rendimiento-render.md)           | ~1 s/fotograma en 3D pesado: render en segundo plano, snapshots antes del render completo                                                             |
+| O    | media | 2026-12-14  | [repeticiones-en-la-toma](knowledge/editing/repeticiones-en-la-toma.md) | Antes de entregar, transcribir cada tramo de voz por separado y buscar arranques en falso; whisper pega las repeticiones en la transcripción completa |
 
 ### failed-experiments
 

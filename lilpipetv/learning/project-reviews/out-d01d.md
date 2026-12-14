@@ -28,3 +28,9 @@ summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el fra
 ## Pendiente
 
 - Métricas a las 24 y 48 h contra el "Nuevo Día 1" (quedarse viendo, porcentaje reproducido, compartidos, comentarios, seguidores).
+
+## v2 (feedback de Pipe del 14-12-2026)
+
+- "La parte de Mi reto la repito dos veces": en la toma dice "Mi reto es ganar." (fuente 40,2 s), para y repite "Mi reto es ganar mil dólares" (41,8 s). La transcripción del corte completo juntó las dos frases en una, por eso pasó. `make_voice.py` tiene ahora `SKIP` para cortar arranques en falso; se quitó el primero. Voz: 24,0 → 22,9 s (dentro de los 20-23 s del plan).
+- Lección: transcribir cada tramo por separado cuando una frase se ve demasiado lenta en la transcripción del corte completo (aquí "mi reto es ganar mil dólares" ocupaba 2 s). Whisper pega las repeticiones.
+- `words.json` conserva los mismos índices que la v1 para que `build.py` no cambie: se separaron "Ydespués" y "marzo.¿A", que la transcripción había juntado. META entra en "esto" + 0,25 s para seguir 3 s en pantalla.

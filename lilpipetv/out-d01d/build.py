@@ -66,7 +66,7 @@ TOP = [
     ("t_dest", 0.0, W(11) - 0.05),  # DESTRUYE AMISTADES, from frame 0
     ("t_rules", W(11) - 0.05, W(22) - 0.05),  # EMPUJA / AL VACÍO / SOBREVIVE, each word lights up as he says it
     ("t_inv", W(34) - 0.05, FAIL[0]),  # LE PAGUÉ $20 A UNA IA
-    ("t_goal", W(55) - 0.05, W(64)),  # META: $1.000 · ANTES DEL 31 DE MARZO
+    ("t_goal", W(54) + 0.25, W(64)),  # META: $1.000 · ANTES DEL 31 DE MARZO
     ("t_q", W(64), VOICE),  # ¿A QUIÉN EMPUJARÍAS?
 ]
 NEG = {31, 32, 33}  # "no sé programar"
@@ -146,7 +146,7 @@ def main():
         "{{WIN}}": f"{WIN:.2f}",
         "{{END_PUSH}}": f"{END_PUSH:.2f}",
         "{{OK_A}}": f"{WIN:.2f}",
-        "{{OK_D}}": f"{W(55) - 0.1 - WIN:.2f}",  # gone before META comes in
+        "{{OK_D}}": f"{W(54) + 0.25 - WIN:.2f}",  # gone when META comes in
         "{{BADGE_A}}": f"{BADGE[0]:.2f}",
         "{{BADGE_B}}": f"{BADGE[1]:.2f}",
         "{{BADGE_D}}": f"{BADGE[1] - BADGE[0]:.2f}",

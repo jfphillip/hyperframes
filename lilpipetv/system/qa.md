@@ -21,3 +21,5 @@
 - `EffectComposer` es opaco: el cielo va en `scene.background`.
 - HeyGen "unable to parse raw data as unicode": cuerpo UTF-8 (`ensure_ascii=False`, `--data-binary`). "upstream request failed": reintentar.
 - Pre-commit: formatear archivos vendorizados con oxfmt; los minificados están ignorados en `.oxlintrc.json`.
+
+- **Voz sin repeticiones:** transcribir cada tramo de voz por separado y compararlo con el guion; si un tramo empieza con las mismas palabras que el anterior, es un arranque en falso y se corta (`knowledge/editing/repeticiones-en-la-toma.md`).
