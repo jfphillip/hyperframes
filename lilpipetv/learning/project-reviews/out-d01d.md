@@ -44,3 +44,5 @@ summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el fra
 
 - **No hecho:** el empujón final "más espectacular desde otro ángulo" necesita una grabación nueva de Pipe; con tres empujones grabados no se puede.
 - `check`: el ERROR sobre el juego salía como "texto tapado" (falso positivo con el video debajo); se marcó como superposición permitida.
+- Fotogramas del render revisados: sin zoom, el "¡PUM!" del propio juego sube por encima del texto "¿A QUIÉN EMPUJARÍAS?" en el empujón final (antes el zoom lo sacaba del cuadro). El texto sale en "empujarías" + 0,1 s (queda 2,0 s, menos de los 3 s de la regla de Pipe; la pregunta sigue en la voz).
+- Render v3: 23,0 s, 19,7 Mbps, -12,0 LUFS, pico -3,0 dBTP, 15 planos (media 1,53 s, el más largo 4,2 s); sin congelados, negro ni silencios. `review.py` falla solo por LUFS (excepción de Pipe). Avisos nuevos: bordes 0,499 y suelo de sombras 37,5. Los causan las franjas oscuras de diseño sobre las bandas borrosas, no la toma oscurecida.

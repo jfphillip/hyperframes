@@ -68,7 +68,7 @@ TOP = [
     ("t_rules", W(11) - 0.05, W(22) - 0.05),  # EMPUJA / AL VACÍO / SOBREVIVE, each word lights up as he says it
     ("t_inv", W(34) - 0.05, FAIL[0]),  # LE PAGUÉ $20 A UNA IA
     ("t_goal", W(54) + 0.25, W(64)),  # META: $1.000 · ANTES DEL 31 DE MARZO
-    ("t_q", W(64), VOICE),  # ¿A QUIÉN EMPUJARÍAS?
+    ("t_q", W(64), END_PUSH + 0.05),  # ¿A QUIÉN EMPUJARÍAS? leaves before the game's own ¡PUM! flies up through it (v3)
 ]
 NEG = {31, 32, 33}  # "no sé programar"
 POS = {53, 54}  # "¡mira esto!"
