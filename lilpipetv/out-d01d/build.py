@@ -28,7 +28,7 @@ def W(i):
 
 
 PUM_HOOK = 0.37  # Codex launched in media/hook_pum.mp4
-FAIL = (W(48) - 0.05, W(52) - 0.0, W(52) + 0.55)  # "y después de varios intentos": fail, fail, then his face
+FAIL = (W(44) - 0.05, W(52))  # "para que me ayudara. Y después de varios intentos": three failed attempts (v3: less AI and code)
 WIN = W(53) + 0.05  # "¡mira esto!": the push that works (d02_play 11.08)
 REPLAY = (WIN + 0.5, WIN + 0.5 + 0.9)  # close slow shot of that push (raw Studio recording, media/replay2.mp4)
 END_PUSH = W(72) + 0.05  # "empujarías": Codex is back "MUY enojado" and gets pushed (d02_play 20.10)
@@ -46,16 +46,17 @@ BROLL = [
     ("b_code", "d02_codigo.mp4", W(31) - 0.3, W(33) - 0.04, 10.0, "center"),  # half a second of code
     ("b_billete", "billete.mp4", W(34) - 0.05, W(41) + 0.1, 1.0, "center 35%"),  # "le pagué 20 dólares"
     ("b_ia", "pantalla_celular.mp4", W(41) + 0.1, W(44) - 0.05, 14.0, "center 10%"),  # "inteligencia artificial"
-    ("b_chat", "d02_prompt.mp4", W(44) - 0.05, FAIL[0], 30.0, "center 85%"),  # "para que me ayudara"
-    ("b_f1", "d02_intento1.mp4", FAIL[0], (FAIL[0] + FAIL[1]) / 2, 6.0, "center"),  # falls through: no island
-    ("b_f2", "d02_intento1.mp4", (FAIL[0] + FAIL[1]) / 2, FAIL[1], 13.2, "center"),
+    ("b_f1", "d02_intento1.mp4", FAIL[0], FAIL[0] + (FAIL[1] - FAIL[0]) / 3, 5.6, "center"),  # falls through: no island
+    ("b_f2", "d02_intento1.mp4", FAIL[0] + (FAIL[1] - FAIL[0]) / 3, FAIL[0] + 2 * (FAIL[1] - FAIL[0]) / 3, 12.8, "center"),
+    ("b_f3", "d02_intento1.mp4", FAIL[0] + 2 * (FAIL[1] - FAIL[0]) / 3, FAIL[1], 14.3, "center"),
     ("b_frus", "reacciones.mp4", FAIL[1], WIN - 0.3, 0.3, "center 30%"),  # hands on his head
     ("b_win", "d02_play.mp4", WIN - 0.3, REPLAY[0], round(11.08 - 0.3, 2), "center"),  # "¡mira esto!": PUM
     ("b_replay", "replay2.mp4", REPLAY[0], REPLAY[1], 0.0, "center"),
     ("b_yay", "reacciones.mp4", REPLAY[1], GOAL, 4.4, "center 30%"),  # celebrates
     ("b_goal", "d02_play.mp4", GOAL, VOICE, round(20.10 - (END_PUSH - GOAL), 2), "center"),  # Codex comes back angry, PUM on "empujarías"
 ]
-GAME = ["b_hook", "b_walk", "b_push", "b_last", "b_f1", "b_f2", "b_win", "b_goal"]  # zoomed past their blurred bands
+# Day 2 game clips: their blurred bands are covered by dark bars (v3). No zoom: a zoom cut the EMPUJAR button and the names.
+GAME = ["b_hook", "b_walk", "b_push", "b_last", "b_f1", "b_f2", "b_f3", "b_win", "b_goal"]
 REPLAYS = ["b_fly", "b_replay"]  # close shots, 1080x1436, letterboxed
 NOSE = W(33) - 0.04  # "programar": punch-in on his face
 BADGE = (W(22) - 0.05, W(34) - 0.05)  # "todo lo haré en Roblox. El problema es que no sé programar": nothing else on top
@@ -71,22 +72,24 @@ TOP = [
 ]
 NEG = {31, 32, 33}  # "no sé programar"
 POS = {53, 54}  # "¡mira esto!"
+# no captions where the top text already says the same (v3: one thing to read at a time)
+HIDE = set(range(11, 22)) | set(range(36, 44)) | set(range(69, 74))  # the rules, "le pagué 20 dólares a una IA", the closing question
 
 
 def groups(words, max_words=4, gap=0.3):
     out, cur = [], []
-    for i, w in enumerate(words):
+    for w in words:
         if cur and (cur[-1]["text"][-1] in ".,!?:…" or len(cur) >= max_words or w["start"] - cur[-1]["end"] > gap):
             out.append(cur)
             cur = []
-        cur.append({**w, "i": i})
+        cur.append(w)
     if cur:
         out.append(cur)
     return out
 
 
 def main():
-    gs = groups(WORDS)
+    gs = groups([{**w, "i": k} for k, w in enumerate(WORDS) if k not in HIDE])
     cap_html, cap_js = [], []
     for k, g in enumerate(gs):
         a = max(g[0]["start"] - 0.05, 0.0)
@@ -99,7 +102,7 @@ def main():
         cap_js.append(f'cap("#cg{k}",{a:.2f},{b:.2f},[{",".join(f"[{w["i"]},{w["start"]:.2f}]" for w in g)}]);')
 
     broll = "\n".join(
-        f'<div class="br" id="{i}w"><video class="clip" id="{i}" src="media/{s}" muted playsinline '
+        f'<div class="br{" gb" if i in GAME else ""}" id="{i}w"><video class="clip" id="{i}" src="media/{s}" muted playsinline '
         f'data-start="{a:.2f}" data-duration="{b - a:.2f}" data-media-start="{m}" data-track-index="1" '
         f'style="object-position:{p}"></video></div>'
         for i, s, a, b, m, p in BROLL
@@ -125,9 +128,10 @@ def main():
         for k, (i, a, b) in enumerate(TOP)
     )
     zoom_js = "".join(f'tl.set("#carw",{{scale:{s}}},{t:.2f});' for t, s in ZOOM)
-    fb = [x for x in BROLL if x[0] in ("b_f1", "b_f2")]
-    stamps = "\n".join(
-        f'<div class="clip stamp red" id="st_{i}" data-start="{a + 0.04:.2f}" data-duration="{b - a - 0.04:.2f}" data-track-index="{13 + k}">ERROR</div>'
+    fb = [x for x in BROLL if x[0] in ("b_f1", "b_f2", "b_f3")]
+    t_inv_end = next(b for i, a, b in TOP if i == "t_inv")
+    stamps = "\n".join(  # the first one waits for the top text to leave
+        f'<div class="clip stamp red" id="st_{i}" data-start="{max(a + 0.04, t_inv_end):.2f}" data-duration="{b - max(a + 0.04, t_inv_end):.2f}" data-track-index="{13 + k % 2}" data-layout-allow-occlusion>ERROR</div>'  # over the game on purpose
         for k, (i, s, a, b, m, p) in enumerate(fb)
     )
     page = TEMPLATE
@@ -150,7 +154,6 @@ def main():
         "{{BADGE_A}}": f"{BADGE[0]:.2f}",
         "{{BADGE_B}}": f"{BADGE[1]:.2f}",
         "{{BADGE_D}}": f"{BADGE[1] - BADGE[0]:.2f}",
-        "{{GAMECSS}}": ", ".join(f"#{g}" for g in GAME),
         "{{REPCSS}}": ", ".join(f"#{g}" for g in REPLAYS),
         "{{ARROW}}": arrow,
     }.items():
@@ -177,7 +180,9 @@ TEMPLATE = """<!doctype html>
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
       /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
-      {{GAMECSS}} { transform: scale(1.2); transform-origin: 700px 760px; }
+      .gb::before, .gb::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; background: #0d1b2a; }
+      .gb::before { top: -80px; height: 342px; border-bottom: 4px solid #000; }
+      .gb::after { top: 1658px; height: 342px; border-top: 4px solid #000; }
       /* close slow shots: in their own dark frame, not stretched */
       .rbg { z-index: 3; background: #0d1b2a; }
       {{REPCSS}} { object-fit: contain !important; }

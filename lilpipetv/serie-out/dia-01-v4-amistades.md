@@ -38,3 +38,11 @@ Cambios frente al plan, por las reglas de Pipe: los textos de 1 s (EMPUJA, SOBRE
 ## Medir (no es A/B controlada)
 
 Quedarse viendo (meta 75 %), porcentaje reproducido (meta 90 %), compartidos, comentarios y seguidores a las 24 y 48 h, contra el "Nuevo Día 1". Después de este, seguir con el Día 2 sea cual sea el resultado.
+
+## Publicación (crítica del revisor reenviada el 14-12-2026)
+
+- **Descripción:** DÍA 1 | Estoy creando un videojuego para destruir amistades en Roblox sin saber programar. Invertí $20 en una IA y mi reto es ganar $1.000 antes del 31 de marzo. El juego se llama OUT! #Roblox #Gaming #IA #OUTGame #LilPipeTV
+- **Comentario fijado:** Todos tenemos ese amigo al que empujaríamos sin pensarlo dos veces 💀 ¿Quién sería el tuyo?
+- **Posible eslogan de OUT!** (propuesta del revisor, sin decidir): "OUT! El juego que destruye amistades. Empuja. Traiciona. Sobrevive."
+- **Medir:** compartidos sobre todo; quedarse viendo (meta 75 %) y reproducción media (meta 85 %, ~19,5-21 s de 23 s) a las 24 y 48 h contra el Día 1 anterior. Es el último Día 1: después sigue el Día 2.
+- **Pendiente de grabar:** un empujón más espectacular desde otro ángulo (que salga disparado y caiga al vacío) para "¡mira esto!".

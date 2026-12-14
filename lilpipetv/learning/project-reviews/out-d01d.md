@@ -35,3 +35,12 @@ summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el fra
 - Lección: transcribir cada tramo por separado cuando una frase se ve demasiado lenta en la transcripción del corte completo (aquí "mi reto es ganar mil dólares" ocupaba 2 s). Whisper pega las repeticiones.
 - `words.json` conserva los mismos índices que la v1 para que `build.py` no cambie: se separaron "Ydespués" y "marzo.¿A", que la transcripción había juntado. META entra en "esto" + 0,25 s para seguir 3 s en pantalla.
 - Render v2: 23,0 s, 19,4 Mbps, -12,0 LUFS, pico -2,4 dBTP, 17 planos (media 1,35 s, el más largo 4,2 s). `review.py` falla solo por LUFS (excepción de Pipe); aviso de bordes 0,645 por la habitación de la toma (sin efecto agregado). Transcribí el render en esa parte: "Mira esto, mi reto es ganar mil dólares con este juego antes del 31", una sola vez.
+
+## v3 (crítica de un revisor que reenvió Pipe el 14-12-2026, 9,2/10)
+
+1. **Menos IA y código:** quedan 1,06 s del celular con la IA; se quitó el chat con código. "Para que me ayudara. Y después de varios intentos" ahora son tres intentos fallidos con ERROR (0,68 s cada uno) y la frustración.
+2. **Encuadre:** el zoom de 1,2 cortaba el botón EMPUJAR y los nombres; la toma del Día 2 ya viene recortada y el botón toca el borde. Ahora el juego va sin zoom y las bandas borrosas quedan tapadas con franjas oscuras (#0d1b2a, el fondo de la repetición). El texto de arriba queda sobre fondo limpio.
+3. **Menos texto repetido:** sin subtítulos donde el texto de arriba dice lo mismo: las reglas, "le pagué 20 dólares a una IA" y la pregunta final. Los grupos de subtítulos se arman después de quitar esas palabras; si no, "inteligencia artificial para que" seguía saliendo.
+
+- **No hecho:** el empujón final "más espectacular desde otro ángulo" necesita una grabación nueva de Pipe; con tres empujones grabados no se puede.
+- `check`: el ERROR sobre el juego salía como "texto tapado" (falso positivo con el video debajo); se marcó como superposición permitida.

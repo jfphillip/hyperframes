@@ -24,7 +24,7 @@ def W(i):
 
 
 VOICE = round(CUTS[-1][2], 3)
-FAIL0, FAIL1 = W(48) - 0.05, W(52)
+FAIL0, FAIL1 = W(44) - 0.05, W(52)  # three failed attempts (as in build.py)
 WIN = W(53) + 0.05
 END_PUSH = W(72) + 0.05
 
@@ -49,9 +49,9 @@ S.pluck(W(38), 1568)
 S.pluck(W(38) + 0.07, 2093)
 S.ding(W(38) + 0.14)
 S.pop(W(41) + 0.1, 800)
-# "después de varios intentos": two ERROR stamps
-mid = (FAIL0 + FAIL1) / 2
-for t in (FAIL0 + 0.04, mid + 0.04):
+# "para que me ayudara. Y después de varios intentos": three ERROR stamps
+step = (FAIL1 - FAIL0) / 3
+for t in (FAIL0 + 0.04, FAIL0 + step + 0.04, FAIL0 + 2 * step + 0.04):
     S.womp(t)
     S.glitch(t, 0.15)
 # "¡mira esto!": the push that works, then the slow replay
