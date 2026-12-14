@@ -14,13 +14,16 @@
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
-      /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
-      .gb::before, .gb::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; background: #0d1b2a; }
-      .gb::before { top: -80px; height: 342px; border-bottom: 4px solid #000; }
-      .gb::after { top: 1658px; height: 342px; border-top: 4px solid #000; }
-      /* close slow shots: in their own dark frame, not stretched */
-      .rbg { z-index: 3; background: #0d1b2a; }
-      #b_fly, #b_replay { object-fit: contain !important; }
+      /* the Day 2 game clips fill the screen past their blurred bands (v4) */
+      #b_hook { transform: scale(1.3714); transform-origin: 0.0px 960.0px; }
+      #b_walk { transform: scale(1.3714); transform-origin: 0.0px 960.0px; }
+      #b_push { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_last { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_f1 { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_f2 { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_f3 { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_win { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
+      #b_goal { transform: scale(1.3714); transform-origin: 221.5px 960.0px; }
       #b_flyw, #b_replayw { z-index: 4; }
       /* series counter */
       #badge { position: absolute; left: 60px; top: 130px; z-index: 22; padding: 14px 28px; border-radius: 20px;
@@ -41,6 +44,9 @@
       .top .red { color: #ff3b3b; }
       .top .hash { color: #ffd23f; }
       .top .big span { display: inline-block; }
+      /* v4: the game fills the screen, so its own bubbles and ¡PUM! float up under the top text: a dark card keeps it readable */
+      .top .card { display: inline-block; padding: 16px 40px 22px; border-radius: 30px; background: rgba(8, 16, 30, 0.8);
+        box-shadow: 0 10px 30px rgba(0,0,0,.35); }
       .rules span { opacity: 0.35; }
       /* captions: one group visible at a time */
       #caps { position: absolute; left: 0; right: 0; top: 1220px; height: 220px; z-index: 30; }
@@ -79,18 +85,17 @@
 <div class="br" id="b_replayw"><video class="clip" id="b_replay" src="media/replay2.mp4" muted playsinline data-start="17.03" data-duration="0.90" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_yayw"><video class="clip" id="b_yay" src="media/reacciones.mp4" muted playsinline data-start="17.93" data-duration="0.85" data-media-start="4.4" data-track-index="1" style="object-position:center 30%"></video></div>
 <div class="br gb" id="b_goalw"><video class="clip" id="b_goal" src="media/d02_play.mp4" muted playsinline data-start="18.78" data-duration="4.16" data-media-start="16.93" data-track-index="1" style="object-position:center"></video></div>
-<div class="clip full rbg" id="b_flybg" data-start="5.08" data-duration="0.86" data-track-index="11"></div>
-<div class="clip full rbg" id="b_replaybg" data-start="17.03" data-duration="0.90" data-track-index="12"></div>
+
 <div class="clip stamp red" id="st_b_f1" data-start="13.75" data-duration="0.64" data-track-index="13" data-layout-allow-occlusion>ERROR</div>
 <div class="clip stamp red" id="st_b_f2" data-start="14.43" data-duration="0.64" data-track-index="14" data-layout-allow-occlusion>ERROR</div>
 <div class="clip stamp red" id="st_b_f3" data-start="15.12" data-duration="0.64" data-track-index="13" data-layout-allow-occlusion>ERROR</div>
       <div class="clip stamp green" id="st_ok" data-start="16.53" data-duration="0.52" data-track-index="15">¡FUNCIONA!</div>
       <div class="clip" id="badge" data-start="7.29" data-duration="3.47" data-track-index="10">DÍA 01 · <span>$0</span> / $1.000</div>
-<div class="clip top" id="t_dest" data-start="0.00" data-duration="3.90" data-track-index="8"><div class="big">DESTRUYE<br /><span class="red">AMISTADES</span></div></div>
-<div class="clip top" id="t_rules" data-start="3.90" data-duration="3.39" data-track-index="9"><div class="big rules"><span id="r1">EMPUJA</span><br /><span id="r2">AL VACÍO</span><br /><span id="r3">SOBREVIVE</span></div></div>
-<div class="clip top" id="t_inv" data-start="10.76" data-duration="2.95" data-track-index="8"><div class="big">LE PAGUÉ <span class="green">$20</span><br />A UNA IA</div></div>
-<div class="clip top" id="t_goal" data-start="17.05" data-duration="2.99" data-track-index="9"><div class="big">META: <span class="green" id="tg_k">$1.000</span></div><div class="lab" id="tg_date">ANTES DEL 31 DE MARZO</div></div>
-<div class="clip top" id="t_q" data-start="20.04" data-duration="1.96" data-track-index="8"><div class="big">¿A QUIÉN<br /><span class="hash">EMPUJARÍAS?</span></div></div>
+<div class="clip top" id="t_dest" data-start="0.00" data-duration="3.90" data-track-index="8"><div class="card"><div class="big">DESTRUYE<br /><span class="red">AMISTADES</span></div></div></div>
+<div class="clip top" id="t_rules" data-start="3.90" data-duration="3.39" data-track-index="9"><div class="card"><div class="big rules"><span id="r1">EMPUJA</span><br /><span id="r2">AL VACÍO</span><br /><span id="r3">SOBREVIVE</span></div></div></div>
+<div class="clip top" id="t_inv" data-start="10.76" data-duration="2.95" data-track-index="8"><div class="card"><div class="big">LE PAGUÉ <span class="green">$20</span><br />A UNA IA</div></div></div>
+<div class="clip top" id="t_goal" data-start="17.05" data-duration="2.99" data-track-index="9"><div class="card"><div class="big">META: <span class="green" id="tg_k">$1.000</span></div><div class="lab" id="tg_date">ANTES DEL 31 DE MARZO</div></div></div>
+<div class="clip top" id="t_q" data-start="20.04" data-duration="1.96" data-track-index="8"><div class="card"><div class="big">¿A QUIÉN<br /><span class="hash">EMPUJARÍAS?</span></div></div></div>
       <div id="caps" class="clip" data-start="0" data-duration="22.939" data-track-index="5" data-track-kind="captions">
 <div class="cg" id="cg0"><span class="w" id="w0">ESTOY</span> <span class="w" id="w1">CREANDO</span> <span class="w" id="w2">UN</span> <span class="w" id="w3">VIDEOJUEGO</span></div>
 <div class="cg" id="cg1"><span class="w" id="w4">PARA</span> <span class="w" id="w5">DESTRUIR</span> <span class="w" id="w6">AMISTADES</span></div>

@@ -46,3 +46,10 @@ summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el fra
 - `check`: el ERROR sobre el juego salía como "texto tapado" (falso positivo con el video debajo); se marcó como superposición permitida.
 - Fotogramas del render revisados: sin zoom, el "¡PUM!" del propio juego sube por encima del texto "¿A QUIÉN EMPUJARÍAS?" en el empujón final (antes el zoom lo sacaba del cuadro). El texto sale en "empujarías" + 0,1 s (queda 2,0 s, menos de los 3 s de la regla de Pipe; la pregunta sigue en la voz).
 - Render v3: 23,0 s, 19,7 Mbps, -12,0 LUFS, pico -3,0 dBTP, 15 planos (media 1,53 s, el más largo 4,2 s); sin congelados, negro ni silencios. `review.py` falla solo por LUFS (excepción de Pipe). Avisos nuevos: bordes 0,499 y suelo de sombras 37,5. Los causan las franjas oscuras de diseño sobre las bandas borrosas, no la toma oscurecida.
+
+## v4 (feedback de Pipe del 14-12-2026)
+
+- "No me gustan las franjas en todo el video. Se corta la imagen y el formato es para celular." Las franjas oscuras de la v3 se quitaron. El juego llena 1080x1920: escala 1920/1400 sobre la zona nítida de los clips `d02_*`, sin bandas borrosas. Las repeticiones cercanas también van a pantalla completa (cover), sin marco.
+- A lo ancho caben 787 de los 1080 px de origen. El recorte se elige por clip para que el jugador (a la izquierda) y Codex queden dentro. El extremo derecho del botón EMPUJAR queda fuera; de todas formas está bajo los botones de TikTok.
+- Con el juego más grande, los globos y el ¡PUM! del juego suben hasta el texto de arriba. Ahora ese texto va sobre una tarjeta oscura redondeada. Probé bajar el juego 100 px, pero deja ver una banda borrosa fina arriba, así que no se usó.
+- Preferencia guardada en `knowledge/user-preferences/pantalla-completa.md` (confianza media, una sola reacción).

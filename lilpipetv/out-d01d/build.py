@@ -55,9 +55,23 @@ BROLL = [
     ("b_yay", "reacciones.mp4", REPLAY[1], GOAL, 4.4, "center 30%"),  # celebrates
     ("b_goal", "d02_play.mp4", GOAL, VOICE, round(20.10 - (END_PUSH - GOAL), 2), "center"),  # Codex comes back angry, PUM on "empujarías"
 ]
-# Day 2 game clips: their blurred bands are covered by dark bars (v3). No zoom: a zoom cut the EMPUJAR button and the names.
-GAME = ["b_hook", "b_walk", "b_push", "b_last", "b_f1", "b_f2", "b_f3", "b_win", "b_goal"]
-REPLAYS = ["b_fly", "b_replay"]  # close shots, 1080x1436, letterboxed
+# Day 2 game clips: the game is the sharp band y 260-1660 with blurred bands above and below. They fill the whole
+# phone screen (Pipe, 14-12-2026: "no me gustan las franjas", the dark bars of v3 cut the image): scale 1920/1400
+# and per clip the source x the crop starts at (the player stands on the left; EMPUJAR's right end, under TikTok's
+# buttons anyway, is out). DROP would push the game down past the top text, but it shows a thin blurred band: the
+# top text sits on a dark card instead.
+FILL = 1920 / 1400
+DROP = 0
+GAME = {"b_hook": 0, "b_walk": 0, "b_push": 60, "b_last": 60, "b_f1": 60, "b_f2": 60, "b_f3": 60, "b_win": 60, "b_goal": 60}
+
+
+def origin(x0):
+    """transform-origin that makes source (x0, 260 - DROP / FILL) land on the screen's top-left corner"""
+    y0 = 260 - DROP / FILL
+    return f"{FILL * x0 / (FILL - 1):.1f}px {FILL * y0 / (FILL - 1):.1f}px"
+
+
+REPLAYS = ["b_fly", "b_replay"]  # close shots, 1080x1436: also full screen (cover), no letterbox
 NOSE = W(33) - 0.04  # "programar": punch-in on his face
 BADGE = (W(22) - 0.05, W(34) - 0.05)  # "todo lo haré en Roblox. El problema es que no sé programar": nothing else on top
 ZOOM = [(0.0, 1.0), (NOSE, 1.0), (W(34) - 0.05, 1.0)]
@@ -107,10 +121,8 @@ def main():
         f'style="object-position:{p}"></video></div>'
         for i, s, a, b, m, p in BROLL
     )
-    letterbox = "\n".join(
-        f'<div class="clip full rbg" id="{i}bg" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="{11 + k}"></div>'
-        for k, (i, s, a, b, m, p) in enumerate(x for x in BROLL if x[0] in REPLAYS)
-    )
+    letterbox = ""  # v4: no letterbox, the close shots fill the screen
+    gamecss = "\n".join(f"      #{i} {{ transform: scale({FILL:.4f}); transform-origin: {origin(x)}; }}" for i, x in GAME.items())
     arrow = (
         '<svg width="120" height="78" viewBox="0 0 110 70"><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#000" stroke-width="22" '
         'stroke-linecap="round" stroke-linejoin="round"/><path d="M8 35 H78 M58 12 L84 35 L58 58" fill="none" stroke="#3dff6e" stroke-width="11" '
@@ -124,7 +136,7 @@ def main():
         "t_q": '<div class="big">¿A QUIÉN<br /><span class="hash">EMPUJARÍAS?</span></div>',
     }
     tops = "\n".join(
-        f'<div class="clip top" id="{i}" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="{8 + k % 2}">{top_html[i]}</div>'
+        f'<div class="clip top" id="{i}" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="{8 + k % 2}"><div class="card">{top_html[i]}</div></div>'
         for k, (i, a, b) in enumerate(TOP)
     )
     zoom_js = "".join(f'tl.set("#carw",{{scale:{s}}},{t:.2f});' for t, s in ZOOM)
@@ -140,6 +152,7 @@ def main():
         "{{VOICE}}": f"{VOICE}",
         "{{BROLL}}": broll,
         "{{LETTERBOX}}": letterbox,
+        "{{GAMECSS}}": gamecss,
         "{{STAMPS}}": stamps,
         "{{TOPS}}": tops,
         "{{CAPS}}": "\n".join(cap_html),
@@ -179,13 +192,8 @@ TEMPLATE = """<!doctype html>
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
-      /* the Day 2 game clips have blurred bands above and below the game: zoom past them */
-      .gb::before, .gb::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; background: #0d1b2a; }
-      .gb::before { top: -80px; height: 342px; border-bottom: 4px solid #000; }
-      .gb::after { top: 1658px; height: 342px; border-top: 4px solid #000; }
-      /* close slow shots: in their own dark frame, not stretched */
-      .rbg { z-index: 3; background: #0d1b2a; }
-      {{REPCSS}} { object-fit: contain !important; }
+      /* the Day 2 game clips fill the screen past their blurred bands (v4) */
+{{GAMECSS}}
       #b_flyw, #b_replayw { z-index: 4; }
       /* series counter */
       #badge { position: absolute; left: 60px; top: 130px; z-index: 22; padding: 14px 28px; border-radius: 20px;
@@ -206,6 +214,9 @@ TEMPLATE = """<!doctype html>
       .top .red { color: #ff3b3b; }
       .top .hash { color: #ffd23f; }
       .top .big span { display: inline-block; }
+      /* v4: the game fills the screen, so its own bubbles and ¡PUM! float up under the top text: a dark card keeps it readable */
+      .top .card { display: inline-block; padding: 16px 40px 22px; border-radius: 30px; background: rgba(8, 16, 30, 0.8);
+        box-shadow: 0 10px 30px rgba(0,0,0,.35); }
       .rules span { opacity: 0.35; }
       /* captions: one group visible at a time */
       #caps { position: absolute; left: 0; right: 0; top: 1220px; height: 220px; z-index: 30; }
