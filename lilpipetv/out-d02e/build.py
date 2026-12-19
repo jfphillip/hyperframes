@@ -38,22 +38,22 @@ GONE = W(52)  # "¿Pero qué hice?": the x100 ¡¡KABOOM!!
 BACK = W(60) - 0.05  # "¿Lo dejamos así o modificamos el empujón?": his face asks, ¿LO DEJAMOS ASÍ? on top
 PUM1 = X1 + 1.55  # ¡PUM! in g_x1 (raw 28.5)
 PUM10 = X10 + 0.75  # ¡¡KABOOM!! in g_x10 (raw 6.43, clip from 5.68)
-X100_MS = round(3.17 - (GONE - X100), 2)  # g_x100: its ¡¡KABOOM!! (raw 13.07, clip from 9.90) lands on GONE
+X100_MS = 0.0  # g_x100 (Day 1's push) is cut so its ¡PUM! lands on GONE (make_clips.py SUSPENSE)
 REAC100 = GONE + 1.3  # the whole result: ¡¡KABOOM!! ¡AAAAAAH!, Codex flies off out of sight (raw 14.37); then his hands on his head
-REPLAY = REAC100 + 0.57  # the push again at half speed
-VANISH = REPLAY + 0.24  # its ¡¡KABOOM!! (raw 13.07, clip from 12.95 at 0.5x)
+REPLAY = REAC100 + 0.57  # the push again, closer, at 0.35x
+VANISH = REPLAY + 0.44  # its ¡PUM! (raw 16.004, clip from 15.85 at 0.35x)
 
 # b-roll over the take: (id, src, start, end, media_start, object-position)
 BROLL = [
-    ("b_hook", "g_hook.mp4", 0.0, W(7) - 0.05, 0.0, "center"),  # "¿Qué pasa si multiplico por cien…": the x100 from the side charging, cut before it leaves the screen
+    ("b_hook", "g_hook.mp4", 0.0, W(7) - 0.05, 0.0, "center"),  # "¿Qué pasa si multiplico por cien…": the x100 (Day 1's push) charging, cut before the ¡PUM!
     ("b_face", "g_face.mp4", W(7) - 0.05, ID0, 0.0, "center"),  # "…la fuerza de un empujón en Roblox?": face to face, "Empújame si te atreves"
     ("b_x1", "g_x1.mp4", X1, FACE2, 0.0, "center"),  # x1: ¡PUM!, a few hexagons
     ("b_code", "g_code.mp4", CODE, X10, 0.0, "center"),  # FUERZA * MULTIPLICADOR
     ("b_x10", "g_x10.mp4", X10, REAC10, 0.0, "center"),  # x10: ¡¡KABOOM!!, Codex flies off in an arc
     ("b_reac10", "reac10.mp4", REAC10, X100, 0.6, "center 30%"),  # "¡Nada mal!": his face, half a second
-    ("b_x100", "g_x100.mp4", X100, REAC100, X100_MS, "center"),  # "Pero quise multiplicarla por 100…": push-in, music drops, the whole ¡¡KABOOM!!
+    ("b_x100", "g_x100.mp4", X100, REAC100, X100_MS, "center"),  # "Pero quise multiplicarla por 100…": Day 1's push, push-in, music drops, ¡PUM! and his flight slowed
     ("b_reac100", "reac100.mp4", REAC100, REPLAY, 9.3, "center 30%"),  # hands on his head
-    ("b_x100r", "g_x100r.mp4", REPLAY, BACK, 0.0, "center"),  # short replay at half speed: he flies off
+    ("b_x100r", "g_x100r.mp4", REPLAY, BACK, 0.0, "center"),  # short replay, closer, at 0.35x: he leaves through the top
 ]
 BADGE = (ID0, X1)  # "día 2… hasta ganar mil dólares": nothing else on top
 
@@ -126,6 +126,7 @@ def main():
         "{{PUM10}}": f"{PUM10:.2f}",
         "{{VANISH}}": f"{VANISH:.2f}",
         "{{X100}}": f"{X100:.2f}",
+        "{{REAC100}}": f"{REAC100:.2f}",
         "{{BADGE_A}}": f"{BADGE[0]:.2f}",
         "{{BADGE_B}}": f"{BADGE[1]:.2f}",
         "{{BADGE_D}}": f"{BADGE[1] - BADGE[0]:.2f}",
@@ -212,8 +213,9 @@ TEMPLATE = """<!doctype html>
         if (el.id !== "b_x100w") tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, a);
       });
       // x100: push in on the two of them while it charges (plan: "acerca la cámara"), a punch on the ¡¡KABOOM!!
-      tl.fromTo("#b_x100w", { scale: 1.0 }, { scale: 1.25, duration: {{GONE}} - {{X100}}, ease: "power1.in" }, {{X100}});
-      tl.to("#b_x100w", { scale: 1.1, duration: 0.3, ease: "power3.out" }, {{GONE}});
+      tl.fromTo("#b_x100w", { scale: 1.0 }, { scale: 1.2, duration: {{GONE}} - {{X100}}, ease: "power1.in" }, {{X100}});
+      // and back out on the ¡PUM!, so his flight to the top of the screen stays in frame
+      tl.to("#b_x100w", { scale: 1.0, duration: 0.25, ease: "power3.out" }, {{GONE}});
       // every push shakes the frame
       [["#b_x1w", {{PUM1}}, 8], ["#b_x10w", {{PUM10}}, 16], ["#b_x100w", {{GONE}}, 30], ["#b_x100rw", {{VANISH}}, 24]].forEach(([sel, t, k]) => {
         tl.fromTo(sel, { x: 0, y: 0 }, { x: k, y: -k * 0.7, duration: 0.05, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, t);
@@ -225,6 +227,9 @@ TEMPLATE = """<!doctype html>
         else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
+      // x100: after its punch, FUERZA ×100 gets out of the way while Codex flies up past it, back on his reaction
+      tl.to("#t_x100", { opacity: 0, duration: 0.12 }, {{GONE}} + 0.25);
+      tl.to("#t_x100", { opacity: 1, duration: 0.15 }, {{REAC100}});
       // the multiplier punches on the push
       [["#k1", {{PUM1}}], ["#k10", {{PUM10}}], ["#k100", {{GONE}}]].forEach(([sel, t]) => {
         tl.fromTo(sel, { scale: 1 }, { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);

@@ -10,7 +10,7 @@ limitations: "Sin métricas todavía. Lo natural de la voz se juzgó con medidas
 results: "Entregado: 26,6 s, 20,7 Mbps, -12,0 LUFS, 16 planos"
 updated: 2026-12-19
 tags: [out, roblox, tiktok, dia2, escalada, empujon]
-summary: "Día 2 con escalada ×1, ×10, ×100; v5 con el ×100 de lado de 18:23 (se ve volar), la voz a velocidad normal y la frase Día 2 regrabada"
+summary: "Día 2 con escalada ×1, ×10, ×100; v6 con el empujón del Día 1 como ×100 (Codex sale volando por arriba), la voz a velocidad normal y la frase Día 2 regrabada"
 ---
 
 # out-d02e: Día 2 "empujón ×1, ×10, ×100"
@@ -106,7 +106,25 @@ Pipe sobre v4: "Quedó bien, pero el empujón ×100 no se vio… parece como si 
   - Uniones de la frase nueva con la toma vieja: huecos de 0,10-0,11 s; nivel -14,2 LUFS contra -14,4 de la toma vieja.
   - Tira de fotogramas revisada. `critique.py` no se corrió.
 
+## v6 (19-12-2026): el ×100 es el empujón del Día 1
+
+Pipe: "¿Puedes poner el empujón del primer video del día 1, el que sale a volar Codex? Como si fuera el ×100".
+
+- **Hecho: material.** Es la grabación cruda de Studio del Día 1 (2026-12-08_22-33-08, la misma de la que salió el plano lento del Día 1):
+  - "Vi a Dios. Me dijo que no.";
+  - carga del 2 % (14,45) al 83 %;
+  - ¡PUM! "¡Llamaré a mi abogado!" a los 16,004;
+  - Codex sale derecho hacia arriba y desaparece por el borde a los 16,45.
+- **×100.**
+  - 3,02 s a velocidad normal hasta el ¡PUM!, que cae en "¿Pero qué hice?".
+  - Después, el vuelo a 0,4x.
+  - El acercamiento llega a 1,2x y en el ¡PUM! vuelve a 1,0x, para que el vuelo quepa.
+  - `FUERZA ×100` se esconde mientras Codex pasa por arriba (de GONE+0,25 a su reacción). En v5 lo tapaba al final.
+- **Repetición.** El mismo empujón, más cerrado (recorte de 360 px), a 0,35x.
+- **Gancho.** La carga de ese mismo empujón, cortada antes del ¡PUM!, para que el gancho prometa el mismo ×100.
+- **Render v6.** 25,4 s, -11,9 LUFS, pico -2,6 dBTP, 13 planos (el más largo 4,3 s). `review.py` falla solo por LUFS. Los fotogramas del vuelo están revisados: Codex se ve subiendo hasta salir por arriba.
+
 ## Pendiente
 
-- Que Pipe vea v5.
+- Que Pipe vea v6.
 - Métricas a las 24 y 48 h.

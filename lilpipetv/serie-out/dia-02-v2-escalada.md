@@ -63,7 +63,13 @@ Propuesta (sin publicar; Pipe decide):
 - **Comentario fijado:** ¿Lo dejamos en ×100 o lo subimos a ×1.000? 👀
 - **Medir a las 24 y 48 h** contra el Día 1 "destruir amistades": quedarse viendo, reproducción media, compartidos y comentarios (el comentario fijado pide opinión).
 
-## Edición hecha (out-d02e v5)
+## Edición hecha (out-d02e v6)
+
+- ×100 = el empujón del Día 1 (Pipe: "el que sale a volar Codex, como si fuera el ×100"). Primero la carga a velocidad normal, después el ¡PUM! en "¿Pero qué hice?" y el vuelo hacia arriba en cámara lenta. Después va su reacción y la repetición más cerrada a 0,35x. El gancho usa la carga de ese mismo empujón.
+- ×10 = la toma de atrás de 18:23.
+- Voz a velocidad normal. La frase "Día 2 creando un videojuego…" es la toma nueva IMG_7909.
+
+## Edición anterior (out-d02e v5)
 
 - ×100 = la toma de lado de 18:23: "¿Me extrañaron?", carga, ¡¡KABOOM!! y Codex sale volando dando vueltas. Después va su reacción y el mismo empujón a media velocidad. Pipe: "Usa la toma de 18 23", porque en 18:27 no se ve volar.
 - ×10 = la toma de atrás de 18:23.

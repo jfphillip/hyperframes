@@ -61,7 +61,7 @@
 <div class="br" id="b_codew"><video class="clip" id="b_code" src="media/g_code.mp4" muted playsinline data-start="13.10" data-duration="0.50" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_x10w"><video class="clip" id="b_x10" src="media/g_x10.mp4" muted playsinline data-start="13.60" data-duration="2.00" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_reac10w"><video class="clip" id="b_reac10" src="media/reac10.mp4" muted playsinline data-start="15.60" data-duration="0.83" data-media-start="0.6" data-track-index="1" style="object-position:center 30%"></video></div>
-<div class="br" id="b_x100w"><video class="clip" id="b_x100" src="media/g_x100.mp4" muted playsinline data-start="16.43" data-duration="4.32" data-media-start="0.15" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_x100w"><video class="clip" id="b_x100" src="media/g_x100.mp4" muted playsinline data-start="16.43" data-duration="4.32" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
 <div class="br" id="b_reac100w"><video class="clip" id="b_reac100" src="media/reac100.mp4" muted playsinline data-start="20.75" data-duration="0.57" data-media-start="9.3" data-track-index="1" style="object-position:center 30%"></video></div>
 <div class="br" id="b_x100rw"><video class="clip" id="b_x100r" src="media/g_x100r.mp4" muted playsinline data-start="21.32" data-duration="1.68" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
       <div class="clip" id="badge" data-start="3.93" data-duration="4.07" data-track-index="10">DÍA 02 · OUT! · <span>$0</span> / $1.000</div>
@@ -102,10 +102,11 @@
         if (el.id !== "b_x100w") tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, a);
       });
       // x100: push in on the two of them while it charges (plan: "acerca la cámara"), a punch on the ¡¡KABOOM!!
-      tl.fromTo("#b_x100w", { scale: 1.0 }, { scale: 1.25, duration: 19.45 - 16.43, ease: "power1.in" }, 16.43);
-      tl.to("#b_x100w", { scale: 1.1, duration: 0.3, ease: "power3.out" }, 19.45);
+      tl.fromTo("#b_x100w", { scale: 1.0 }, { scale: 1.2, duration: 19.45 - 16.43, ease: "power1.in" }, 16.43);
+      // and back out on the ¡PUM!, so his flight to the top of the screen stays in frame
+      tl.to("#b_x100w", { scale: 1.0, duration: 0.25, ease: "power3.out" }, 19.45);
       // every push shakes the frame
-      [["#b_x1w", 9.55, 8], ["#b_x10w", 14.35, 16], ["#b_x100w", 19.45, 30], ["#b_x100rw", 21.56, 24]].forEach(([sel, t, k]) => {
+      [["#b_x1w", 9.55, 8], ["#b_x10w", 14.35, 16], ["#b_x100w", 19.45, 30], ["#b_x100rw", 21.76, 24]].forEach(([sel, t, k]) => {
         tl.fromTo(sel, { x: 0, y: 0 }, { x: k, y: -k * 0.7, duration: 0.05, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, t);
       });
       // top texts pop in and out
@@ -115,6 +116,9 @@
         else tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, a);
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
+      // x100: after its punch, FUERZA ×100 gets out of the way while Codex flies up past it, back on his reaction
+      tl.to("#t_x100", { opacity: 0, duration: 0.12 }, 19.45 + 0.25);
+      tl.to("#t_x100", { opacity: 1, duration: 0.15 }, 20.75);
       // the multiplier punches on the push
       [["#k1", 9.55], ["#k10", 14.35], ["#k100", 19.45]].forEach(([sel, t]) => {
         tl.fromTo(sel, { scale: 1 }, { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
