@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-12-14. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-19. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.
@@ -84,7 +84,7 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 | Tipo | Conf. | Actualizado | Entrada                                                              | Resumen                                                                                                                                    |
 | ---- | ----- | ----------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)         | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                                            |
-| P    | alta  | 2026-12-12  | [look-brillante](knowledge/user-preferences/look-brillante.md)       | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                          |
+| P    | alta  | 2026-12-19  | [look-brillante](knowledge/user-preferences/look-brillante.md)       | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                          |
 | P    | media | 2026-12-14  | [pantalla-completa](knowledge/user-preferences/pantalla-completa.md) | El juego llena la pantalla del celular; nada de franjas oscuras ni bandas borrosas arriba y abajo                                          |
 | P    | alta  | 2026-12-12  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md)   | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
 | P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)         | Referencias = estilo visual; temas = skill + investigación                                                                                 |

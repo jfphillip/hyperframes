@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
-"""Convert an iPhone HDR (HLG) take to SDR with its real colors: no brightening, no color filters.
+"""Convert an iPhone HDR (HLG) take to SDR with the color the iPhone shows: no extra filters.
 
-    python3 tools/hdr_to_sdr.py IMG_7770.mov out-d01c/media/billete.mp4
+    python3 tools/hdr_to_sdr.py IMG_7798.mov out-d01d/media/IMG_7798.mp4            # room takes (default: iphone)
+    python3 tools/hdr_to_sdr.py IMG_7770.mov out-d01c/media/billete.mp4 --curve hable  # bright close highlights
 
-Pipe's rule (knowledge/user-preferences/look-brillante.md): his skin and objects keep the color he sees.
+Pipe's rule (knowledge/user-preferences/look-brillante.md): his skin and objects keep the color he sees on the iPhone.
 - Without a tone map the HLG file looks grey and dull ("opaco", 2026-12-11).
-- With `tonemap=mobius:desat=0` and npl=203 it looked too bright, orange skin, washed-out $20 bill (2026-12-12).
-- This recipe (npl=100, hable, default highlight desaturation) keeps skin natural and the bill green and white.
-Files that are already SDR are copied through a plain re-encode.
+- `tonemap=mobius:desat=0`, npl=203, on the $20 bill takes: too bright, orange skin, washed-out bill (2026-12-12).
+  `hable`, npl=100, fixed that take.
+- `hable`, npl=100, on a room take (IMG_7798): "otra vez estás poniendo el color opaco, usa el color normal del
+  iPhone" (2026-12-19). Hable flattens the mid-tones: grey walls, dull skin.
+- The takes carry Dolby Vision 8.4 metadata (the iPhone's own per-scene mapping). Rendered with it (libplacebo,
+  apply_dolbyvision) the room take comes out bright, with white walls, close to `iphone` below; libplacebo itself
+  is not usable here (software Vulkan draws stripes). `iphone` = BT.2408 reference white (203 nits) to SDR white,
+  mobius roll-off with its default highlight desaturation.
+Files that are already SDR (an iPhone export) are only re-encoded: that is already the iPhone's color.
 """
 
 import json
 import subprocess
 import sys
 
-VF_HDR = (
-    "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable,"
-    "zscale=t=bt709:m=bt709:r=tv:d=error_diffusion,format=yuv420p,scale=1080:1920,setsar=1"
-)
+CURVES = {"iphone": (203, "mobius"), "hable": (100, "hable")}
+
+
+def vf_hdr(curve):
+    npl, tm = CURVES[curve]
+    return (
+        f"zscale=t=linear:npl={npl},format=gbrpf32le,zscale=p=bt709,tonemap=tonemap={tm},"
+        "zscale=t=bt709:m=bt709:r=tv:d=error_diffusion,format=yuv420p,scale=1080:1920,setsar=1"
+    )
 VF_SDR = "scale=1080:1920,setsar=1,format=yuv420p"
 
 
@@ -31,17 +43,24 @@ def is_hdr(path):
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    curve = "iphone"
+    if "--curve" in args:
+        k = args.index("--curve")
+        curve = args[k + 1]
+        del args[k : k + 2]
+    if len(args) != 2 or curve not in CURVES:
         sys.exit(__doc__)
-    src, dst = sys.argv[1], sys.argv[2]
-    vf = VF_HDR if is_hdr(src) else VF_SDR
+    src, dst = args
+    hdr = is_hdr(src)
+    vf = vf_hdr(curve) if hdr else VF_SDR
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", src, "-map", "0:v:0", "-map", "0:a:0?", "-vf", vf,
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
          "-c:v", "libx264", "-crf", "17", "-preset", "fast", "-r", "30", "-c:a", "aac", "-b:a", "192k", dst],
         check=True,
     )
-    print(f"{dst}: {'HDR tone-mapped (hable, npl=100)' if vf == VF_HDR else 'SDR re-encoded'}")
+    print(f"{dst}: {f'HDR tone-mapped ({curve})' if hdr else 'SDR re-encoded'}")
 
 
 if __name__ == "__main__":

@@ -54,3 +54,9 @@ summary: "Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el fra
 - Con el juego más grande, los globos y el ¡PUM! del juego suben hasta el texto de arriba. Ahora ese texto va sobre una tarjeta oscura redondeada. Probé bajar el juego 100 px, pero deja ver una banda borrosa fina arriba, así que no se usó.
 - Preferencia guardada en `knowledge/user-preferences/pantalla-completa.md` (confianza media, una sola reacción).
 - Render v4: 23,0 s, 19,5 Mbps, -12,0 LUFS, pico -3,0 dBTP, 16 planos (media 1,44 s, el más largo 4,2 s); sin congelados, negro ni silencios. Luminancia media 130,4, contra 112,6 en la v3. El aviso de sombras desapareció. Queda el aviso de bordes 0,675, que viene de la habitación de la toma. `review.py` falla solo por LUFS (excepción de Pipe). Fotogramas revisados: el juego llena la pantalla, el jugador y Codex quedan dentro y el texto de arriba se lee sobre su tarjeta.
+
+## v5 (feedback de Pipe del 19-12-2026)
+
+- "Corrige el color. Otra vez estás poniendo el color opaco, usa el color normal del iPhone del video." La toma (IMG_7798), las reacciones (IMG_7772) y la compu (IMG_7771) se pasaron de nuevo con `tools/hdr_to_sdr.py` en el modo nuevo por defecto, `iphone` (mobius, npl=203). El billete se queda con hable, que Pipe aprobó el 12-12. Los cortes no cambian.
+- Evidencia: las tomas traen Dolby Vision 8.4 (el mapeo del iPhone). Renderizadas con él (libplacebo) salen con paredes blancas, cerca de mobius 203. Con hable salían grises. libplacebo no sirve aquí, porque con Vulkan por software dibuja franjas.
+- Render v5: 23,0 s, -12,0 LUFS, pico -3,0 dBTP, 16 planos, luminancia media 131,7 (v4: 130,4; la cara y las paredes son lo que cambia). `review.py` falla solo por LUFS (excepción de Pipe).
