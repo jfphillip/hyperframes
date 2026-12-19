@@ -34,14 +34,17 @@ CODE = W(40) - 0.05  # "Así que multipliqué": half a second of the multiplier 
 X10 = CODE + 0.5
 REAC10 = W(47) - 0.05  # "¡Nada mal!"
 X100 = W(49) - 0.05  # "Pero quise multiplicarla por 100…"
-GONE = W(54)  # "¿Pero qué hice?": Codex disappears in one frame (raw 53.29)
+GONE = W(54)  # "¿Pero qué hice?": the x100 ¡¡KABOOM!! from behind
 END = W(57) - 0.05  # "Imagínate jugar esto con amigos"
 BACK = W(62) - 0.05  # "¿Lo dejamos así…?": Codex is back, "Vi a Dios. Me dijo que no."
 PUM1 = X1 + 1.55  # ¡PUM! in g_x1 (raw 28.5)
-X10_MS = 0.09
+X10_MS = 0.35  # v2: the voice has no pauses, so the x10 starts nearer its ¡MÁXIMO!
 PUM10 = X10 + 1.57 - X10_MS  # ¡¡KABOOM!! in g_x10 (raw 6.42)
-X100_MS = round(2.69 - 0.6, 2)  # g_x100: Codex gone at 2.69 s of the clip
-PUM_AGAIN = END + 1.05  # ¡¡KABOOM!! in g_again (raw 13.0)
+FAR_MS = round(23.10 - 19.5 - (GONE - X100), 2)  # g_far starts at raw 19.5: its ¡¡KABOOM!! (raw 23.10) lands on GONE
+REAC100 = GONE + 0.9  # Codex flies off behind the player and is gone (raw 24.15), then his hands on his head
+AGAIN = END + 0.85
+AGAIN_MS = 0.3
+PUM_AGAIN = AGAIN + 1.05 - AGAIN_MS  # ¡¡KABOOM!! in g_again (raw 13.0)
 
 # b-roll over the take: (id, src, start, end, media_start, object-position)
 BROLL = [
@@ -50,12 +53,10 @@ BROLL = [
     ("b_x1", "g_x1.mp4", X1, FACE2, 0.0, "center"),  # x1: ¡PUM!, Codex flies a little
     ("b_code", "g_code.mp4", CODE, X10, 0.0, "center"),  # FUERZA * MULTIPLICADOR
     ("b_x10", "g_x10.mp4", X10, REAC10, X10_MS, "center"),  # x10: ¡¡KABOOM!!, gone upwards
-    ("b_reac10", "reac10.mp4", REAC10, REAC10 + 0.85, 0.6, "center 30%"),  # "¡Nada mal!": his face
-    ("b_x10slow", "g_x10slow.mp4", REAC10 + 0.85, X100, 0.0, "center"),  # the x10 again at 0.4x
-    ("b_far", "g_far.mp4", X100, GONE - 0.6, 0.0, "center"),  # "Pero quise multiplicarla por 100…": far shot, slow push-in
-    ("b_x100", "g_x100.mp4", GONE - 0.6, GONE + 0.5, X100_MS, "center"),  # music drops; side angle, Codex gone in one frame
-    ("b_reac100", "reac100.mp4", GONE + 0.5, END, 9.3, "center 30%"),  # hands on his head
-    ("b_again", "g_again.mp4", END, BACK, 0.0, "center"),  # "Hoy no me caigo. Lo juré." ¡¡KABOOM!!
+    ("b_reac10", "reac10.mp4", REAC10, X100, 0.6, "center 30%"),  # "¡Nada mal!": his face (v2: no slow replay, the voice runs on)
+    ("b_far", "g_far.mp4", X100, REAC100, FAR_MS, "center"),  # "Pero quise multiplicarla por 100…": from behind, push-in, ¡¡KABOOM!!, Codex flies off
+    ("b_reac100", "reac100.mp4", REAC100, AGAIN, 9.3, "center 30%"),  # hands on his head
+    ("b_again", "g_again.mp4", AGAIN, BACK, AGAIN_MS, "center"),  # "Hoy no me caigo. Lo juré." ¡¡KABOOM!!
     ("b_back", "g_back.mp4", BACK, VOICE, 0.0, "center"),  # "Vi a Dios. Me dijo que no."
 ]
 BADGE = (ID0, X1)  # "día 2… hasta ganar mil dólares": nothing else on top
@@ -64,9 +65,9 @@ BADGE = (ID0, X1)  # "día 2… hasta ganar mil dólares": nothing else on top
 TOP = [
     ("t_hook", 0.0, ID0),  # EMPUJÓN ×100, from frame 0
     ("t_x1", X1, CODE),  # FUERZA ×1
-    ("t_x10", CODE, X100),  # FUERZA ×10
-    ("t_x100", X100, GONE + 0.5),  # FUERZA ×100
-    ("t_q", GONE + 0.5, BACK + 0.3),  # ¿LO DEJAMOS ASÍ? leaves so Codex's "Vi a Dios. Me dijo que no." reads (it sits under the card)
+    ("t_x10", CODE - 0.3, X100),  # FUERZA ×10 (v2: 0.3 s early to stay 3 s now the voice has no pauses)
+    ("t_x100", X100, X100 + 3.0),  # FUERZA ×100
+    ("t_q", X100 + 3.0, BACK + 0.38),  # ¿LO DEJAMOS ASÍ? leaves so Codex's "Vi a Dios. Me dijo que no." reads (it sits under the card)
 ]
 NEG = {54, 55, 56}  # "¿Pero qué hice?": big
 POS = {47, 48}  # "¡Nada mal!"
@@ -219,7 +220,7 @@ TEMPLATE = """<!doctype html>
       // Codex disappears: white flash
       tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, {{GONE}});
       // every push shakes the frame
-      [["#b_x1w", {{PUM1}}, 8], ["#b_x10w", {{PUM10}}, 16], ["#b_x100w", {{GONE}}, 30], ["#b_againw", {{PUM_AGAIN}}, 16]].forEach(([sel, t, k]) => {
+      [["#b_x1w", {{PUM1}}, 8], ["#b_x10w", {{PUM10}}, 16], ["#b_farw", {{GONE}}, 30], ["#b_againw", {{PUM_AGAIN}}, 16]].forEach(([sel, t, k]) => {
         tl.fromTo(sel, { x: 0, y: 0 }, { x: k, y: -k * 0.7, duration: 0.05, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, t);
       });
       // top texts pop in and out

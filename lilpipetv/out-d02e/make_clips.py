@@ -23,7 +23,7 @@ W, H, Y = 431, 766, 222
 # name: (recording, start, seconds of source, crop centre x, speed)
 CLIPS = {
     "g_hook": ("x100", 51.40, 1.86, 970, 1.0),  # side angle: charging to ¡MÁXIMO!, cut just before Codex disappears
-    "g_far": ("x100", 21.0, 2.07, 870, 1.0),  # far shot of the x100: charging to ¡MÁXIMO!, cut before the ¡¡KABOOM!!
+    "g_far": ("x100", 19.5, 5.0, 870, 1.0),  # the x100 from behind: charge, ¡MÁXIMO!, ¡¡KABOOM!! (23.10), Codex flies off and is gone (24.15)
     "g_face": ("x100", 46.0, 1.85, 950, 1.0),  # "Empújame si te atreves": face to face
     "g_x1": ("x1", 26.95, 2.5, 880, 1.0),  # charge, ¡PUM!, Codex flies a little (28.5)
     "g_code": ("code", 4.4, 0.6, 1245, 1.0),  # "FUERZA ... * MULTIPLICADOR" in the code

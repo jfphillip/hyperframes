@@ -38,9 +38,8 @@ S.thwip(B.PUM10 + 0.02)
 S.whoosh(B.PUM10 + 0.05, 0.5)
 S.pluck(W(47), 1568)  # "¡Nada mal!"
 S.pluck(W(47) + 0.07, 2093)
-S.rewind(B.REAC10 + 0.8, 0.1)
-S.whoosh(B.REAC10 + 0.85, 0.9)
-# x100: the wait, then Codex gone in one frame
+S.whoosh(B.X100 - 0.05, 0.6)
+# x100: the wait, then ¡¡KABOOM!! from behind and Codex flies off
 S.pop(B.X100 + 0.05, 1200)
 S.drone(B.X100 + 0.3, B.GONE - B.X100 - 0.3)
 S.boom(B.GONE, 1.0)
@@ -52,7 +51,7 @@ S.boing(B.GONE + 0.55)
 S.boom(B.PUM_AGAIN, 0.8)
 S.thwip(B.PUM_AGAIN + 0.02)
 S.sparkle(B.BACK + 0.1)
-S.pop(B.END, 900)
+S.pop(B.AGAIN, 900)
 S.save(str(HERE / "media" / "sfx.wav"))
 
 f0, f1, back = B.GONE - 0.9, B.GONE - 0.6, B.GONE  # out just before the x100 push, back with it

@@ -4,9 +4,11 @@
     python3 make_voice.py
 
 media/guion.mp4 is IMG_7878 as Pipe exported it from the iPhone (SDR, 720x1280, already the iPhone's color: only
-re-encoded). One take of the whole script with pauses between lines: every spoken run is kept with the cut
-settings Pipe approved (always talking, gaps under 0.1 s), minus the false starts in SKIP (each run was
-transcribed on its own to find them). Writes media/aroll.mp4 (1.1x), media/aroll_1x.mp4 and cuts.json.
+re-encoded). One take of the whole script with pauses between lines: every spoken run is kept, minus the false
+starts in SKIP (each run was transcribed on its own to find them). v2 (Pipe, 2026-12-19: "que mi voz suene
+inmediato al finalizar la oración"): threshold -42 dB, not -48, so breaths and soft noise between -48 and -42 dB
+are no longer voice (1.3 s after "por 10", a tail after "¿Pero qué hice?"), and 0.02 s / 0.04 s around each run:
+about 0.05 s between lines at 1.1x. Writes media/aroll.mp4 (1.1x), media/aroll_1x.mp4 and cuts.json.
 """
 
 import json
@@ -18,7 +20,7 @@ import numpy as np
 HERE = Path(__file__).parent
 SRC = HERE / "media" / "guion.mp4"
 SPEED, FPS = 1.1, 30
-TH, MINGAP, KEEP_BEFORE, KEEP_AFTER = -48, 0.08, 0.03, 0.07
+TH, MINGAP, KEEP_BEFORE, KEEP_AFTER = -42, 0.08, 0.02, 0.04
 # false starts in the take, cut whole: (source start, source end, what he said)
 SKIP = [
     (0.0, 2.95, "room noise before he starts (about -54 dB)"),

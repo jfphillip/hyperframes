@@ -65,7 +65,7 @@ Propuesta (sin publicar; Pipe decide):
 
 ## Edición hecha (out-d02e)
 
-- Voz: la toma de corrido cortada por tramos a 1,1x, 26,5 s. Se quitaron el arranque en falso ("Esto es día 2 creando un juego en Roblox") y "Coméntame ya mismo" (el plan termina en la pregunta).
+- Voz: la toma de corrido cortada por tramos a 1,1x. En v2 queda sin pausas entre frases (pedido de Pipe), 23,7 s. Se quitaron el arranque en falso ("Esto es día 2 creando un juego en Roblox") y "Coméntame ya mismo" (el plan termina en la pregunta).
 - La única diferencia con el guion es que Pipe dice "¿Lo dejamos así o modificamos el empujón?". Se dejó.
-- El ×100 no tiene trayectoria visible: Codex desaparece en un solo fotograma (raw 53,29 s del ángulo lateral). Se muestra tal cual con un destello blanco, y la música se corta 0,6 s antes. La búsqueda queda para otro video.
+- El ×100 (v2, pedido de Pipe) es la toma de atrás: carga, ¡MÁXIMO! y ¡¡KABOOM!! en "¿Pero qué hice?", con destello blanco y la música cortada 0,6 s antes. Codex sale disparado detrás del personaje y desaparece; no se ve una trayectoria larga. El gancho sigue con el ángulo lateral, cortado antes del resultado.
 - Cierre: otro ×10 ("Hoy no me caigo. Lo juré.") y Codex que vuelve con "Vi a Dios. Me dijo que no.".
