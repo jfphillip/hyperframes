@@ -63,6 +63,43 @@ Propuesta (sin publicar; Pipe decide):
 - **Comentario fijado:** ¿Lo dejamos en ×100 o lo subimos a ×1.000? 👀
 - **Medir a las 24 y 48 h** contra el Día 1 "destruir amistades": quedarse viendo, reproducción media, compartidos y comentarios (el comentario fijado pide opinión).
 
+## Edición hecha (out-d02e v4)
+
+- Grabaciones, según Pipe:
+  - 18:07: ×1, unos pocos hexágonos.
+  - 18:18: el código.
+  - 18:23: ×10, Codex vuela lejos en arco.
+  - 18:27: ×100, sale de la pantalla. Tres intentos: de atrás a carga completa con ¡¡KABOOM!!, de lado (desaparece entre dos fotogramas) y de atrás al 0 %.
+- Voz a 1,27x (6,4 sílabas por segundo, como su video de referencia), 21,3 s. Solo se cortan pausas, sin partir frases. Se quitaron:
+  - el arranque en falso;
+  - ruido suave después de "por 10" y de "¿Pero qué hice?";
+  - "Coméntame ya mismo".
+- Gancho: ×100 de lado cargando, cortado un fotograma antes de que salga de la pantalla.
+- ×100:
+  - de atrás, con acercamiento y la música abajo;
+  - el resultado completo (¡¡KABOOM!!, "¡Llamaré a mi abogado!", desaparece) en "¿Pero qué hice?";
+  - su reacción;
+  - la repetición breve de lado, donde sale de la pantalla.
+- Cierre: Pipe a cámara preguntando, con `¿LO DEJAMOS ASÍ?` arriba.
+
+## Cómo lo voy a editar (reglas de Pipe que siguen valiendo)
+
+- El juego llena la pantalla del celular, sin franjas (`knowledge/user-preferences/pantalla-completa.md`). Si las grabaciones son de la ventana de Studio, se recorta por clip para que los dos personajes queden dentro.
+- Color original de las tomas del iPhone (`tools/hdr_to_sdr.py`), sin aclarar. Voz a -12 LUFS, cortada sin pausas ni frases repetidas (transcribir por tramos).
+- Arriba, un texto a la vez. `EMPUJÓN ×100`, `FUERZA ×1/×10/×100` y `¿LO DEJAMOS ASÍ?` duran lo que su parte (2-4 s), menos que los 3 s de la regla de Pipe en algunos casos. Para no romper la regla, `FUERZA ×N` irá como un sello sobre el juego (como ERROR en el Día 1), y arriba quedará un solo texto más largo.
+- El texto de arriba va sobre una tarjeta oscura, porque el juego a pantalla completa pone sus globos y ¡PUM! en esa zona.
+- Subtítulos sin repetir lo que ya dice el texto de arriba.
+- Termina en la voz.
+
+## Publicación
+
+Propuesta (sin publicar; Pipe decide):
+
+- **Título:** ¿Qué pasa si multiplico por 100 un empujón en Roblox? 💀
+- **Descripción:** DÍA 2 | Estoy creando un videojuego para destruir amistades en Roblox sin saber programar. Hoy probé el empujón ×1, ×10 y ×100. Meta: $1.000 antes del 31 de marzo. El juego se llama OUT! #Roblox #Gaming #IA #OUTGame #LilPipeTV
+- **Comentario fijado:** ¿Lo dejamos en ×100 o lo subimos a ×1.000? 👀
+- **Medir a las 24 y 48 h** contra el Día 1 "destruir amistades": quedarse viendo, reproducción media, compartidos y comentarios (el comentario fijado pide opinión).
+
 ## Edición hecha (out-d02e v3)
 
 - Grabaciones, según Pipe:

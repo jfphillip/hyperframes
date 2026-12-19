@@ -22,7 +22,7 @@ import numpy as np
 
 HERE = Path(__file__).parent
 SRC = HERE / "media" / "guion.mp4"
-SPEED, FPS = 1.1, 30
+SPEED, FPS = 1.27, 30  # v4: his Day 2 read is slow (5.6 syllables/s at 1.1x); his reference cut runs 6.4
 TH = -42  # voice; his breaths and soft room noise sit between -48 and -42 dB, the room itself near -54
 PAUSE = 0.25  # only a pause this long or longer is cut; shorter dips inside a phrase stay as he said them
 EDGE_TH, EDGE_MAX = -52, 0.12  # each kept run grows outwards while above -52 dB, up to 0.12 s: soft "s" and word tails
@@ -102,7 +102,7 @@ def main():
     (tmp / "list.txt").unlink()
     tmp.rmdir()
     (HERE / "cuts.json").write_text(json.dumps(cuts))
-    print(f"{len(cuts)} runs, voice {t:.2f} s at 1x, {t / SPEED:.2f} s at 1.1x")
+    print(f"{len(cuts)} runs, voice {t:.2f} s at 1x, {t / SPEED:.2f} s at {SPEED}x")
 
 
 if __name__ == "__main__":

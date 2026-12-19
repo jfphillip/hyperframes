@@ -6,12 +6,12 @@
 The recordings are the whole Studio window (1920x1080, 60 fps); the game view is x 198-1566, y 218-991.
 Each clip is a 9:16 crop of the full height of the game view (431x766, inset off its blue outline), centred
 on the player and Codex, scaled to 1080x1920 (Pipe: the game fills the phone screen, no bars). Which
-recording is which push, from Pipe (2026-12-19, "Codex se va a volar lejos es ×100, ×10 es cuando lo empujo
-fuera, el normal solo unos pocos hexágonos"):
+recording is which push, from Pipe (2026-12-19, after two wrong guesses: "el ×100 es cuando sale a volar fuera de
+la pantalla"; he re-sent 18-27-28 as "el ×100" and 18-23-39 as "el ×10", byte-identical to the first uploads):
   18-07-49  x1: ¡PUM!, Codex slides a few hexagons          18-18-49  code: the force multiplier
-  18-27-28  x10: Codex pushed off the island (far shot from behind, side angle), "Vi a Dios. Me dijo que no."
-  18-23-39  x100, his two takes: from behind in third person (¡¡KABOOM!! 6.43) and from the side
-            ("Hoy no me caigo. Lo juré.", ¡¡KABOOM!! ¡AAAAAAH! 13.07): Codex flies off into the sky
+  18-23-39  x10: from behind (¡¡KABOOM!! 6.43) and from the side (13.07): Codex flies off in an arc
+  18-27-28  x100, three tries: from behind at full charge (¡¡KABOOM!! 23.10, "¡Llamaré a mi abogado!", gone
+            24.15), from the side (gone between two frames at 53.29: off the screen), from behind at 0% (72.9)
 """
 
 import subprocess
@@ -20,17 +20,17 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 REC = {"x1": "3d74d0b8-2026-12-18_18-07-49.mkv", "code": "5b6af85e-2026-12-18_18-18-49.mkv",
-       "x10": "5d5c96bb-2026-12-18_18-27-28.mkv", "x100": "d74e2d69-2026-12-18_18-23-39.mkv"}
+       "x10": "d74e2d69-2026-12-18_18-23-39.mkv", "x100": "5d5c96bb-2026-12-18_18-27-28.mkv"}
 W, H, Y = 431, 766, 222
 # name: (recording, start, seconds of source, crop centre x, speed)
 CLIPS = {
-    "g_hook": ("x100", 11.20, 1.85, 900, 1.0),  # x100 from the side: "Hoy no me caigo. Lo juré.", charge to ¡MÁXIMO!, cut before the ¡¡KABOOM!!
-    "g_face": ("x10", 46.0, 1.85, 950, 1.0),  # "Empújame si te atreves": face to face
+    "g_hook": ("x100", 51.70, 1.57, 970, 1.0),  # x100 from the side: charge to ¡MÁXIMO!, cut just before Codex leaves the screen
+    "g_face": ("x100", 46.0, 1.55, 950, 1.0),  # "Empújame si te atreves": face to face
     "g_x1": ("x1", 26.95, 2.5, 880, 1.0),  # charge, ¡PUM!, Codex slides a few hexagons (28.5)
     "g_code": ("code", 4.4, 0.6, 1245, 1.0),  # "FUERZA ... * MULTIPLICADOR" in the code
-    "g_x10": ("x10", 22.10, 2.1, 870, 1.0),  # x10 from behind: ¡MÁXIMO!, ¡¡KABOOM!! (23.10), "¡Llamaré a mi abogado!", pushed off
-    "g_x100a": ("x100", 3.50, 4.10, 870, 1.0),  # x100 from behind: charge 4% to ¡MÁXIMO!, ¡¡KABOOM!! (6.43), Codex flies off far
-    "g_x100b": ("x100", 12.80, 1.75, 900, 1.0),  # x100 again from the side: ¡MÁXIMO!, ¡¡KABOOM!! ¡AAAAAAH! (13.07), flies off
+    "g_x10": ("x10", 5.68, 1.6, 870, 1.0),  # x10 from behind: 70% to ¡MÁXIMO!, ¡¡KABOOM!! (6.43), Codex flies off in an arc
+    "g_x100": ("x100", 20.60, 3.70, 870, 1.0),  # x100 from behind at full charge: ¡MÁXIMO!, ¡¡KABOOM!! (23.10), gone (24.15)
+    "g_x100r": ("x100", 52.90, 1.30, 970, 1.0),  # x100 again from the side: ¡MÁXIMO!, gone off the screen (53.29)
 }
 
 

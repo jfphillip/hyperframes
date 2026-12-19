@@ -39,18 +39,17 @@ S.whoosh(B.PUM10 + 0.05, 0.5)
 S.pluck(W(47), 1568)  # "¡Nada mal!"
 S.pluck(W(47) + 0.07, 2093)
 S.whoosh(B.X100 - 0.05, 0.6)
-# x100: the wait, then ¡¡KABOOM!! from behind, Codex flies off; the side take repeats it
+# x100: the wait, the whole ¡¡KABOOM!!, then the replay from the side where he leaves the screen
 S.pop(B.X100 + 0.05, 1200)
 S.drone(B.X100 + 0.3, B.GONE - B.X100 - 0.3)
 S.boom(B.GONE, 1.0)
 S.thwip(B.GONE + 0.01)
 S.zap(B.GONE + 0.02)
 S.whoosh(B.GONE + 0.05, 0.9)
-S.rewind(B.X100B - 0.12, 0.12)  # the replay
-S.boom(B.PUM_B, 0.9)
-S.thwip(B.PUM_B + 0.02)
-S.whoosh(B.PUM_B + 0.05, 0.9)
 S.boing(B.REAC100 + 0.1)
+S.rewind(B.REPLAY - 0.12, 0.12)
+S.boom(B.VANISH, 0.8)
+S.whoosh(B.VANISH + 0.01, 0.7)
 S.pop(B.BACK, 900)
 S.save(str(HERE / "media" / "sfx.wav"))
 

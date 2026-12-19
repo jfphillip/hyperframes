@@ -14,8 +14,6 @@
       #carw { position: absolute; inset: 0; transform-origin: 540px 640px; }
       #carw video, .br video { width: 1080px; height: 1920px; object-fit: cover; display: block; }
       .br { position: absolute; inset: 0; z-index: 2; }
-      /* white flash where Codex disappears */
-      #flash { z-index: 19; background: #fff; opacity: 0; }
       /* series counter */
       #badge { position: absolute; left: 60px; top: 130px; z-index: 22; padding: 14px 28px; border-radius: 20px;
         background: rgba(0,0,0,.72); color: #fff; font-size: 46px; opacity: 0; }
@@ -50,30 +48,29 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="24.606" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.312" data-width="1080" data-height="1920">
       <div id="carw">
         <video class="clip" id="aroll" src="media/aroll.mp4" playsinline data-has-audio="true" data-volume="1"
-          data-start="0" data-duration="24.606" data-track-index="0"></video>
+          data-start="0" data-duration="21.312" data-track-index="0"></video>
       </div>
-      <audio class="clip" id="music" src="media/music.wav" data-start="0" data-duration="24.606" data-volume="0.15" data-track-index="6"></audio>
-      <audio class="clip" id="sfx" src="media/sfx.wav" data-start="0" data-duration="24.606" data-volume="0.35" data-track-index="7"></audio>
-<div class="br" id="b_hookw"><video class="clip" id="b_hook" src="media/g_hook.mp4" muted playsinline data-start="0.00" data-duration="1.80" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_facew"><video class="clip" id="b_face" src="media/g_face.mp4" muted playsinline data-start="1.80" data-duration="1.77" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_x1w"><video class="clip" id="b_x1" src="media/g_x1.mp4" muted playsinline data-start="8.85" data-duration="2.42" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_codew"><video class="clip" id="b_code" src="media/g_code.mp4" muted playsinline data-start="13.49" data-duration="0.50" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_x10w"><video class="clip" id="b_x10" src="media/g_x10.mp4" muted playsinline data-start="13.99" data-duration="1.77" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_reac10w"><video class="clip" id="b_reac10" src="media/reac10.mp4" muted playsinline data-start="15.76" data-duration="0.71" data-media-start="0.6" data-track-index="1" style="object-position:center 30%"></video></div>
-<div class="br" id="b_x100aw"><video class="clip" id="b_x100a" src="media/g_x100a.mp4" muted playsinline data-start="16.47" data-duration="3.80" data-media-start="0.13" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_x100bw"><video class="clip" id="b_x100b" src="media/g_x100b.mp4" muted playsinline data-start="20.27" data-duration="1.47" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
-<div class="br" id="b_reac100w"><video class="clip" id="b_reac100" src="media/reac100.mp4" muted playsinline data-start="21.74" data-duration="0.77" data-media-start="9.3" data-track-index="1" style="object-position:center 30%"></video></div>
-      <div class="clip full" id="flash" data-start="19.27" data-duration="0.3" data-track-index="15"></div>
-      <div class="clip" id="badge" data-start="3.57" data-duration="5.28" data-track-index="10">DÍA 02 · OUT! · <span>$0</span> / $1.000</div>
-<div class="clip top" id="t_hook" data-start="0.00" data-duration="3.57" data-track-index="8"><div class="card"><div class="big">EMPUJÓN<br /><span class="red">×100</span></div></div></div>
-<div class="clip top" id="t_x1" data-start="8.85" data-duration="4.59" data-track-index="9"><div class="card"><div class="big">FUERZA <span class="hash" id="k1">×1</span></div></div></div>
-<div class="clip top" id="t_x10" data-start="13.44" data-duration="3.03" data-track-index="8"><div class="card"><div class="big">FUERZA <span class="hash" id="k10">×10</span></div></div></div>
-<div class="clip top" id="t_x100" data-start="16.47" data-duration="3.00" data-track-index="9"><div class="card"><div class="big">FUERZA <span class="red" id="k100">×100</span></div></div></div>
-<div class="clip top" id="t_q" data-start="21.59" data-duration="3.02" data-track-index="8"><div class="card"><div class="big">¿LO DEJAMOS<br /><span class="hash">ASÍ?</span></div></div></div>
-      <div id="caps" class="clip" data-start="0" data-duration="24.606" data-track-index="5" data-track-kind="captions">
+      <audio class="clip" id="music" src="media/music.wav" data-start="0" data-duration="21.312" data-volume="0.15" data-track-index="6"></audio>
+      <audio class="clip" id="sfx" src="media/sfx.wav" data-start="0" data-duration="21.312" data-volume="0.35" data-track-index="7"></audio>
+<div class="br" id="b_hookw"><video class="clip" id="b_hook" src="media/g_hook.mp4" muted playsinline data-start="0.00" data-duration="1.57" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_facew"><video class="clip" id="b_face" src="media/g_face.mp4" muted playsinline data-start="1.57" data-duration="1.52" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_x1w"><video class="clip" id="b_x1" src="media/g_x1.mp4" muted playsinline data-start="7.66" data-duration="1.99" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_codew"><video class="clip" id="b_code" src="media/g_code.mp4" muted playsinline data-start="11.67" data-duration="0.50" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_x10w"><video class="clip" id="b_x10" src="media/g_x10.mp4" muted playsinline data-start="12.17" data-duration="1.47" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_reac10w"><video class="clip" id="b_reac10" src="media/reac10.mp4" muted playsinline data-start="13.64" data-duration="0.66" data-media-start="0.6" data-track-index="1" style="object-position:center 30%"></video></div>
+<div class="br" id="b_x100w"><video class="clip" id="b_x100" src="media/g_x100.mp4" muted playsinline data-start="14.30" data-duration="3.59" data-media-start="0.11" data-track-index="1" style="object-position:center"></video></div>
+<div class="br" id="b_reac100w"><video class="clip" id="b_reac100" src="media/reac100.mp4" muted playsinline data-start="17.88" data-duration="0.57" data-media-start="9.3" data-track-index="1" style="object-position:center 30%"></video></div>
+<div class="br" id="b_x100rw"><video class="clip" id="b_x100r" src="media/g_x100r.mp4" muted playsinline data-start="18.45" data-duration="1.01" data-media-start="0.0" data-track-index="1" style="object-position:center"></video></div>
+      <div class="clip" id="badge" data-start="3.09" data-duration="4.57" data-track-index="10">DÍA 02 · OUT! · <span>$0</span> / $1.000</div>
+<div class="clip top" id="t_hook" data-start="0.00" data-duration="3.09" data-track-index="8"><div class="card"><div class="big">EMPUJÓN<br /><span class="red">×100</span></div></div></div>
+<div class="clip top" id="t_x1" data-start="7.66" data-duration="3.62" data-track-index="9"><div class="card"><div class="big">FUERZA <span class="hash" id="k1">×1</span></div></div></div>
+<div class="clip top" id="t_x10" data-start="11.27" data-duration="3.03" data-track-index="8"><div class="card"><div class="big">FUERZA <span class="hash" id="k10">×10</span></div></div></div>
+<div class="clip top" id="t_x100" data-start="14.30" data-duration="4.02" data-track-index="9"><div class="card"><div class="big">FUERZA <span class="red" id="k100">×100</span></div></div></div>
+<div class="clip top" id="t_q" data-start="18.31" data-duration="3.00" data-track-index="8"><div class="card"><div class="big">¿LO DEJAMOS<br /><span class="hash">ASÍ?</span></div></div></div>
+      <div id="caps" class="clip" data-start="0" data-duration="21.312" data-track-index="5" data-track-kind="captions">
 <div class="cg" id="cg0"><span class="w" id="w0">¿QUÉ</span> <span class="w" id="w1">PASA</span> <span class="w" id="w2">SI</span> <span class="w" id="w3">MULTIPLICO</span></div>
 <div class="cg" id="cg1"><span class="w" id="w4">POR</span> <span class="w" id="w5">100</span> <span class="w" id="w6">LA</span> <span class="w" id="w7">FUERZA</span></div>
 <div class="cg" id="cg2"><span class="w" id="w8">DE</span> <span class="w" id="w9">UN</span> <span class="w" id="w10">EMPUJÓN</span> <span class="w" id="w11">EN</span></div>
@@ -98,20 +95,18 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       // "pero quería hacer algo mucho más divertido": punch-in on his face
-      tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.15, duration: 0.18, ease: "power3.out", immediateRender: false }, 11.32 - 0.05);
+      tl.fromTo("#carw", { scale: 1.0 }, { scale: 1.15, duration: 0.18, ease: "power3.out", immediateRender: false }, 9.70 - 0.05);
       // b-roll: slow push-in so nothing sits still
       document.querySelectorAll(".br").forEach((el) => {
         const v = el.querySelector("video");
         const a = +v.dataset.start, d = +v.dataset.duration;
-        if (el.id !== "b_x100aw") tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, a);
+        if (el.id !== "b_x100w") tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, a);
       });
-      // x100: push in on the two of them while it charges, snap back out on the ¡¡KABOOM!! so the flight is in frame
-      tl.fromTo("#b_x100aw", { scale: 1.0 }, { scale: 1.2, duration: 19.27 - 16.47, ease: "power1.in" }, 16.47);
-      tl.to("#b_x100aw", { scale: 1.0, duration: 0.2, ease: "power3.out" }, 19.27);
-      // Codex disappears: white flash
-      tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 19.27);
+      // x100: push in on the two of them while it charges (plan: "acerca la cámara"), a punch on the ¡¡KABOOM!!
+      tl.fromTo("#b_x100w", { scale: 1.0 }, { scale: 1.25, duration: 16.68 - 14.30, ease: "power1.in" }, 14.30);
+      tl.to("#b_x100w", { scale: 1.1, duration: 0.3, ease: "power3.out" }, 16.68);
       // every push shakes the frame
-      [["#b_x1w", 10.40, 8], ["#b_x10w", 14.99, 16], ["#b_x100aw", 19.27, 30], ["#b_x100bw", 20.54, 24]].forEach(([sel, t, k]) => {
+      [["#b_x1w", 9.21, 8], ["#b_x10w", 12.92, 16], ["#b_x100w", 16.68, 30], ["#b_x100rw", 18.84, 24]].forEach(([sel, t, k]) => {
         tl.fromTo(sel, { x: 0, y: 0 }, { x: k, y: -k * 0.7, duration: 0.05, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, t);
       });
       // top texts pop in and out
@@ -122,12 +117,12 @@
         tl.to(el, { opacity: 0, duration: 0.12 }, a + d - 0.12);
       });
       // the multiplier punches on the push
-      [["#k1", 10.40], ["#k10", 14.99], ["#k100", 19.27]].forEach(([sel, t]) => {
+      [["#k1", 9.21], ["#k10", 12.92], ["#k100", 16.68]].forEach(([sel, t]) => {
         tl.fromTo(sel, { scale: 1 }, { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
       });
       // series counter, small, while nothing else is on top
-      tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, 3.57);
-      tl.to("#badge", { opacity: 0, duration: 0.15 }, 8.85 - 0.15);
+      tl.fromTo("#badge", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.2, ease: "back.out(2)" }, 3.09);
+      tl.to("#badge", { opacity: 0, duration: 0.15 }, 7.66 - 0.15);
       // captions
       function cap(sel, a, b, words) {
         tl.set(sel, { visibility: "visible", opacity: 1 }, a);
@@ -136,26 +131,26 @@
         tl.to(sel, { opacity: 0, duration: 0.08 }, b - 0.08);
         tl.set(sel, { opacity: 0, visibility: "hidden" }, b);
       }
-      cap("#cg0",0.00,1.05,[[0,0.03],[1,0.27],[2,0.44],[3,0.53]]);
-cap("#cg1",1.05,2.19,[[4,1.10],[5,1.27],[6,1.72],[7,1.85]]);
-cap("#cg2",2.19,3.01,[[8,2.24],[9,2.36],[10,2.53],[11,2.90]]);
-cap("#cg3",3.01,3.57,[[12,3.06]]);
-cap("#cg4",3.57,4.48,[[13,3.62],[14,3.90],[15,4.05],[16,4.27]]);
-cap("#cg5",4.48,6.14,[[17,4.53],[18,5.01],[19,5.16],[20,5.94]]);
-cap("#cg6",6.14,8.00,[[21,6.19],[22,6.69],[23,7.28],[24,7.67]]);
-cap("#cg7",8.00,8.85,[[25,8.05],[26,8.28]]);
-cap("#cg8",8.85,10.33,[[27,8.90],[28,9.01],[29,9.46],[30,9.85]]);
-cap("#cg9",10.33,11.27,[[31,10.38],[32,10.91]]);
-cap("#cg10",11.27,12.47,[[33,11.32],[34,11.56],[35,11.94],[36,12.28]]);
-cap("#cg11",12.47,13.49,[[37,12.52],[38,12.76],[39,12.94]]);
-cap("#cg12",13.49,14.89,[[40,13.54],[41,13.79],[42,13.96]]);
-cap("#cg13",15.76,16.47,[[47,15.81],[48,16.19]]);
-cap("#cg14",16.47,17.46,[[49,16.52],[50,16.91]]);
-cap("#cg15",19.22,20.33,[[54,19.27],[55,19.60],[56,19.82]]);
-cap("#cg16",20.33,21.84,[[57,20.38],[58,21.01],[59,21.38],[60,21.67]]);
-cap("#cg17",21.84,22.73,[[61,21.89]]);
-cap("#cg18",23.12,24.61,[[65,23.17],[66,23.25],[67,23.87],[68,24.00]]);
-      tl.set({}, {}, 24.606);
+      cap("#cg0",0.00,0.90,[[0,0.03],[1,0.22],[2,0.39],[3,0.46]]);
+cap("#cg1",0.90,1.89,[[4,0.95],[5,1.09],[6,1.52],[7,1.62]]);
+cap("#cg2",1.89,2.55,[[8,1.94],[9,2.04],[10,2.18],[11,2.51]]);
+cap("#cg3",2.55,3.09,[[12,2.60]]);
+cap("#cg4",3.09,3.84,[[13,3.14],[14,3.39],[15,3.53],[16,3.70]]);
+cap("#cg5",3.84,5.31,[[17,3.89],[18,4.33],[19,4.45],[20,5.14]]);
+cap("#cg6",5.31,6.94,[[21,5.36],[22,5.80],[23,6.32],[24,6.66]]);
+cap("#cg7",6.94,7.66,[[25,6.99],[26,7.19]]);
+cap("#cg8",7.66,8.94,[[27,7.71],[28,7.81],[29,8.20],[30,8.54]]);
+cap("#cg9",8.94,9.65,[[31,8.99],[32,9.44]]);
+cap("#cg10",9.65,10.80,[[33,9.70],[34,10.01],[35,10.32],[36,10.64]]);
+cap("#cg11",10.80,11.67,[[37,10.85],[38,11.05],[39,11.20]]);
+cap("#cg12",11.67,12.95,[[40,11.72],[41,11.96],[42,12.13]]);
+cap("#cg13",13.64,14.30,[[47,13.69],[48,13.99]]);
+cap("#cg14",14.30,15.17,[[49,14.35],[50,14.58]]);
+cap("#cg15",16.63,17.60,[[54,16.68],[55,16.95],[56,17.17]]);
+cap("#cg16",17.60,18.86,[[57,17.65],[58,18.18],[59,18.49],[60,18.73]]);
+cap("#cg17",18.86,19.75,[[61,18.91]]);
+cap("#cg18",20.05,21.31,[[65,20.10],[66,20.14],[67,20.66],[68,20.77]]);
+      tl.set({}, {}, 21.312);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

@@ -10,7 +10,7 @@ limitations: "Sin métricas todavía. Lo natural de la voz se juzgó con medidas
 results: "Entregado: 26,6 s, 20,7 Mbps, -12,0 LUFS, 16 planos"
 updated: 2026-12-19
 tags: [out, roblox, tiktok, dia2, escalada, empujon]
-summary: "Día 2 con escalada ×1, ×10, ×100; v3 con el ×100 bien mapeado (dos tomas, Codex vuela lejos) y la voz cortada solo en pausas reales"
+summary: "Día 2 con escalada ×1, ×10, ×100; v4 con el mapeo de Pipe (×100 sale de la pantalla) y la voz a 1,27x, el ritmo de su referencia"
 ---
 
 # out-d02e: Día 2 "empujón ×1, ×10, ×100"
@@ -62,7 +62,27 @@ Pipe sobre v2: "Codex se va a volar lejos es ×100; ×10 es cuando lo empujo fue
   - La tira de fotogramas está revisada. `critique.py` no se corrió.
 - **Arreglado de paso:** en v2, `FUERZA ×1` y `FUERZA ×10` se encimaban 0,3 s.
 
+## v4 (19-12-2026): el mapeo de Pipe y la voz al ritmo de su referencia
+
+Pipe sobre v3: "Es al revés, el ×100 es ×10. El ×100 es cuando sale a volar fuera de la pantalla. Nunca lo pusiste… el Día 2 sigue igual, corta cada espacio, que no haya un solo segundo de silencio". Volvió a mandar 18:27 como "el ×100" y 18:23 como "el ×10" (los mismos archivos, byte a byte), las referencias del plan y un video suyo de 60 s cortado en otro chat.
+
+- **Hecho: mapeo final.** ×10 = 18:23: Codex vuela lejos en arco. ×100 = 18:27, con tres intentos:
+  - de atrás, a carga completa: ¡¡KABOOM!! 23,10, "¡Llamaré a mi abogado!", desaparece a los 24,15;
+  - de lado: sale de la pantalla entre dos fotogramas a 60 fps (53,29);
+  - de atrás, al 0 % (72,9).
+  - La v1 tenía este mapeo, pero tapaba el momento con un destello blanco y lo mostraba 1,1 s. Para Pipe "nunca lo puse". Las v2 y v3 lo invirtieron.
+- **Montaje según el plan.** Va así:
+  - gancho de lado, cortado un fotograma antes de que salga;
+  - ×10 de atrás (KABOOM, vuela en arco) y su "¡Nada mal!" de medio segundo;
+  - ×100 de atrás, con acercamiento y la música abajo; el resultado completo sin cortar en "¿Pero qué hice?";
+  - su reacción, la repetición breve de lado (sale de la pantalla) y su cara preguntando.
+  - Sin destello.
+- **Hecho: la voz no tenía huecos, era lenta.** Su referencia (60 s) va a 6,44 sílabas por segundo, con huecos de 0,12 s como máximo. El Día 2 v3 iba a 5,56 sílabas por segundo con huecos de 0,15 s como máximo.
+  - Los huecos eran iguales. La diferencia es que lee este guion más lento y alarga las palabras.
+  - v4: la voz a 1,27x (antes 1,1x) da 6,44 sílabas por segundo. El video queda en 21,3 s.
+- Textos de arriba: `FUERZA ×10` entra 0,4 s antes para durar 3 s. `FUERZA ×100` dura 4,0 s y `¿LO DEJAMOS ASÍ?` cubre los últimos 3,0 s.
+
 ## Pendiente
 
-- Que Pipe escuche la voz v3 y vea el ×100 con sus dos tomas.
+- Que Pipe vea v4.
 - Métricas a las 24 y 48 h.
