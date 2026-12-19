@@ -6,10 +6,12 @@
 The recordings are the whole Studio window (1920x1080, 60 fps); the game view is x 198-1566, y 218-991.
 Each clip is a 9:16 crop of the full height of the game view (431x766, inset off its blue outline), centred
 on the player and Codex, scaled to 1080x1920 (Pipe: the game fills the phone screen, no bars). Which
-recording is which push is read from the recordings (order of recording, the game's own text):
-  18-07-49  normal push x1 (¡PUM!, Codex flies a little and lands)     18-18-49  code: the force multiplier
-  18-23-39  x10 (¡¡KABOOM!!, Codex gone upwards in 0.2 s)               18-27-28  x100 (far, side angle where
-            Codex disappears in one frame, the search, "Vi a Dios. Me dijo que no.")
+recording is which push, from Pipe (2026-12-19, "Codex se va a volar lejos es ×100, ×10 es cuando lo empujo
+fuera, el normal solo unos pocos hexágonos"):
+  18-07-49  x1: ¡PUM!, Codex slides a few hexagons          18-18-49  code: the force multiplier
+  18-27-28  x10: Codex pushed off the island (far shot from behind, side angle), "Vi a Dios. Me dijo que no."
+  18-23-39  x100, his two takes: from behind in third person (¡¡KABOOM!! 6.43) and from the side
+            ("Hoy no me caigo. Lo juré.", ¡¡KABOOM!! ¡AAAAAAH! 13.07): Codex flies off into the sky
 """
 
 import subprocess
@@ -18,20 +20,17 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 REC = {"x1": "3d74d0b8-2026-12-18_18-07-49.mkv", "code": "5b6af85e-2026-12-18_18-18-49.mkv",
-       "x10": "d74e2d69-2026-12-18_18-23-39.mkv", "x100": "5d5c96bb-2026-12-18_18-27-28.mkv"}
+       "x10": "5d5c96bb-2026-12-18_18-27-28.mkv", "x100": "d74e2d69-2026-12-18_18-23-39.mkv"}
 W, H, Y = 431, 766, 222
 # name: (recording, start, seconds of source, crop centre x, speed)
 CLIPS = {
-    "g_hook": ("x100", 51.40, 1.86, 970, 1.0),  # side angle: charging to ¡MÁXIMO!, cut just before Codex disappears
-    "g_far": ("x100", 19.5, 5.0, 870, 1.0),  # the x100 from behind: charge, ¡MÁXIMO!, ¡¡KABOOM!! (23.10), Codex flies off and is gone (24.15)
-    "g_face": ("x100", 46.0, 1.85, 950, 1.0),  # "Empújame si te atreves": face to face
-    "g_x1": ("x1", 26.95, 2.5, 880, 1.0),  # charge, ¡PUM!, Codex flies a little (28.5)
+    "g_hook": ("x100", 11.20, 1.85, 900, 1.0),  # x100 from the side: "Hoy no me caigo. Lo juré.", charge to ¡MÁXIMO!, cut before the ¡¡KABOOM!!
+    "g_face": ("x10", 46.0, 1.85, 950, 1.0),  # "Empújame si te atreves": face to face
+    "g_x1": ("x1", 26.95, 2.5, 880, 1.0),  # charge, ¡PUM!, Codex slides a few hexagons (28.5)
     "g_code": ("code", 4.4, 0.6, 1245, 1.0),  # "FUERZA ... * MULTIPLICADOR" in the code
-    "g_x10": ("x10", 4.85, 1.95, 870, 1.0),  # ¡MÁXIMO! then ¡¡KABOOM!! (6.42), Codex gone upwards
-    "g_x10slow": ("x10", 6.38, 0.42, 870, 0.4),  # the same at 0.4x
-    "g_x100": ("x100", 50.6, 3.4, 970, 1.0),  # side angle: charge, ¡MÁXIMO!, Codex gone in one frame (53.29)
-    "g_again": ("x10", 11.95, 2.2, 860, 1.0),  # "Hoy no me caigo. Lo juré." then ¡¡KABOOM!! ¡AAAAAH! (13.0)
-    "g_back": ("x100", 40.35, 2.3, 950, 1.0),  # Codex is back: "Vi a Dios. Me dijo que no."
+    "g_x10": ("x10", 22.10, 2.1, 870, 1.0),  # x10 from behind: ¡MÁXIMO!, ¡¡KABOOM!! (23.10), "¡Llamaré a mi abogado!", pushed off
+    "g_x100a": ("x100", 3.50, 4.10, 870, 1.0),  # x100 from behind: charge 4% to ¡MÁXIMO!, ¡¡KABOOM!! (6.43), Codex flies off far
+    "g_x100b": ("x100", 12.80, 1.75, 900, 1.0),  # x100 again from the side: ¡MÁXIMO!, ¡¡KABOOM!! ¡AAAAAAH! (13.07), flies off
 }
 
 

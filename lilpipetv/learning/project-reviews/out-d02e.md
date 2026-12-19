@@ -6,11 +6,11 @@ confidence: media
 source: "Sesión del 2026-12-19"
 context: "Serie OUT! en TikTok; Día 2 después del Día 1 'destruir amistades' (out-d01d)"
 evidence: "lint 0 errores; check pasa; snapshots y fotogramas del render revisados; voz verificada transcribiendo el corte; review.py falla solo por LUFS (excepción de Pipe)"
-limitations: "Sin métricas todavía. Qué grabación es ×10 y cuál ×100 se dedujo del orden de grabación y del texto del juego; falta que Pipe lo confirme. critique.py no se corrió"
+limitations: "Sin métricas todavía. Lo natural de la voz se juzgó con medidas y transcripción, sin escucharla. critique.py no se corrió"
 results: "Entregado: 26,6 s, 20,7 Mbps, -12,0 LUFS, 16 planos"
 updated: 2026-12-19
 tags: [out, roblox, tiktok, dia2, escalada, empujon]
-summary: "Día 2 con escalada ×1, ×10, ×100: gancho con el ×100 cortado antes del resultado; v2 sin pausas en la voz y el ×100 desde atrás"
+summary: "Día 2 con escalada ×1, ×10, ×100; v3 con el ×100 bien mapeado (dos tomas, Codex vuela lejos) y la voz cortada solo en pausas reales"
 ---
 
 # out-d02e: Día 2 "empujón ×1, ×10, ×100"
@@ -41,7 +41,25 @@ Pidió dos cosas: "quita los silencios, que mi voz suene inmediato al finalizar 
   - `review.py` falla solo por LUFS (excepción de Pipe).
   - La tira de fotogramas del render está revisada. `critique.py` no se corrió.
 
+## v3 (19-12-2026): el ×100 bien mapeado y la voz natural
+
+Pipe sobre v2: "Codex se va a volar lejos es ×100; ×10 es cuando lo empujo fuera; el normal solo unos pocos hexágonos. El momento más importante es el ×100… hice dos tomas, una desde atrás en tercera persona y otra de lado; la idea es poner las dos repitiendo… estoy hablando pausado, tiene que sonar los cortes de manera natural… lo estás haciendo muy mal, peor que antes".
+
+- **Hecho: el mapeo estaba al revés.** El ×100 es la grabación de las 18:23, con dos tomas: de atrás (¡¡KABOOM!! 6,43) y de lado ("Hoy no me caigo. Lo juré.", ¡¡KABOOM!! ¡AAAAAAH! 13,07). En las dos Codex vuela lejos al cielo dando vueltas.
+  - El ×10 es la de las 18:27: lo saca de la isla.
+  - El error vino de suponer que "desaparece en un fotograma" era el más fuerte. Lección: cuál toma es cuál se le pregunta a Pipe antes de montar, no se deduce.
+- **Hecho: la v2 cortaba mal.** Al subir el umbral a -42 dB sin más, partió frases continuas en 7 lugares y les quitó 0,03 s en medio de palabras ("Roblox", "bastante bien", "multiplicarla"…), con un fundido en cada lado.
+  - v3 corta solo pausas de 0,25 s o más, cada borde crece hasta -52 dB y el corte se redondea hacia afuera.
+  - Resultado: 15 tramos, ningún borde con voz afuera, ninguna pausa de 0,13 s o más, 24,6 s.
+- **Montaje del ×100.**
+  - La toma de atrás carga con acercamiento. El ¡¡KABOOM!! cae en "¿Pero qué hice?" y el zoom vuelve atrás para que el vuelo quepa. El texto de arriba se va para que no tape a Codex subiendo.
+  - Después, la toma de lado lo repite: KABOOM, ¡AAAAAAH! y Codex se va.
+  - Luego su reacción con la mano en la cabeza. Cierra con Pipe a cámara preguntando, con `¿LO DEJAMOS ASÍ?` arriba.
+  - El gancho es la toma de lado cargando, cortada antes del KABOOM.
+- **Se fue de esta versión:** "Vi a Dios. Me dijo que no." (Codex volviendo, del ×10) y la toma lateral del ×10, para que el ×100 tenga sus dos tomas y el final caiga en la pregunta.
+- **Arreglado de paso:** en v2, `FUERZA ×1` y `FUERZA ×10` se encimaban 0,3 s.
+
 ## Pendiente
 
-- Que Pipe confirme que la toma de atrás de las 18:27 era la que quería. Si quería la de las 18:23, invertir ×10 y ×100.
+- Que Pipe escuche la voz v3 y vea el ×100 con sus dos tomas.
 - Métricas a las 24 y 48 h.

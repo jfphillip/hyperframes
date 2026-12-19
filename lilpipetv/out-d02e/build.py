@@ -35,44 +35,41 @@ X10 = CODE + 0.5
 REAC10 = W(47) - 0.05  # "¡Nada mal!"
 X100 = W(49) - 0.05  # "Pero quise multiplicarla por 100…"
 GONE = W(54)  # "¿Pero qué hice?": the x100 ¡¡KABOOM!! from behind
-END = W(57) - 0.05  # "Imagínate jugar esto con amigos"
-BACK = W(62) - 0.05  # "¿Lo dejamos así…?": Codex is back, "Vi a Dios. Me dijo que no."
+BACK = W(62) - 0.05  # "¿Lo dejamos así o modificamos el empujón?": his face asks, ¿LO DEJAMOS ASÍ? on top
 PUM1 = X1 + 1.55  # ¡PUM! in g_x1 (raw 28.5)
-X10_MS = 0.35  # v2: the voice has no pauses, so the x10 starts nearer its ¡MÁXIMO!
-PUM10 = X10 + 1.57 - X10_MS  # ¡¡KABOOM!! in g_x10 (raw 6.42)
-FAR_MS = round(23.10 - 19.5 - (GONE - X100), 2)  # g_far starts at raw 19.5: its ¡¡KABOOM!! (raw 23.10) lands on GONE
-REAC100 = GONE + 0.9  # Codex flies off behind the player and is gone (raw 24.15), then his hands on his head
-AGAIN = END + 0.85
-AGAIN_MS = 0.3
-PUM_AGAIN = AGAIN + 1.05 - AGAIN_MS  # ¡¡KABOOM!! in g_again (raw 13.0)
+X10_MS = 0.0
+PUM10 = X10 + 1.0 - X10_MS  # ¡¡KABOOM!! in g_x10 (raw 23.10, clip from 22.10)
+X100A_MS = round(2.93 - (GONE - X100), 2)  # g_x100a: its ¡¡KABOOM!! (raw 6.43, clip from 3.50) lands on GONE
+X100B = GONE + 1.0  # one second of Codex flying off, then the side take repeats it
+PUM_B = X100B + 0.27  # ¡¡KABOOM!! ¡AAAAAAH! in g_x100b (raw 13.07, clip from 12.80)
+REAC100 = PUM_B + 1.2  # Codex gone into the sky, then his hands on his head
 
 # b-roll over the take: (id, src, start, end, media_start, object-position)
 BROLL = [
-    ("b_hook", "g_hook.mp4", 0.0, W(7) - 0.05, 0.0, "center"),  # "¿Qué pasa si multiplico por cien…": charging to ¡MÁXIMO!, cut before the result
+    ("b_hook", "g_hook.mp4", 0.0, W(7) - 0.05, 0.0, "center"),  # "¿Qué pasa si multiplico por cien…": the x100 from the side charging, cut before the result
     ("b_face", "g_face.mp4", W(7) - 0.05, ID0, 0.0, "center"),  # "…la fuerza de un empujón en Roblox?": face to face, "Empújame si te atreves"
-    ("b_x1", "g_x1.mp4", X1, FACE2, 0.0, "center"),  # x1: ¡PUM!, Codex flies a little
+    ("b_x1", "g_x1.mp4", X1, FACE2, 0.0, "center"),  # x1: ¡PUM!, a few hexagons
     ("b_code", "g_code.mp4", CODE, X10, 0.0, "center"),  # FUERZA * MULTIPLICADOR
-    ("b_x10", "g_x10.mp4", X10, REAC10, X10_MS, "center"),  # x10: ¡¡KABOOM!!, gone upwards
-    ("b_reac10", "reac10.mp4", REAC10, X100, 0.6, "center 30%"),  # "¡Nada mal!": his face (v2: no slow replay, the voice runs on)
-    ("b_far", "g_far.mp4", X100, REAC100, FAR_MS, "center"),  # "Pero quise multiplicarla por 100…": from behind, push-in, ¡¡KABOOM!!, Codex flies off
-    ("b_reac100", "reac100.mp4", REAC100, AGAIN, 9.3, "center 30%"),  # hands on his head
-    ("b_again", "g_again.mp4", AGAIN, BACK, AGAIN_MS, "center"),  # "Hoy no me caigo. Lo juré." ¡¡KABOOM!!
-    ("b_back", "g_back.mp4", BACK, VOICE, 0.0, "center"),  # "Vi a Dios. Me dijo que no."
+    ("b_x10", "g_x10.mp4", X10, REAC10, X10_MS, "center"),  # x10: ¡¡KABOOM!!, pushed off the island
+    ("b_reac10", "reac10.mp4", REAC10, X100, 0.6, "center 30%"),  # "¡Nada mal!": his face
+    ("b_x100a", "g_x100a.mp4", X100, X100B, X100A_MS, "center"),  # "Pero quise multiplicarla por 100…": from behind, push-in, ¡¡KABOOM!!, Codex flies off far
+    ("b_x100b", "g_x100b.mp4", X100B, REAC100, 0.0, "center"),  # the same push again from the side (Pipe: both takes, repeating)
+    ("b_reac100", "reac100.mp4", REAC100, BACK, 9.3, "center 30%"),  # hands on his head
 ]
 BADGE = (ID0, X1)  # "día 2… hasta ganar mil dólares": nothing else on top
 
 # on-screen text on top: one element at a time, 3 s or more each (Pipe's rule)
 TOP = [
     ("t_hook", 0.0, ID0),  # EMPUJÓN ×100, from frame 0
-    ("t_x1", X1, CODE),  # FUERZA ×1
-    ("t_x10", CODE - 0.3, X100),  # FUERZA ×10 (v2: 0.3 s early to stay 3 s now the voice has no pauses)
-    ("t_x100", X100, X100 + 3.0),  # FUERZA ×100
-    ("t_q", X100 + 3.0, BACK + 0.38),  # ¿LO DEJAMOS ASÍ? leaves so Codex's "Vi a Dios. Me dijo que no." reads (it sits under the card)
+    ("t_x1", X1, CODE - 0.05),  # FUERZA ×1
+    ("t_x10", CODE - 0.05, X100),  # FUERZA ×10, a hair early to stay 3 s
+    ("t_x100", X100, GONE + 0.2),  # FUERZA ×100; off once Codex flies, he goes up through where the card sits
+    ("t_q", REAC100 - 0.15, VOICE),  # ¿LO DEJAMOS ASÍ? to the end, over his reaction and his face asking
 ]
 NEG = {54, 55, 56}  # "¿Pero qué hice?": big
 POS = {47, 48}  # "¡Nada mal!"
 # no captions where the top text already says the same: "su fuerza por 10", "multiplicarla por 100"
-HIDE = set(range(43, 47)) | set(range(51, 54))
+HIDE = set(range(43, 47)) | set(range(51, 54)) | set(range(62, 65))  # and "¿Lo dejamos así", which the top says
 
 
 def groups(words, max_words=4, gap=0.3):
@@ -128,7 +125,8 @@ def main():
         "{{GONE}}": f"{GONE:.2f}",
         "{{PUM1}}": f"{PUM1:.2f}",
         "{{PUM10}}": f"{PUM10:.2f}",
-        "{{PUM_AGAIN}}": f"{PUM_AGAIN:.2f}",
+        "{{PUM_B}}": f"{PUM_B:.2f}",
+        "{{X100}}": f"{X100:.2f}",
         "{{BADGE_A}}": f"{BADGE[0]:.2f}",
         "{{BADGE_B}}": f"{BADGE[1]:.2f}",
         "{{BADGE_D}}": f"{BADGE[1] - BADGE[0]:.2f}",
@@ -215,12 +213,15 @@ TEMPLATE = """<!doctype html>
       document.querySelectorAll(".br").forEach((el) => {
         const v = el.querySelector("video");
         const a = +v.dataset.start, d = +v.dataset.duration;
-        tl.fromTo(el, { scale: 1.0 }, { scale: el.id === "b_farw" ? 1.3 : 1.06, duration: d, ease: el.id === "b_farw" ? "power1.in" : "none" }, a);
+        if (el.id !== "b_x100aw") tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: d, ease: "none" }, a);
       });
+      // x100: push in on the two of them while it charges, snap back out on the ¡¡KABOOM!! so the flight is in frame
+      tl.fromTo("#b_x100aw", { scale: 1.0 }, { scale: 1.2, duration: {{GONE}} - {{X100}}, ease: "power1.in" }, {{X100}});
+      tl.to("#b_x100aw", { scale: 1.0, duration: 0.2, ease: "power3.out" }, {{GONE}});
       // Codex disappears: white flash
       tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, {{GONE}});
       // every push shakes the frame
-      [["#b_x1w", {{PUM1}}, 8], ["#b_x10w", {{PUM10}}, 16], ["#b_farw", {{GONE}}, 30], ["#b_againw", {{PUM_AGAIN}}, 16]].forEach(([sel, t, k]) => {
+      [["#b_x1w", {{PUM1}}, 8], ["#b_x10w", {{PUM10}}, 16], ["#b_x100aw", {{GONE}}, 30], ["#b_x100bw", {{PUM_B}}, 24]].forEach(([sel, t, k]) => {
         tl.fromTo(sel, { x: 0, y: 0 }, { x: k, y: -k * 0.7, duration: 0.05, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, t);
       });
       // top texts pop in and out
