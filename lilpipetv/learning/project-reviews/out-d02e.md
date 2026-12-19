@@ -80,6 +80,9 @@ Pipe sobre v3: "Es al revés, el ×100 es ×10. El ×100 es cuando sale a volar 
 - **Hecho: la voz no tenía huecos, era lenta.** Su referencia (60 s) va a 6,44 sílabas por segundo, con huecos de 0,12 s como máximo. El Día 2 v3 iba a 5,56 sílabas por segundo con huecos de 0,15 s como máximo.
   - Los huecos eran iguales. La diferencia es que lee este guion más lento y alarga las palabras.
   - v4: la voz a 1,27x (antes 1,1x) da 6,44 sílabas por segundo. El video queda en 21,3 s.
+- **Render v4.** 21,4 s, -12,0 LUFS, pico -2,7 dBTP, luminancia 128,1, 13 planos (el más largo 4,6 s). En la voz cortada no queda ningún hueco de más de 0,09 s bajo -40 dB. Sin congelados, negro ni silencios.
+  - `review.py` falla solo por LUFS (excepción de Pipe).
+  - La tira de fotogramas está revisada. `critique.py` no se corrió.
 - Textos de arriba: `FUERZA ×10` entra 0,4 s antes para durar 3 s. `FUERZA ×100` dura 4,0 s y `¿LO DEJAMOS ASÍ?` cubre los últimos 3,0 s.
 
 ## Pendiente
