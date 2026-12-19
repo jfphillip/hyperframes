@@ -10,7 +10,7 @@ limitations: "Sin métricas todavía. Lo natural de la voz se juzgó con medidas
 results: "Entregado: 26,6 s, 20,7 Mbps, -12,0 LUFS, 16 planos"
 updated: 2026-12-19
 tags: [out, roblox, tiktok, dia2, escalada, empujon]
-summary: "Día 2 con escalada ×1, ×10, ×100; v4 con el mapeo de Pipe (×100 sale de la pantalla) y la voz a 1,27x, el ritmo de su referencia"
+summary: "Día 2 con escalada ×1, ×10, ×100; v5 con el ×100 de lado de 18:23 (se ve volar), la voz a velocidad normal y la frase Día 2 regrabada"
 ---
 
 # out-d02e: Día 2 "empujón ×1, ×10, ×100"
@@ -85,7 +85,28 @@ Pipe sobre v3: "Es al revés, el ×100 es ×10. El ×100 es cuando sale a volar 
   - La tira de fotogramas está revisada. `critique.py` no se corrió.
 - Textos de arriba: `FUERZA ×10` entra 0,4 s antes para durar 3 s. `FUERZA ×100` dura 4,0 s y `¿LO DEJAMOS ASÍ?` cubre los últimos 3,0 s.
 
+## v5 (19-12-2026): el ×100 que se ve volando, velocidad normal y la frase "Día 2" regrabada
+
+Pipe sobre v4: "Quedó bien, pero el empujón ×100 no se vio… parece como si no lo empujara… es la única parte que modificaría. Y no me gusta la velocidad, déjalo en la velocidad normal. Te mandaré una nueva toma del día 2". Para el ×100 eligió "la toma de 18 23".
+
+- **Hecho: el ×100 de 18:27 no sirve.** Codex desaparece entre dos fotogramas sin verse volar. El ×100 pasa a ser la toma de lado de 18:23:
+  - "¿Me extrañaron?", la carga, ¡¡KABOOM!! ¡AAAAAAH! (13,07) y sale volando dando vueltas;
+  - la repetición es el mismo empujón a media velocidad.
+  - El ×10 queda con la toma de atrás de 18:23 (vuela en arco).
+  - Revisado en fotogramas: Codex se ve en el aire en el empujón y en la repetición.
+- **Voz a 1,0x.**
+- **Toma nueva de "Día 2".** Pipe mandó dos tomas (IMG_7909 e IMG_7910) de "Día 2 creando un videojuego para destruir amistades hasta ganar mil dólares".
+  - Son casi iguales: 3,45 s de "Día" a "dólares", sin pausas internas.
+  - Se usó IMG_7909: mira a la lente en todos los fotogramas y su voz va 0,5 dB más fuerte.
+  - Reemplaza la frase vieja ("Esto es día 2, creando… 1.000 dólares", 5,8 s) con un solo tramo de 4,1 s.
+  - Otra ropa y la tele de fondo con OUT!; sale a cámara de 3,9 a 8,0 s.
+- Voz total 25,3 s. Los textos de arriba duran 3,0-5,9 s.
+- **Render v5.** 25,4 s, -11,9 LUFS, pico -2,5 dBTP, luminancia 137,2, 12 planos (el más largo 4,3 s). Sin congelados, negro ni silencios.
+  - `review.py` falla solo por LUFS (excepción de Pipe).
+  - Uniones de la frase nueva con la toma vieja: huecos de 0,10-0,11 s; nivel -14,2 LUFS contra -14,4 de la toma vieja.
+  - Tira de fotogramas revisada. `critique.py` no se corrió.
+
 ## Pendiente
 
-- Que Pipe vea v4.
+- Que Pipe vea v5.
 - Métricas a las 24 y 48 h.

@@ -63,7 +63,14 @@ Propuesta (sin publicar; Pipe decide):
 - **Comentario fijado:** ¿Lo dejamos en ×100 o lo subimos a ×1.000? 👀
 - **Medir a las 24 y 48 h** contra el Día 1 "destruir amistades": quedarse viendo, reproducción media, compartidos y comentarios (el comentario fijado pide opinión).
 
-## Edición hecha (out-d02e v4)
+## Edición hecha (out-d02e v5)
+
+- ×100 = la toma de lado de 18:23: "¿Me extrañaron?", carga, ¡¡KABOOM!! y Codex sale volando dando vueltas. Después va su reacción y el mismo empujón a media velocidad. Pipe: "Usa la toma de 18 23", porque en 18:27 no se ve volar.
+- ×10 = la toma de atrás de 18:23.
+- Voz a velocidad normal. La frase "Día 2 creando un videojuego…" es la toma nueva IMG_7909.
+- Lo demás, como en v4.
+
+## Edición anterior (out-d02e v4)
 
 - Grabaciones, según Pipe:
   - 18:07: ×1, unos pocos hexágonos.

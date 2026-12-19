@@ -27,21 +27,21 @@ def W(i):
     return WORDS[i]["start"]
 
 
-ID0 = W(13) - 0.05  # "Esto es día 2…": Pipe on camera
-X1 = W(27) - 0.05  # "El empujón normal funciona bastante bien"
-FACE2 = W(33) - 0.05  # "pero quería hacer algo mucho más divertido": back to him
-CODE = W(40) - 0.05  # "Así que multipliqué": half a second of the multiplier in the code
+ID0 = W(13) - 0.05  # "Día 2 creando…" (IMG_7909, v5): Pipe on camera
+X1 = W(25) - 0.05  # "El empujón normal funciona bastante bien"
+FACE2 = W(31) - 0.05  # "pero quería hacer algo mucho más divertido": back to him
+CODE = W(38) - 0.05  # "Así que multipliqué": half a second of the multiplier in the code
 X10 = CODE + 0.5
-REAC10 = W(47) - 0.05  # "¡Nada mal!"
-X100 = W(49) - 0.05  # "Pero quise multiplicarla por 100…"
-GONE = W(54)  # "¿Pero qué hice?": the x100 ¡¡KABOOM!!
-BACK = W(62) - 0.05  # "¿Lo dejamos así o modificamos el empujón?": his face asks, ¿LO DEJAMOS ASÍ? on top
+REAC10 = W(45) - 0.05  # "¡Nada mal!"
+X100 = W(47) - 0.05  # "Pero quise multiplicarla por 100…"
+GONE = W(52)  # "¿Pero qué hice?": the x100 ¡¡KABOOM!!
+BACK = W(60) - 0.05  # "¿Lo dejamos así o modificamos el empujón?": his face asks, ¿LO DEJAMOS ASÍ? on top
 PUM1 = X1 + 1.55  # ¡PUM! in g_x1 (raw 28.5)
 PUM10 = X10 + 0.75  # ¡¡KABOOM!! in g_x10 (raw 6.43, clip from 5.68)
-X100_MS = round(2.50 - (GONE - X100), 2)  # g_x100: its ¡¡KABOOM!! (raw 23.10, clip from 20.60) lands on GONE
-REAC100 = GONE + 1.2  # the whole result: ¡¡KABOOM!!, "¡Llamaré a mi abogado!", Codex gone (raw 24.15); then his hands on his head
-REPLAY = REAC100 + 0.57  # the x100 again from the side, off the screen in one frame
-VANISH = REPLAY + 0.39  # raw 53.29, clip from 52.90
+X100_MS = round(3.17 - (GONE - X100), 2)  # g_x100: its ¡¡KABOOM!! (raw 13.07, clip from 9.90) lands on GONE
+REAC100 = GONE + 1.3  # the whole result: ¡¡KABOOM!! ¡AAAAAAH!, Codex flies off out of sight (raw 14.37); then his hands on his head
+REPLAY = REAC100 + 0.57  # the push again at half speed
+VANISH = REPLAY + 0.24  # its ¡¡KABOOM!! (raw 13.07, clip from 12.95 at 0.5x)
 
 # b-roll over the take: (id, src, start, end, media_start, object-position)
 BROLL = [
@@ -53,22 +53,22 @@ BROLL = [
     ("b_reac10", "reac10.mp4", REAC10, X100, 0.6, "center 30%"),  # "¡Nada mal!": his face, half a second
     ("b_x100", "g_x100.mp4", X100, REAC100, X100_MS, "center"),  # "Pero quise multiplicarla por 100…": push-in, music drops, the whole ¡¡KABOOM!!
     ("b_reac100", "reac100.mp4", REAC100, REPLAY, 9.3, "center 30%"),  # hands on his head
-    ("b_x100r", "g_x100r.mp4", REPLAY, BACK, 0.0, "center"),  # short replay from the side: gone off the screen
+    ("b_x100r", "g_x100r.mp4", REPLAY, BACK, 0.0, "center"),  # short replay at half speed: he flies off
 ]
 BADGE = (ID0, X1)  # "día 2… hasta ganar mil dólares": nothing else on top
 
 # on-screen text on top: one element at a time, 3 s or more each (Pipe's rule)
 TOP = [
     ("t_hook", 0.0, ID0),  # EMPUJÓN ×100, from frame 0
-    ("t_x1", X1, CODE - 0.4),  # FUERZA ×1
-    ("t_x10", CODE - 0.4, X100),  # FUERZA ×10, a little early to stay 3 s
+    ("t_x1", X1, CODE - 0.05),  # FUERZA ×1
+    ("t_x10", CODE - 0.05, X100),  # FUERZA ×10
     ("t_x100", X100, VOICE - 3.0),  # FUERZA ×100: suspense, the push, his reaction
     ("t_q", VOICE - 3.0, VOICE),  # ¿LO DEJAMOS ASÍ? the last 3 s: replay and his face asking
 ]
-NEG = {54, 55, 56}  # "¿Pero qué hice?": big
-POS = {47, 48}  # "¡Nada mal!"
+NEG = {52, 53, 54}  # "¿Pero qué hice?": big
+POS = {45, 46}  # "¡Nada mal!"
 # no captions where the top text already says the same: "su fuerza por 10", "multiplicarla por 100"
-HIDE = set(range(43, 47)) | set(range(51, 54)) | set(range(62, 65))  # and "¿Lo dejamos así", which the top says
+HIDE = set(range(41, 45)) | set(range(49, 52)) | set(range(60, 63))  # and "¿Lo dejamos así", which the top says
 
 
 def groups(words, max_words=4, gap=0.3):

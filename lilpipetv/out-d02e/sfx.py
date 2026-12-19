@@ -24,7 +24,7 @@ S.whoosh(0.05, 0.4)
 S.pop(B.W(7) - 0.05, 700)  # face to face
 # "día 2… hasta ganar mil dólares": counter in, ding on "mil"
 S.pop(B.ID0, 900)
-S.ding(W(25))
+S.ding(W(23))
 # x1: a normal push
 S.thwip(B.PUM1)
 S.boom(B.PUM1 + 0.02, 0.45)
@@ -36,8 +36,8 @@ S.pop(B.CODE + 0.05, 1000)
 S.boom(B.PUM10, 0.9)
 S.thwip(B.PUM10 + 0.02)
 S.whoosh(B.PUM10 + 0.05, 0.5)
-S.pluck(W(47), 1568)  # "¡Nada mal!"
-S.pluck(W(47) + 0.07, 2093)
+S.pluck(W(45), 1568)  # "¡Nada mal!"
+S.pluck(W(45) + 0.07, 2093)
 S.whoosh(B.X100 - 0.05, 0.6)
 # x100: the wait, the whole ¡¡KABOOM!!, then the replay from the side where he leaves the screen
 S.pop(B.X100 + 0.05, 1200)

@@ -2,346 +2,336 @@
   {
     "text": "¿Qué",
     "start": 0.03,
-    "end": 0.13
+    "end": 0.16
   },
   {
     "text": "pasa",
-    "start": 0.22,
-    "end": 0.32
+    "start": 0.29,
+    "end": 0.49
   },
   {
     "text": "si",
-    "start": 0.39,
-    "end": 0.43
+    "start": 0.49,
+    "end": 0.58
   },
   {
     "text": "multiplico",
-    "start": 0.46,
-    "end": 0.9
+    "start": 0.61,
+    "end": 1.23
   },
   {
     "text": "por",
-    "start": 0.95,
-    "end": 1.02
+    "start": 1.23,
+    "end": 1.41
   },
   {
     "text": "100",
-    "start": 1.09,
-    "end": 1.52
+    "start": 1.41,
+    "end": 2
   },
   {
     "text": "la",
-    "start": 1.52,
-    "end": 1.62
+    "start": 2,
+    "end": 2.08
   },
   {
     "text": "fuerza",
-    "start": 1.62,
-    "end": 1.94
+    "start": 2.19,
+    "end": 2.48
   },
   {
     "text": "de",
-    "start": 1.94,
-    "end": 2.04
-  },
-  {
-    "text": "un",
-    "start": 2.04,
-    "end": 2.12
-  },
-  {
-    "text": "empujón",
-    "start": 2.18,
-    "end": 2.43
-  },
-  {
-    "text": "en",
-    "start": 2.51,
+    "start": 2.48,
     "end": 2.6
   },
   {
-    "text": "Roblox?",
-    "start": 2.6,
-    "end": 3.01
-  },
-  {
-    "text": "Esto",
-    "start": 3.138,
-    "end": 3.39
-  },
-  {
-    "text": "es",
-    "start": 3.39,
-    "end": 3.46
-  },
-  {
-    "text": "día",
-    "start": 3.53,
-    "end": 3.7
-  },
-  {
-    "text": "2,",
-    "start": 3.7,
-    "end": 3.89
-  },
-  {
-    "text": "creando",
-    "start": 3.89,
-    "end": 4.33
-  },
-  {
     "text": "un",
-    "start": 4.33,
-    "end": 4.45
-  },
-  {
-    "text": "videojuego",
-    "start": 4.45,
-    "end": 5.14
-  },
-  {
-    "text": "para",
-    "start": 5.14,
-    "end": 5.36
-  },
-  {
-    "text": "destruir",
-    "start": 5.36,
-    "end": 5.8
-  },
-  {
-    "text": "amistades",
-    "start": 5.8,
-    "end": 6.32
-  },
-  {
-    "text": "hasta",
-    "start": 6.32,
-    "end": 6.66
-  },
-  {
-    "text": "ganar",
-    "start": 6.66,
-    "end": 6.99
-  },
-  {
-    "text": "1.000",
-    "start": 6.99,
-    "end": 7.19
-  },
-  {
-    "text": "dólares.",
-    "start": 7.19,
-    "end": 7.7
-  },
-  {
-    "text": "El",
-    "start": 7.705,
-    "end": 7.81
+    "start": 2.6,
+    "end": 2.69
   },
   {
     "text": "empujón",
-    "start": 7.81,
-    "end": 8.2
+    "start": 2.78,
+    "end": 3.2
+  },
+  {
+    "text": "en",
+    "start": 3.2,
+    "end": 3.3
+  },
+  {
+    "text": "Roblox?",
+    "start": 3.35,
+    "end": 4
+  },
+  {
+    "text": "Día",
+    "start": 3.982,
+    "end": 4.176
+  },
+  {
+    "text": "2",
+    "start": 4.176,
+    "end": 4.37
+  },
+  {
+    "text": "creando",
+    "start": 4.37,
+    "end": 4.75
+  },
+  {
+    "text": "un",
+    "start": 4.75,
+    "end": 4.85
+  },
+  {
+    "text": "videojuego",
+    "start": 4.93,
+    "end": 5.34
+  },
+  {
+    "text": "para",
+    "start": 5.43,
+    "end": 5.58
+  },
+  {
+    "text": "destruir",
+    "start": 5.64,
+    "end": 6.06
+  },
+  {
+    "text": "amistades",
+    "start": 6.06,
+    "end": 6.6
+  },
+  {
+    "text": "hasta",
+    "start": 6.6,
+    "end": 6.89
+  },
+  {
+    "text": "ganar",
+    "start": 6.97,
+    "end": 7.31
+  },
+  {
+    "text": "mil",
+    "start": 7.31,
+    "end": 7.52
+  },
+  {
+    "text": "dólares.",
+    "start": 7.52,
+    "end": 8.06
+  },
+  {
+    "text": "El",
+    "start": 8.049,
+    "end": 8.207
+  },
+  {
+    "text": "empujón",
+    "start": 8.207,
+    "end": 8.697
   },
   {
     "text": "normal",
-    "start": 8.2,
-    "end": 8.54
+    "start": 8.697,
+    "end": 9.117
   },
   {
     "text": "funciona",
-    "start": 8.54,
-    "end": 8.99
+    "start": 9.117,
+    "end": 9.687
   },
   {
     "text": "bastante",
-    "start": 8.99,
-    "end": 9.44
+    "start": 9.687,
+    "end": 10.147
   },
   {
     "text": "bien,",
-    "start": 9.44,
-    "end": 9.8
+    "start": 10.257,
+    "end": 10.697
   },
   {
     "text": "pero",
-    "start": 9.7,
-    "end": 9.95
+    "start": 10.582,
+    "end": 10.907
   },
   {
     "text": "quería",
-    "start": 10.01,
-    "end": 10.3
+    "start": 10.987,
+    "end": 11.367
   },
   {
     "text": "hacer",
-    "start": 10.32,
-    "end": 10.55
+    "start": 11.387,
+    "end": 11.667
   },
   {
     "text": "algo",
-    "start": 10.64,
-    "end": 10.71
+    "start": 11.787,
+    "end": 11.927
   },
   {
     "text": "mucho",
-    "start": 10.85,
-    "end": 11.04
+    "start": 12.057,
+    "end": 12.327
   },
   {
     "text": "más",
-    "start": 11.05,
-    "end": 11.2
+    "start": 12.327,
+    "end": 12.527
   },
   {
     "text": "divertido.",
-    "start": 11.2,
-    "end": 11.74
+    "start": 12.527,
+    "end": 13.167
   },
   {
     "text": "Así",
-    "start": 11.721,
-    "end": 11.88
+    "start": 13.149,
+    "end": 13.327
   },
   {
     "text": "que",
-    "start": 11.96,
-    "end": 12.06
+    "start": 13.457,
+    "end": 13.567
   },
   {
     "text": "multipliqué",
-    "start": 12.13,
-    "end": 12.7
+    "start": 13.567,
+    "end": 14.287
   },
   {
     "text": "su",
-    "start": 12.7,
-    "end": 12.76
+    "start": 14.297,
+    "end": 14.427
   },
   {
     "text": "fuerza",
-    "start": 12.83,
-    "end": 13.15
+    "start": 14.427,
+    "end": 14.827
   },
   {
     "text": "por",
-    "start": 13.15,
-    "end": 13.32
+    "start": 14.827,
+    "end": 15.027
   },
   {
     "text": "10.",
-    "start": 13.32,
-    "end": 13.77
+    "start": 15.027,
+    "end": 15.667
   },
   {
     "text": "¡Nada",
-    "start": 13.69,
-    "end": 13.99
+    "start": 15.649,
+    "end": 16.007
   },
   {
     "text": "mal!",
-    "start": 13.99,
-    "end": 14.32
+    "start": 16.007,
+    "end": 16.447
   },
   {
     "text": "Pero",
-    "start": 14.346,
-    "end": 14.58
+    "start": 16.482,
+    "end": 16.767
   },
   {
     "text": "quise",
-    "start": 14.58,
-    "end": 14.92
+    "start": 16.867,
+    "end": 17.227
   },
   {
     "text": "multiplicarla",
-    "start": 14.92,
-    "end": 15.8
+    "start": 17.227,
+    "end": 18.367
   },
   {
     "text": "por",
-    "start": 15.8,
-    "end": 15.92
+    "start": 18.367,
+    "end": 18.627
   },
   {
     "text": "100.",
-    "start": 16.02,
-    "end": 16.66
+    "start": 18.627,
+    "end": 19.434
   },
   {
     "text": "¿Pero",
-    "start": 16.682,
-    "end": 16.95
+    "start": 19.449,
+    "end": 19.847
   },
   {
     "text": "qué",
-    "start": 16.95,
-    "end": 17.17
+    "start": 19.847,
+    "end": 20.087
   },
   {
     "text": "hice?",
-    "start": 17.17,
-    "end": 17.64
+    "start": 20.087,
+    "end": 20.607
   },
   {
     "text": "Imagínate",
-    "start": 17.653,
-    "end": 18.18
+    "start": 20.682,
+    "end": 21.367
   },
   {
     "text": "jugar",
-    "start": 18.18,
-    "end": 18.49
+    "start": 21.367,
+    "end": 21.757
   },
   {
     "text": "esto",
-    "start": 18.49,
-    "end": 18.73
+    "start": 21.767,
+    "end": 22.087
   },
   {
     "text": "con",
-    "start": 18.73,
-    "end": 18.91
+    "start": 22.087,
+    "end": 22.307
   },
   {
     "text": "amigos.",
-    "start": 18.91,
-    "end": 19.5
+    "start": 22.387,
+    "end": 23.034
   },
   {
     "text": "¿Lo",
-    "start": 19.516,
-    "end": 19.63
+    "start": 23.049,
+    "end": 23.227
   },
   {
     "text": "dejamos",
-    "start": 19.63,
-    "end": 19.93
+    "start": 23.357,
+    "end": 23.647
   },
   {
     "text": "así",
-    "start": 19.96,
-    "end": 20.1
+    "start": 23.677,
+    "end": 23.847
   },
   {
     "text": "o",
-    "start": 20.1,
-    "end": 20.14
+    "start": 23.847,
+    "end": 23.867
   },
   {
     "text": "modificamos",
-    "start": 20.14,
-    "end": 20.66
+    "start": 23.957,
+    "end": 24.567
   },
   {
     "text": "el",
-    "start": 20.66,
-    "end": 20.72
+    "start": 24.567,
+    "end": 24.687
   },
   {
     "text": "empujón?",
-    "start": 20.77,
-    "end": 21.3
+    "start": 24.687,
+    "end": 25.357
   }
 ]

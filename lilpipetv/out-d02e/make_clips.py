@@ -9,9 +9,11 @@ on the player and Codex, scaled to 1080x1920 (Pipe: the game fills the phone scr
 recording is which push, from Pipe (2026-12-19, after two wrong guesses: "el ×100 es cuando sale a volar fuera de
 la pantalla"; he re-sent 18-27-28 as "el ×100" and 18-23-39 as "el ×10", byte-identical to the first uploads):
   18-07-49  x1: ¡PUM!, Codex slides a few hexagons          18-18-49  code: the force multiplier
-  18-23-39  x10: from behind (¡¡KABOOM!! 6.43) and from the side (13.07): Codex flies off in an arc
-  18-27-28  x100, three tries: from behind at full charge (¡¡KABOOM!! 23.10, "¡Llamaré a mi abogado!", gone
-            24.15), from the side (gone between two frames at 53.29: off the screen), from behind at 0% (72.9)
+  18-23-39  from behind (¡¡KABOOM!! 6.43) and from the side ("Hoy no me caigo. Lo juré.", ¡¡KABOOM!! ¡AAAAAAH! 13.07):
+            Codex flies off in an arc, in sight. Pipe's x10; the side take also stands in for the x100 (his call,
+            2026-12-19), because in his x100 recording Codex never shows in flight:
+  18-27-28  x100, three tries: from behind at full charge (¡¡KABOOM!!, Codex stays behind the player and is gone
+            a second later), from the side (gone between two frames at 60 fps), at 0% (barely moves)
 """
 
 import subprocess
@@ -24,13 +26,13 @@ REC = {"x1": "3d74d0b8-2026-12-18_18-07-49.mkv", "code": "5b6af85e-2026-12-18_18
 W, H, Y = 431, 766, 222
 # name: (recording, start, seconds of source, crop centre x, speed)
 CLIPS = {
-    "g_hook": ("x100", 51.70, 1.57, 970, 1.0),  # x100 from the side: charge to ¡MÁXIMO!, cut just before Codex leaves the screen
-    "g_face": ("x100", 46.0, 1.55, 950, 1.0),  # "Empújame si te atreves": face to face
-    "g_x1": ("x1", 26.95, 2.5, 880, 1.0),  # charge, ¡PUM!, Codex slides a few hexagons (28.5)
+    "g_hook": ("x10", 10.90, 2.15, 900, 1.0),  # side take: "Hoy no me caigo. Lo juré.", charge to ¡MÁXIMO!, cut before the ¡¡KABOOM!! (13.07)
+    "g_face": ("x100", 46.0, 1.95, 950, 1.0),  # "Empújame si te atreves": face to face
+    "g_x1": ("x1", 26.95, 2.6, 880, 1.0),  # charge, ¡PUM!, Codex slides a few hexagons (28.5)
     "g_code": ("code", 4.4, 0.6, 1245, 1.0),  # "FUERZA ... * MULTIPLICADOR" in the code
-    "g_x10": ("x10", 5.68, 1.6, 870, 1.0),  # x10 from behind: 70% to ¡MÁXIMO!, ¡¡KABOOM!! (6.43), Codex flies off in an arc
-    "g_x100": ("x100", 20.60, 3.70, 870, 1.0),  # x100 from behind at full charge: ¡MÁXIMO!, ¡¡KABOOM!! (23.10), gone (24.15)
-    "g_x100r": ("x100", 52.90, 1.30, 970, 1.0),  # x100 again from the side: ¡MÁXIMO!, gone off the screen (53.29)
+    "g_x10": ("x10", 5.68, 2.1, 870, 1.0),  # x10 from behind: 70% to ¡MÁXIMO!, ¡¡KABOOM!! (6.43), Codex flies off in an arc
+    "g_x100": ("x10", 9.90, 4.70, 900, 1.0),  # "x100" from the side: "¿Me extrañaron?", charge, ¡¡KABOOM!! ¡AAAAAAH! (13.07), flies off
+    "g_x100r": ("x10", 12.95, 0.84, 900, 0.5),  # the same push again at half speed
 }
 
 
