@@ -10,6 +10,7 @@ limitations: "Sin métricas todavía. Qué grabación es ×10 y cuál ×100 se d
 results: "Entregado: 26,6 s, 20,7 Mbps, -12,0 LUFS, 16 planos"
 updated: 2026-12-19
 tags: [out, roblox, tiktok, dia2, escalada, empujon]
+summary: "Día 2 con escalada ×1, ×10, ×100: gancho con el ×100 cortado antes del resultado, Codex desaparece en un fotograma, vuelve con Vi a Dios"
 ---
 
 # out-d02e: Día 2 "empujón ×1, ×10, ×100"
