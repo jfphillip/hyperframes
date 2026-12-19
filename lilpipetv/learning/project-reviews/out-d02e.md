@@ -124,7 +124,8 @@ Pipe: "¿Puedes poner el empujón del primer video del día 1, el que sale a vol
 - **Gancho.** La carga de ese mismo empujón, cortada antes del ¡PUM!, para que el gancho prometa el mismo ×100.
 - **Render v6.** 25,4 s, -11,9 LUFS, pico -2,6 dBTP, 13 planos (el más largo 4,3 s). `review.py` falla solo por LUFS. Los fotogramas del vuelo están revisados: Codex se ve subiendo hasta salir por arriba.
 
+- **Pipe aprobó v6 (19-12-2026): "Está listo".**
+
 ## Pendiente
 
-- Que Pipe vea v6.
 - Métricas a las 24 y 48 h.
