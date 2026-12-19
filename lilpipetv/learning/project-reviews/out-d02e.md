@@ -57,6 +57,9 @@ Pipe sobre v2: "Codex se va a volar lejos es ×100; ×10 es cuando lo empujo fue
   - Luego su reacción con la mano en la cabeza. Cierra con Pipe a cámara preguntando, con `¿LO DEJAMOS ASÍ?` arriba.
   - El gancho es la toma de lado cargando, cortada antes del KABOOM.
 - **Se fue de esta versión:** "Vi a Dios. Me dijo que no." (Codex volviendo, del ×10) y la toma lateral del ×10, para que el ×100 tenga sus dos tomas y el final caiga en la pregunta.
+- **Render v3.** 24,7 s, -12,0 LUFS, pico -2,5 dBTP, luminancia 130,3, 12 planos (el más largo 5,3 s: Pipe a cámara). Sin congelados, negro ni silencios.
+  - `review.py` falla solo por LUFS (excepción de Pipe).
+  - La tira de fotogramas está revisada. `critique.py` no se corrió.
 - **Arreglado de paso:** en v2, `FUERZA ×1` y `FUERZA ×10` se encimaban 0,3 s.
 
 ## Pendiente
