@@ -56,4 +56,16 @@ Los tiempos se ajustan a la locución y a lo que de verdad pasó en las pruebas.
 
 ## Publicación
 
-Pendiente: título, descripción y comentario fijado cuando esté el corte.
+Propuesta (sin publicar; Pipe decide):
+
+- **Título:** ¿Qué pasa si multiplico por 100 un empujón en Roblox? 💀
+- **Descripción:** DÍA 2 | Estoy creando un videojuego para destruir amistades en Roblox sin saber programar. Hoy probé el empujón ×1, ×10 y ×100. Meta: $1.000 antes del 31 de marzo. El juego se llama OUT! #Roblox #Gaming #IA #OUTGame #LilPipeTV
+- **Comentario fijado:** ¿Lo dejamos en ×100 o lo subimos a ×1.000? 👀
+- **Medir a las 24 y 48 h** contra el Día 1 "destruir amistades": quedarse viendo, reproducción media, compartidos y comentarios (el comentario fijado pide opinión).
+
+## Edición hecha (out-d02e)
+
+- Voz: la toma de corrido cortada por tramos a 1,1x, 26,5 s. Se quitaron el arranque en falso ("Esto es día 2 creando un juego en Roblox") y "Coméntame ya mismo" (el plan termina en la pregunta).
+- La única diferencia con el guion es que Pipe dice "¿Lo dejamos así o modificamos el empujón?". Se dejó.
+- El ×100 no tiene trayectoria visible: Codex desaparece en un solo fotograma (raw 53,29 s del ángulo lateral). Se muestra tal cual con un destello blanco, y la música se corta 0,6 s antes. La búsqueda queda para otro video.
+- Cierre: otro ×10 ("Hoy no me caigo. Lo juré.") y Codex que vuelve con "Vi a Dios. Me dijo que no.".
