@@ -1,6 +1,6 @@
 # Índice de memoria de LilPipeTv
 
-Generado por `python3 tools/kb.py index` el 2026-12-19. No editar a mano: edita las entradas y regenera.
+Generado por `python3 tools/kb.py index` el 2026-12-21. No editar a mano: edita las entradas y regenera.
 
 Cómo usarlo: busca con `python3 tools/kb.py search <palabras>` y abre solo las entradas que salen.
 Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P** preferencia del usuario · **R** registro · **E** experimento.
@@ -81,15 +81,16 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 
 ### user-preferences
 
-| Tipo | Conf. | Actualizado | Entrada                                                              | Resumen                                                                                                                                    |
-| ---- | ----- | ----------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)         | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                                            |
-| P    | alta  | 2026-12-19  | [look-brillante](knowledge/user-preferences/look-brillante.md)       | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                          |
-| P    | media | 2026-12-14  | [pantalla-completa](knowledge/user-preferences/pantalla-completa.md) | El juego llena la pantalla del celular; nada de franjas oscuras ni bandas borrosas arriba y abajo                                          |
-| P    | alta  | 2026-12-12  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md)   | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención |
-| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)         | Referencias = estilo visual; temas = skill + investigación                                                                                 |
-| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                   | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                                                                          |
-| P    | media | 2026-12-19  | [voz-sin-pausas](knowledge/user-preferences/voz-sin-pausas.md)       | Cortar pausas y respiraciones sin partir frases, siempre a velocidad normal; si una frase suena lenta, la regraba él                       |
+| Tipo | Conf. | Actualizado | Entrada                                                                        | Resumen                                                                                                                                           |
+| ---- | ----- | ----------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P    | alta  | 2026-11-29  | [formato-canal](knowledge/user-preferences/formato-canal.md)                   | Español, vertical 9:16, máximo 60 s, Minecraft real, cine o POV                                                                                   |
+| P    | alta  | 2026-12-19  | [look-brillante](knowledge/user-preferences/look-brillante.md)                 | NoToneMapping, sin viñeta, luz fuerte; la viñeta es lo que se percibe como oscuro                                                                 |
+| P    | alta  | 2026-12-21  | [menos-texto-mas-musica](knowledge/user-preferences/menos-texto-mas-musica.md) | Desde el Día 3: subtítulos más pequeños (~56 px) y centrados, casi sin textos que expliquen, pocos efectos; el video lo llevan la música y su voz |
+| P    | media | 2026-12-14  | [pantalla-completa](knowledge/user-preferences/pantalla-completa.md)           | El juego llena la pantalla del celular; nada de franjas oscuras ni bandas borrosas arriba y abajo                                                 |
+| P    | alta  | 2026-12-12  | [serie-roblox-out](knowledge/user-preferences/serie-roblox-out.md)             | Serie solo TikTok: 'Día N creando un juego en Roblox con IA hasta ganar $1.000'; historia genuina que se entienda, sin trucos de retención        |
+| P    | alta  | 2026-11-29  | [temas-propios](knowledge/user-preferences/temas-propios.md)                   | Referencias = estilo visual; temas = skill + investigación                                                                                        |
+| P    | alta  | 2026-11-29  | [voz-pipe](knowledge/user-preferences/voz-pipe.md)                             | Pipe Español (starfish); escribir 'Pov', sin '...', una sola toma                                                                                 |
+| P    | media | 2026-12-19  | [voz-sin-pausas](knowledge/user-preferences/voz-sin-pausas.md)                 | Cortar pausas y respiraciones sin partir frases, siempre a velocidad normal; si una frase suena lenta, la regraba él                              |
 
 ### viral-patterns
 
@@ -121,6 +122,7 @@ Tipos: **H** hecho verificado · **O** observación · **Hi** hipótesis · **P*
 | R    | media | 2026-12-12  | [out-d01c](learning/project-reviews/out-d01c.md)                                    | Día 1 rehecho con el storyboard de Pipe: acción en el fotograma 0, $20 → $1.000, calendario, OUT!, fracaso, 5 intentos, ¡POR FIN!, votación de poderes                                                  |
 | R    | media | 2026-12-13  | [out-d01d](learning/project-reviews/out-d01d.md)                                    | Día 1 con el juego como protagonista: DESTRUYE AMISTADES desde el frame 0, reglas que se encienden, $20 a una IA, intentos con ERROR, ¡mira esto! con plano cerrado, meta y fecha, ¿a quién empujarías? |
 | R    | media | 2026-12-19  | [out-d02e](learning/project-reviews/out-d02e.md)                                    | Día 2 con escalada ×1, ×10, ×100; v6 con el empujón del Día 1 como ×100 (Codex sale volando por arriba), la voz a velocidad normal y la frase Día 2 regrabada                                           |
+| R    | media | 2026-12-21  | [out-d03](learning/project-reviews/out-d03.md)                                      | Día 3: congelar a Codex y combinarlo con el megaempujón; primera edición con subtítulos pequeños, sin texto arriba y la música al frente                                                                |
 | R    | media | 2026-11-29  | [review-cinco-minutos](learning/project-reviews/cinco-minutos.md) (entregado)       | POV: tu amigo dice que solo va a minar 5 minutos (Brayan, Pelusa)                                                                                                                                       |
 | R    | media | 2026-11-29  | [review-estilo](learning/project-reviews/estilo.md) (entregado)                     | Prueba de estilo cine (banco del pueblo, estilo de referencia OrigenCosas)                                                                                                                              |
 | R    | media | 2026-11-29  | [review-internet](learning/project-reviews/internet.md) (entregado)                 | POV se te cae el internet (arte propio)                                                                                                                                                                 |
